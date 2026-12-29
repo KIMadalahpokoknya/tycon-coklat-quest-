@@ -1,0 +1,912 @@
+=== BEDAH DATA 208 / 211 POBEDA ===
+
+[MODUL/OBJ] ReplicatedStorage.DataTable.Tutorial [ModuleScript]
+  jumlah key = 25
+  [TutorialEnd] = Теперь у тебя есть всё, чтобы масштабироваться!
+  [buylogistline] = Хорошо! Теперь нам нужна линия упаковки в ящики.
+  [firststore] = У нас есть первый источник для продажи, за которым не надо бегать!
+  [gototp_1] = Иди к телепорту
+  [buylogistline_1] = Заверши линию на складе
+  [begin_1] = Найди свою Лавку
+  [buyvacuum] = Отлично! А чтобы самим не носить, нам нужен сборщик продукции.
+  [buyvacuum_1] = Купи насос
+  [firstbutton] = Чтобы сделать шоколадку, тебе нужно построить настоящую производственную линию!
+  [givemoney_1] = Смотри! Конфетки ждут тебя! Собери и продай мишке 10 штук!
+  [buylogist_1] = Купи склад
+  [gototp] = Чтобы попасть на свою первую фабрику, тебе нужно найти телепорт к ней
+
+[MODUL/OBJ] ReplicatedStorage.DataTable.Hints [ModuleScript]
+  jumlah key = 6
+  [1] = {HintText=Начни с обмена конфеток у мишки — получи свои первые <b>победки</b>!, HintImage=rbxassetid://93583076267557}
+  [2] = {HintText=<b>Победки</b> нужны для прокачки завода — покупай механизмы и запускай производство шоколада!, HintImage=rbxassetid://140235078383529}
+  [3] = {HintText=А <b>лайки</b> — это особая валюта для декора, улучшения авто и лавки!, HintImage=rbxassetid://140235078383529}
+  [4] = {HintText=Продавай свои вкусняшки в лавке и зарабатывай <b>победки</b> и <b>лайки</b>!, HintImage=rbxassetid://129247765186693}
+  [5] = {HintText=В зоне склада ты сможешь упаковывать сладости и отправлять их в машине прямо в лавку!, HintImage=rbxassetid://94968166599325}
+  [6] = {HintText=Каждый остров — новый вкус, новый стиль и больше заработка! Строй мини-заводы и расширяй свою шоколадную империю!, HintImage=rbxassetid://82330215127773}
+
+[MODUL/OBJ] ReplicatedStorage.DataTable.Achievements [ModuleScript]
+  jumlah key = 19
+  [1] = {BadgeId=1164115144257633, Image=rbxassetid://100664777343940, Name=Первые шаги, Description=Построй первую линию}
+  [2] = {BadgeId=4451689694087185, Image=rbxassetid://97790232166971, Name=Сладкие механизмы, Description=Полностью улучши первый этаж фабрики}
+  [3] = {BadgeId=2974154465071778, Image=rbxassetid://103459733976390, Name=Твоя личная фабрика, Description=Улучши все этажи фабрики}
+  [4] = {BadgeId=4307469693160810, Image=rbxassetid://109693415024433, Name=Автоматизация доставки, Description=Разблокируй склад}
+  [5] = {BadgeId=632050498028694, Image=rbxassetid://106294629113341, Name=Шоколадная молния I, Description=Купи волшебную машину}
+  [6] = {BadgeId=3537502103861962, Image=rbxassetid://119566740746084, Name=Шоколадная молния II, Description=Улучши волшебную машину до 2 уровня}
+  [7] = {BadgeId=4487205291794851, Image=rbxassetid://79049455677391, Name=Шоколадная молния III, Description=Улучши волшебную машину до 3 уровня}
+  [8] = {BadgeId=466434683068121, Image=rbxassetid://104085675610947, Name=Королевский шоколад, Description=Разблокируй остров в стиле фэнтези}
+  [9] = {BadgeId=1774977984586894, Image=rbxassetid://85357140989154, Name=Карамельный шеф, Description=Разблокируй остров в стиле карамель}
+  [10] = {BadgeId=1425149009303307, Image=rbxassetid://110341104530298, Name=Лесная братва, Description=Разблокируй остров в лесном стиле}
+  [11] = {BadgeId=1425149009303307, Image=rbxassetid://139353450057723, Name=Вперёд в будущее, Description=Разблокируй остров в стиле футуризм}
+  [12] = {BadgeId=1584420680821447, Image=rbxassetid://100471955866095, Name=Первый обмен, Description=Обменяй конфетки у мишки}
+
+[MODUL/OBJ] ReplicatedStorage.Configure [ModuleScript]
+  jumlah key = 26
+  [VacuumTimer] = 2
+  [BoxTime] = 0.5
+  [CafeNPC] = 8
+  [TimeDestroy] = 30
+  [ShopLevel1] = 100
+  [MishkaMoney] = 100
+  [LentaSpeed] = 10
+  [TutorialTime] = 5
+  [Good] = {1=Какие классные конфеты!, 2=Объедение!, 3=Офигенные конфеты!, 4=Просто вкуснятина!, 5=Обжор-привет!, 6=Не забываемый вкус!}
+  [Bonus] = {t480=50, t30=10, t120=20, t1=5, t15=5, t240=30, t5=5, t60=15}
+  [TimeDestroyCollect] = 180
+  [Radius] = 394
+
+[MODUL/OBJ] ReplicatedStorage.Guide [ModuleScript]
+  jumlah key = 4
+  [setTutorial] = function: 0x390665e8f4470846
+  [clearTutorial] = function: 0x4cf569ada8956f46
+  [tutorial] = function: 0x6a7601b605e31f2f
+  [TEXT] = {gototp=Иди к телепорту, firststore=Забери шоколад со склада, claim=Займи свою лавку, collect=Собери конфеты на площади, build=Купи новую станцию, givemoney=Отнеси конфеты мишке, island=Купи остров, buylogist=Купи логистику, buycar=Купи машину доставки, gostore=Продай шоколад в лавке, ...total=13}
+
+[TYCOON 270]
+  Total anak langsung di Tycoon270 = 40
+  Folder di dalam Tycoon: Style_Island_Castle (38 anak)
+    -> Roof_Pipes [Model]
+    -> Left_1 [Model]
+    -> Decor_TreesLeft [Model]
+    -> Decor_Outside_Back [Model]
+    -> Decor_Pipes [Model]
+    -> Decor_Castle_Front [Model]
+    -> Cacao_Starter_Floor1 [Model]
+    -> Decor_Light_Floor1 [Model]
+    -> Decor_Castle_Logo [Model]
+    -> Clouds [Model]
+    -> TP_Base [Model]
+    -> Decor_Castle_Back [Model]
+    -> btnDecorPipes [Model]
+    -> Floor_1 [Model]
+    -> LightOutsideRight [Model]
+    -> Back_1 [Model]
+    -> Decor_TreesRight [Model]
+    -> Roof [Model]
+    -> btnIslandCastle [Model]
+    -> btnLightOutsideRight [Model]
+    -> Front_Enter [Model]
+    -> btnFront [Model]
+    -> btnTreeRight [Model]
+    -> Front_1 [Model]
+    -> btnFloor [Model]
+  Folder di dalam Tycoon: Logistic (9 anak)
+    -> Decor_01 [Model]
+    -> Decor_Outside [Model]
+    -> Decor_02 [Model]
+    -> btnLine5 [Model]
+    -> btnLogistics [Model]
+    -> btnLine4 [Model]
+    -> btnLine3 [Model]
+    -> btnLine2 [Model]
+    -> btnLine1 [Model]
+  Folder di dalam Tycoon: Logistic_Line_Paker5 (7 anak)
+    -> Conveyer [Model]
+    -> AdvancedPackerV2 [Model]
+    -> btnVacuum [Model]
+    -> Vacuum [Model]
+    -> Collector [Model]
+    -> btnPaker [Model]
+    -> Dropper [Model]
+  Folder di dalam Tycoon: Factory_Decor_Back (4 anak)
+    -> BarrelsBack [Model]
+    -> Fence [Model]
+    -> btnBackFence [Model]
+    -> btnBackBarrels [Model]
+  Folder di dalam Tycoon: Line_Sci-FiStyle2 (19 anak)
+    -> Packerv2 [Model]
+    -> Vacuum [Model]
+    -> Oven [Model]
+    -> CandyPress [Model]
+    -> Conveyer [Model]
+    -> Dropper [Model]
+    -> Crusher [Model]
+    -> JellyMachine [Model]
+    -> Mixer [Model]
+    -> btnPress [Model]
+    -> btnVacuum [Model]
+    -> btnPack [Model]
+    -> Collector [Model]
+    -> btnJelly [Model]
+    -> btnConveyer [Model]
+    -> btnOven [Model]
+    -> btnMixer [Model]
+    -> btnDropper [Model]
+    -> btnCrusher [Model]
+  Folder di dalam Tycoon: Factory_LightOutside (6 anak)
+    -> btnLightLeft [Model]
+    -> Light_RightFactorySide [Model]
+    -> Light_LeftFactorySide [Model]
+    -> Light_FrontFactorySide [Model]
+    -> btnLightFront [Model]
+    -> btnLightRight [Model]
+  Folder di dalam Tycoon: Line_Castle_01 (18 anak)
+    -> btnChocolate [Model]
+    -> Conveyer [Model]
+    -> Dropper [Model]
+    -> Vacuum [Model]
+    -> Mixer [Model]
+    -> Crusher [Model]
+    -> btnOven [Model]
+    -> Collector [Model]
+    -> btnMixer [Model]
+    -> Packerv2 [Model]
+    -> btnDropper [Model]
+    -> btnPack [Model]
+    -> ChocolatePress [Model]
+    -> btnVacuum [Model]
+    -> btnPress [Model]
+    -> btnCrusher [Model]
+    -> btnConveyer [Model]
+    -> Oven [Model]
+  Folder di dalam Tycoon: Line_Castle_02 (17 anak)
+    -> ChocolatePress [Model]
+    -> Conveyer [Model]
+    -> Collector [Model]
+    -> btnPress [Model]
+    -> btnConveyer [Model]
+    -> Vacuum [Model]
+    -> btnVacuum [Model]
+    -> btnCrusher [Model]
+    -> btnPack [Model]
+    -> btnOven [Model]
+    -> btnDropper [Model]
+    -> Oven [Model]
+    -> Packerv2 [Model]
+    -> Dropper [Model]
+    -> Crusher [Model]
+    -> Mixer [Model]
+    -> btnMixer [Model]
+  Folder di dalam Tycoon: Style_Island_CloudyCandys (36 anak)
+    -> Decor_TreesRight [Model]
+    -> TP_Island [Model]
+    -> Decor_Roof [Model]
+    -> Decor_Walls_Right [Model]
+    -> LightOutsideLeft [Model]
+    -> Decor_Pipes [Model]
+    -> Front_1 [Model]
+    -> Decor_TreesLeft [Model]
+    -> Right_1 [Model]
+    -> Decor_Outside_Back [Model]
+    -> LightOutsideRight [Model]
+    -> btnIslandCandy [Model]
+    -> Decor_Front [Model]
+    -> Front_Enter [Model]
+    -> Base [Model]
+    -> btnTreeRight [Model]
+    -> Decor_Back [Model]
+    -> btnDecorRight [Model]
+    -> btnDecorBack [Model]
+    -> Decor_Walls_Left [Model]
+    -> Back_1 [Model]
+    -> TP_Base [Model]
+    -> btnDecorLeft [Model]
+    -> Cacao_Starter_Floor1 [Model]
+    -> btnRoofPipes [Model]
+  Folder di dalam Tycoon: Line_CloudyCandys_2 (19 anak)
+    -> Oven [Model]
+    -> Mixer [Model]
+    -> Crusher [Model]
+    -> Dropper [Model]
+    -> Packerv2 [Model]
+    -> Collector [Model]
+    -> JellyMachine [Model]
+    -> Conveyer [Model]
+    -> btnMixer [Model]
+    -> btnOven [Model]
+    -> btnVacuum [Model]
+    -> btnDropper [Model]
+    -> btnPress [Model]
+    -> Vacuum [Model]
+    -> CandyPress [Model]
+    -> btnConveyer [Model]
+    -> btnCrusher [Model]
+    -> btnJelly [Model]
+    -> btnPack [Model]
+  Folder di dalam Tycoon: Factory_Trees (8 anak)
+    -> TreesV1_BackFactorySide [Model]
+    -> TreesV1_RightFactorySide [Model]
+    -> TreesV1_LeftFactorySide [Model]
+    -> TreesV1_FrontFactorySide [Model]
+    -> btnTreeLeft [Model]
+    -> btnTreeFront [Model]
+    -> btnTreeRight [Model]
+    -> btnTreeBack [Model]
+  Folder di dalam Tycoon: Style_Island_Forest (36 anak)
+    -> Decor_Outside_Back [Model]
+    -> Decor_Front [Model]
+    -> Decor_TreesRight [Model]
+    -> Decor_TreesLeft [Model]
+    -> Decor_Walls_Waterfall [Model]
+    -> Roof_Pipes [Model]
+    -> Decor_Walls_Left [Model]
+    -> Decor_Back [Model]
+    -> btnLightRight [Model]
+    -> Decor_Pipes [Model]
+    -> Front [Model]
+    -> Decor_Light_Floor1 [Model]
+    -> TP_Base [Model]
+    -> Base [Model]
+    -> btnBack [Model]
+    -> TP_Island [Model]
+    -> btnTreeLeft [Model]
+    -> Roof [Model]
+    -> Light_FrontFactorySideLeft [Model]
+    -> btnRight [Model]
+    -> btnRoof [Model]
+    -> Back_1 [Model]
+    -> Light_FrontFactorySideRight [Model]
+    -> btnRoofPipes [Model]
+    -> btnIslandForest [Model]
+  Folder di dalam Tycoon: Line_CloudyCandys_1 (19 anak)
+    -> Dropper [Model]
+    -> JellyMachine [Model]
+    -> Mixer [Model]
+    -> Oven [Model]
+    -> CandyPress [Model]
+    -> Crusher [Model]
+    -> Packerv2 [Model]
+    -> Vacuum [Model]
+    -> Conveyer [Model]
+    -> btnVacuum [Model]
+    -> btnConveyer [Model]
+    -> Collector [Model]
+    -> btnCrusher [Model]
+    -> btnPress [Model]
+    -> btnOven [Model]
+    -> btnMixer [Model]
+    -> btnPack [Model]
+    -> btnJelly [Model]
+    -> btnDropper [Model]
+  Folder di dalam Tycoon: Factory_Stage02_Line02_ChocolateBar_CandyStyle (15 anak)
+    -> Crusher [Model]
+    -> Dropper [Model]
+    -> btnPack [Model]
+    -> btnDropper [Model]
+    -> Packerv2 [Model]
+    -> Oven [Model]
+    -> btnOven [Model]
+    -> Vacuum [Model]
+    -> btnVacuum [Model]
+    -> Press [Model]
+    -> btnConveyer [Model]
+    -> btnPress [Model]
+    -> Collector [Model]
+    -> btnCrusher [Model]
+    -> Conveyer [Model]
+  Folder di dalam Tycoon: Logistic_Line_Paker1 (7 anak)
+    -> Dropper [Model]
+    -> Vacuum [Model]
+    -> AdvancedPackerV2 [Model]
+    -> btnPaker [Model]
+    -> Conveyer [Model]
+    -> btnStorage [Model]
+    -> Collector [Model]
+  Folder di dalam Tycoon: Factory_FurnitureOutside (2 anak)
+    -> btnFurniture [Model]
+    -> Furniture [Model]
+  Folder di dalam Tycoon: Factory_Decor_02 (27 anak)
+    -> Left_2 [Model]
+    -> Front_Wall_Floor2 [Model]
+    -> Decor_Logo_Floor2 [Model]
+    -> Decor_Pipes_Front_Floor2 [Model]
+    -> Decor_Candys_Outside_Floor2 [Model]
+    -> Decor_Pipes_Roof_Floor2 [Model]
+    -> Roof_Floor2 [Model]
+    -> btnCandyFront [Model]
+    -> btnLeft [Model]
+    -> Decor_Furniture_Floor2 [Model]
+    -> Decor_Light_Floor2 [Model]
+    -> btnFurniture [Model]
+    -> Decor_Candys_Corners_Floor2 [Model]
+    -> btnFront [Model]
+    -> Decor_Candys_Clouds_Floor2 [Model]
+    -> Right_2 [Model]
+    -> btnCacaoStarter [Model]
+    -> btnRoof [Model]
+    -> btnRight [Model]
+    -> btnBack [Model]
+    -> Cacao_Starter_Floor2 [Model]
+    -> Decor_Candys_Window_Floor2 [Model]
+    -> btnLogo [Model]
+    -> btnPipe [Model]
+    -> btnPipe2 [Model]
+  Folder di dalam Tycoon: Factory_Stage01_Line01 (19 anak)
+    -> Vacuum [Model]
+    -> Auto [Model]
+    -> Conveyer [Model]
+    -> btnDropper [Model]
+    -> Press [Model]
+    -> btnConveyer [Model]
+    -> Oven [Model]
+    -> Crusher [Model]
+    -> btnOven [Model]
+    -> Collector [Model]
+    -> Dropper [Model]
+    -> btnPress [Model]
+    -> Packer [Model]
+    -> btnCrusher [Model]
+    -> btnVacuum [Model]
+    -> btnAuto1 [Model]
+    -> btnAuto2 [Model]
+    -> btnAuto3 [Model]
+    -> btnPack [Model]
+  Folder di dalam Tycoon: Drops (55 anak)
+    -> DropDestroyer [Script]
+    -> Cocoa_Beans_Crumbled [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Packaged_Candy [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Pack [Model]
+    -> Cocoa_Beans_Crumbled [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Fried [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Fried [Model]
+    -> Cocoa_Beans_Crumbled [Model]
+    -> Pack [Model]
+    -> Pack [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Crumbled [Model]
+    -> Cocoa_Beans_Fried [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Packaged_Candy [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Plain [Model]
+    -> Cocoa_Beans_Crumbled [Model]
+  Folder di dalam Tycoon: Style_Island_SciFi (36 anak)
+    -> Roof_Pipes [Model]
+    -> Decor_TreesLeft [Model]
+    -> Roof [Model]
+    -> TP_Island [Model]
+    -> Decor_Pipes [Model]
+    -> Cacao_Starter_Floor1 [Model]
+    -> Decor_Outside_Back [Model]
+    -> Decor_TreesRight [Model]
+    -> Decor_Front [Model]
+    -> Decor_Light_Floor1 [Model]
+    -> Base [Model]
+    -> btnDecorFront [Model]
+    -> TP_Base [Model]
+    -> LightOutsideLeft [Model]
+    -> btnTreeRight [Model]
+    -> Back_1 [Model]
+    -> btnRoof [Model]
+    -> Decor_Walls_Left [Model]
+    -> LightOutsideRight [Model]
+    -> btnFront [Model]
+    -> Left_1 [Model]
+    -> btnLightLeft [Model]
+    -> btnLightRight [Model]
+    -> Front_Enter [Model]
+    -> btnTreeLeft [Model]
+  Folder di dalam Tycoon: Factory_Stage02_Line01_ChocolateCandy_CandyStyle (15 anak)
+    -> Dropper [Model]
+    -> Oven [Model]
+    -> Crusher [Model]
+    -> Packerv2 [Model]
+    -> Conveyer [Model]
+    -> ChocolatePress [Model]
+    -> btnPack [Model]
+    -> btnVacuum [Model]
+    -> Vacuum [Model]
+    -> btnDropper [Model]
+    -> btnConveyer [Model]
+    -> btnOven [Model]
+    -> btnCrusher [Model]
+    -> btnPress [Model]
+    -> Collector [Model]
+  Folder di dalam Tycoon: Factory_Decor_03 (4 anak)
+    -> Top3 [Model]
+    -> btnLogo [Model]
+    -> btnTop [Model]
+    -> Logo_2 [Model]
+  Folder di dalam Tycoon: Logistic_Line_Paker2 (7 anak)
+    -> Conveyer [Model]
+    -> btnPaker [Model]
+    -> Vacuum [Model]
+    -> btnVacuum [Model]
+    -> AdvancedPackerV2 [Model]
+    -> Collector [Model]
+    -> Dropper [Model]
+  Folder di dalam Tycoon: Factory_Decor_01 (25 anak)
+    -> Decor_MAchine_Walls_Right [Model]
+    -> Decor_Light_Floor1 [Model]
+    -> btnDecor_Front [Model]
+    -> Decor_Machine_Walls_Left [Model]
+    -> Right_Wall_Floor1 [Model]
+    -> btnDecor_Right [Model]
+    -> Cacao_Starter_Floor1 [Model]
+    -> Decor_Machine_Walls_Front [Model]
+    -> Front_Wall_Floor1 [Model]
+    -> Floor_1 [Model]
+    -> Front_Enter_Floor1 [Model]
+    -> btnDecor_Left [Model]
+    -> btnDecor_Stair [Model]
+    -> btnCacaoStarter [Model]
+    -> Decor_Pipes_Roof_Floor1 [Model]
+    -> Decor_Pipes_Front_Floor1 [Model]
+    -> btnDecor_Lamp [Model]
+    -> btnRight [Model]
+    -> Floor_2 [Model]
+    -> btnFront [Model]
+    -> Back_Wall_Floor1 [Model]
+    -> btnBack [Model]
+    -> Left_Wall_Floor1 [Model]
+    -> Stair_1 [Model]
+    -> btnLeft [Model]
+  Folder di dalam Tycoon: Line_Sci-FiStyle1 (19 anak)
+    -> Packerv2 [Model]
+    -> CandyPress [Model]
+    -> Oven [Model]
+    -> Mixer [Model]
+    -> Dropper [Model]
+    -> btnConveyer [Model]
+    -> btnPack [Model]
+    -> btnJelly [Model]
+    -> Vacuum [Model]
+    -> Collector [Model]
+    -> btnMixer [Model]
+    -> btnCrusher [Model]
+    -> btnDropper [Model]
+    -> Crusher [Model]
+    -> JellyMachine [Model]
+    -> Conveyer [Model]
+    -> btnOven [Model]
+    -> btnPress [Model]
+    -> btnVacuum [Model]
+  Folder di dalam Tycoon: MAIN (1 anak)
+    -> MainIsland [Model]
+  Folder di dalam Tycoon: Logistic_Line_Paker3 (7 anak)
+    -> Dropper [Model]
+    -> Collector [Model]
+    -> AdvancedPackerV2 [Model]
+    -> Vacuum [Model]
+    -> btnVacuum [Model]
+    -> Conveyer [Model]
+    -> btnPaker [Model]
+  Folder di dalam Tycoon: Factory_Stage01_Line_02 (15 anak)
+    -> Crusher [Model]
+    -> btnCrusher [Model]
+    -> Packerv2 [Model]
+    -> Conveyer [Model]
+    -> Dropper [Model]
+    -> Vacuum [Model]
+    -> Collector [Model]
+    -> btnPress [Model]
+    -> btnVacuum [Model]
+    -> ChocolatePress [Model]
+    -> btnDropper [Model]
+    -> Oven [Model]
+    -> btnOven [Model]
+    -> btnPack [Model]
+    -> btnConveyer [Model]
+  Folder di dalam Tycoon: Line_ForestStyle2 (17 anak)
+    -> Oven [Model]
+    -> btnVacuum [Model]
+    -> btnOven [Model]
+    -> Dropper [Model]
+    -> btnPress [Model]
+    -> btnPack [Model]
+    -> ChocolatePress [Model]
+    -> btnMixer [Model]
+    -> Collector [Model]
+    -> Vacuum [Model]
+    -> Crusher [Model]
+    -> btnConveyer [Model]
+    -> Mixer [Model]
+    -> Packerv2 [Model]
+    -> btnDropper [Model]
+    -> btnCrusher [Model]
+    -> Conveyer [Model]
+  Folder di dalam Tycoon: Logistic_Line_Paker4 (7 anak)
+    -> Vacuum [Model]
+    -> Collector [Model]
+    -> btnVacuum [Model]
+    -> AdvancedPackerV2 [Model]
+    -> Dropper [Model]
+    -> btnPaker [Model]
+    -> Conveyer [Model]
+  Folder di dalam Tycoon: Line_ForestStyle1 (17 anak)
+    -> btnPack [Model]
+    -> Mixer [Model]
+    -> btnConveyer [Model]
+    -> btnDropper [Model]
+    -> btnMixer [Model]
+    -> btnPress [Model]
+    -> btnVacuum [Model]
+    -> Oven [Model]
+    -> Conveyer [Model]
+    -> Dropper [Model]
+    -> Crusher [Model]
+    -> btnCrusher [Model]
+    -> btnOven [Model]
+    -> Collector [Model]
+    -> ChocolatePress [Model]
+    -> Vacuum [Model]
+    -> Packerv2 [Model]
+
+[DATA PLAYER]
+  Attr PobedaBuilt = 208
+  Attr TravelTo = town
+  Attr VisitUTC = 20816
+  Attr DailyWelcome = false
+  Attr PobedaTotal = 211
+  Attr PobedaDays = 2
+  Child: LoadedDB [BoolValue, 0 anak]
+  Child: SoundFolder [Folder, 0 anak]
+  Child: DataBase [Folder, 14 anak]
+    - CandyNetWorth=0
+    - Likes=2584
+    - Auto=2
+    - Money=7324624407201
+    - Tycoon={"Factory_Decor_01":{"btnLeft":{"objEnable":true,"objVisible":false},"Floor_2":{"objEnable":false,"objVisible":true},"Back_Wall_Floor1":{"objEnable":false,"objVisible":true},"Decor_Pipes_Front_Floor1":{"objEnable":false,"objVisible":true},"Decor_Light_Floor1":{"objEnable":false,"objVisible":true},"btnFront":{"objEnable":true,"objVisible":false},"btnDecor_Lamp":{"objEnable":true,"objVisible":false},"Front_Enter_Floor1":{"objEnable":false,"objVisible":true},"btnDecor_Stair":{"objEnable":true,"objVisible":false},"Floor_1":{"objEnable":false,"objVisible":true},"Decor_Machine_Walls_Left":{"objEnable":false,"objVisible":true},"Left_Wall_Floor1":{"objEnable":false,"objVisible":true},"Decor_Machine_Walls_Front":{"objEnable":false,"objVisible":true},"btnRight":{"objEnable":true,"objVisible":false},"Decor_Pipes_Roof_Floor1":{"objEnable":false,"objVisible":true},"Stair_1":{"objEnable":false,"objVisible":true},"btnDecor_Right":{"objEnable":true,"objVisible":false},"btnCacaoStarter":{"objEnable":true,"objVisible":false},"Right_Wall_Floor1":{"objEnable":false,"objVisible":true},"btnDecor_Front":{"objEnable":true,"objVisible":false},"btnDecor_Left":{"objEnable":true,"objVisible":false},"Front_Wall_Floor1":{"objEnable":false,"objVisible":true},"Decor_MAchine_Walls_Right":{"objEnable":false,"objVisible":true},"Cacao_Starter_Floor1":{"objEnable":false,"objVisible":true},"btnBack":{"objEnable":true,"objVisible":false}},"Logistic":{"Decor_01":{"objEnable":false,"objVisible":true},"btnLine3":{"objEnable":true,"objVisible":false},"btnLogistics":{"objEnable":true,"objVisible":false},"btnLine4":{"objEnable":true,"objVisible":false},"btnLine5":{"objEnable":true,"objVisible":false},"Decor_Outside":{"objEnable":false,"objVisible":true},"Decor_02":{"objEnable":false,"objVisible":true},"btnLine1":{"objEnable":true,"objVisible":false},"btnLine2":{"objEnable":true,"objVisible":false}},"Line_ForestStyle1":{"Crusher":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"ChocolatePress":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"btnDropper":{"objEnable":true,"objVisible":false},"btnOven":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"Conveyer":{"objEnable":false,"objVisible":true}},"Factory_LightOutside":{"btnLightLeft":{"objEnable":true,"objVisible":false},"btnLightFront":{"objEnable":true,"objVisible":false},"Light_LeftFactorySide":{"objEnable":false,"objVisible":true},"Light_RightFactorySide":{"objEnable":false,"objVisible":true},"btnLightRight":{"objEnable":true,"objVisible":false},"Light_FrontFactorySide":{"objEnable":false,"objVisible":true}},"Factory_Stage02_Line01_ChocolateCandy_CandyStyle":{"Crusher":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"btnConveyer":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Oven":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"btnDropper":{"objEnable":true,"objVisible":false},"ChocolatePress":{"objEnable":false,"objVisible":true},"btnOven":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"Conveyer":{"objEnable":false,"objVisible":true}},"Line_Castle_02":{"Crusher":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"ChocolatePress":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"btnOven":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"btnDropper":{"objEnable":true,"objVisible":false}},"Style_Island_Castle":{"Front_Enter":{"objEnable":false,"objVisible":true},"Decor_Light_Floor1":{"objEnable":false,"objVisible":true},"btnFront":{"objEnable":true,"objVisible":false},"Clouds":{"objEnable":false,"objVisible":true},"Decor_TreesRight":{"objEnable":false,"objVisible":true},"TP_Base":{"objEnable":false,"objVisible":true},"btnFloor":{"objEnable":true,"objVisible":false},"btnDecorPipes":{"objEnable":true,"objVisible":false},"btnLightOutsideRight":{"objEnable":true,"objVisible":false},"Decor_Castle_Front":{"objEnable":false,"objVisible":true},"Cacao_Starter_Floor1":{"objEnable":false,"objVisible":true},"Roof_Pipes":{"objEnable":false,"objVisible":true},"btnLeft":{"objEnable":true,"objVisible":false},"btnTreeLeft":{"objEnable":true,"objVisible":false},"Left_1":{"objEnable":false,"objVisible":true},"Decor_Castle_Logo":{"objEnable":false,"objVisible":true},"btnLightOutsideLeft":{"objEnable":true,"objVisible":false},"TP_Island":{"objEnable":false,"objVisible":true},"btnBackDecorOutside":{"objEnable":true,"objVisible":false},"Style_Island_Base":{"objEnable":false,"objVisible":true},"btnDecorBack":{"objEnable":true,"objVisible":false},"btnIslandCastle":{"objEnable":true,"objVisible":false},"btnRight":{"objEnable":true,"objVisible":false},"btnDecorFront":{"objEnable":true,"objVisible":false},"Right_1":{"objEnable":false,"objVisible":true},"btnLogo":{"objEnable":true,"objVisible":false},"Decor_TreesLeft":{"objEnable":false,"objVisible":true},"Decor_Castle_Back":{"objEnable":false,"objVisible":true},"LightOutsideLeft":{"objEnable":false,"objVisible":true},"LightOutsideRight":{"objEnable":false,"objVisible":true},"btnBack":{"objEnable":true,"objVisible":false},"Roof":{"objEnable":false,"objVisible":true},"Back_1":{"objEnable":false,"objVisible":true},"Decor_Pipes":{"objEnable":false,"objVisible":true},"Floor_1":{"objEnable":false,"objVisible":true},"Decor_Outside_Back":{"objEnable":false,"objVisible":true},"btnTreeRight":{"objEnable":true,"objVisible":false},"Front_1":{"objEnable":false,"objVisible":true}},"Line_ForestStyle2":{"Crusher":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"ChocolatePress":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"btnDropper":{"objEnable":true,"objVisible":false},"btnOven":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false}},"MAIN":{"MainIsland":{"objEnable":false,"objVisible":true}},"Factory_Stage01_Line_02":{"Crusher":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"btnConveyer":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"btnDropper":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"ChocolatePress":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"btnOven":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true}},"Line_Castle_01":{"Crusher":{"objEnable":false,"objVisible":true},"btnDropper":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"ChocolatePress":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"btnChocolate":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"btnOven":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true}},"Factory_Decor_03":{"btnTop":{"objEnable":false,"objVisible":false},"btnLogo":{"objEnable":false,"objVisible":false},"Logo_2":{"objEnable":false,"objVisible":false},"Top3":{"objEnable":false,"objVisible":false}},"Style_Island_CloudyCandys":{"btnDecorRight":{"objEnable":true,"objVisible":false},"Front_Enter":{"objEnable":false,"objVisible":true},"btnLightRight":{"objEnable":true,"objVisible":false},"btnDecorOutsideBack":{"objEnable":true,"objVisible":false},"btnFront":{"objEnable":true,"objVisible":false},"Decor_TreesRight":{"objEnable":false,"objVisible":true},"TP_Base":{"objEnable":false,"objVisible":true},"Right_1":{"objEnable":false,"objVisible":true},"btnTreeRight":{"objEnable":true,"objVisible":false},"btnIslandCandy":{"objEnable":true,"objVisible":false},"btnDecorFront":{"objEnable":true,"objVisible":false},"btnLeft":{"objEnable":true,"objVisible":false},"btnLightLeft":{"objEnable":true,"objVisible":false},"btnTreeLeft":{"objEnable":true,"objVisible":false},"Left_1":{"objEnable":false,"objVisible":true},"btnDecorLeft":{"objEnable":true,"objVisible":false},"TP_Island":{"objEnable":false,"objVisible":true},"Decor_Walls_Left":{"objEnable":false,"objVisible":true},"Base":{"objEnable":false,"objVisible":true},"btnBack":{"objEnable":true,"objVisible":false},"btnRight":{"objEnable":true,"objVisible":false},"Decor_Front":{"objEnable":false,"objVisible":true},"LightOutsideRight":{"objEnable":false,"objVisible":true},"btnRoof":{"objEnable":true,"objVisible":false},"Decor_TreesLeft":{"objEnable":false,"objVisible":true},"Decor_Pipes":{"objEnable":false,"objVisible":true},"LightOutsideLeft":{"objEnable":false,"objVisible":true},"Decor_Walls_Right":{"objEnable":false,"objVisible":true},"Cacao_Starter_Floor1":{"objEnable":false,"objVisible":true},"Decor_Outside_Back":{"objEnable":false,"objVisible":true},"Back_1":{"objEnable":false,"objVisible":true},"Decor_Back":{"objEnable":false,"objVisible":true},"btnRoofPipes":{"objEnable":true,"objVisible":false},"btnDecorBack":{"objEnable":true,"objVisible":false},"Decor_Roof":{"objEnable":false,"objVisible":true},"Front_1":{"objEnable":false,"objVisible":true}},"Style_Island_SciFi":{"Front_Enter":{"objEnable":false,"objVisible":true},"btnLightRight":{"objEnable":true,"objVisible":false},"Decor_Light_Floor1":{"objEnable":false,"objVisible":true},"btnDecorLogo":{"objEnable":true,"objVisible":false},"btnFront":{"objEnable":true,"objVisible":false},"Decor_TreesRight":{"objEnable":false,"objVisible":true},"TP_Base":{"objEnable":false,"objVisible":true},"Right_1":{"objEnable":false,"objVisible":true},"btnDecorPipes":{"objEnable":true,"objVisible":false},"btnTreeRight":{"objEnable":true,"objVisible":false},"Cacao_Starter_Floor1":{"objEnable":false,"objVisible":true},"Roof_Pipes":{"objEnable":false,"objVisible":true},"btnLeft":{"objEnable":true,"objVisible":false},"btnLightLeft":{"objEnable":true,"objVisible":false},"btnTreeLeft":{"objEnable":true,"objVisible":false},"Left_1":{"objEnable":false,"objVisible":true},"TP_Island":{"objEnable":false,"objVisible":true},"Front_1":{"objEnable":false,"objVisible":true},"Base":{"objEnable":false,"objVisible":true},"Decor_Outside_Back":{"objEnable":false,"objVisible":true},"btnRight":{"objEnable":true,"objVisible":false},"btnBack":{"objEnable":true,"objVisible":false},"btnDecorBackOutside":{"objEnable":true,"objVisible":false},"btnDecorBack":{"objEnable":true,"objVisible":false},"Decor_TreesLeft":{"objEnable":false,"objVisible":true},"Decor_Back":{"objEnable":false,"objVisible":true},"LightOutsideLeft":{"objEnable":false,"objVisible":true},"btnRoof":{"objEnable":true,"objVisible":false},"LightOutsideRight":{"objEnable":false,"objVisible":true},"Roof":{"objEnable":false,"objVisible":true},"Back_1":{"objEnable":false,"objVisible":true},"Decor_Pipes":{"objEnable":false,"objVisible":true},"btnDecorFront":{"objEnable":true,"objVisible":false},"btnIslandSciFi":{"objEnable":true,"objVisible":false},"Decor_Front":{"objEnable":false,"objVisible":true},"Decor_Walls_Left":{"objEnable":false,"objVisible":true}},"Logistic_Line_Paker3":{"AdvancedPackerV2":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true},"btnPaker":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Dropper":{"objEnable":false,"objVisible":true}},"Factory_Decor_Back":{"btnBackBarrels":{"objEnable":true,"objVisible":false},"btnBackFence":{"objEnable":true,"objVisible":false},"BarrelsBack":{"objEnable":false,"objVisible":true},"Fence":{"objEnable":false,"objVisible":true}},"Factory_Decor_02":{"btnLeft":{"objEnable":true,"objVisible":false},"btnFurniture":{"objEnable":true,"objVisible":false},"btnCandyCorners":{"objEnable":true,"objVisible":false},"Decor_Candys_Clouds_Floor2":{"objEnable":false,"objVisible":true},"Decor_Logo_Floor2":{"objEnable":false,"objVisible":true},"Decor_Light_Floor2":{"objEnable":false,"objVisible":true},"Decor_Pipes_Front_Floor2":{"objEnable":false,"objVisible":true},"Decor_Furniture_Floor2":{"objEnable":false,"objVisible":true},"btnPipe2":{"objEnable":true,"objVisible":false},"Roof_Floor2":{"objEnable":false,"objVisible":true},"Left_2":{"objEnable":false,"objVisible":true},"btnRight":{"objEnable":true,"objVisible":false},"btnFront":{"objEnable":true,"objVisible":false},"Right_2":{"objEnable":false,"objVisible":true},"btnLogo":{"objEnable":true,"objVisible":false},"Decor_Pipes_Roof_Floor2":{"objEnable":false,"objVisible":true},"Decor_Candys_Corners_Floor2":{"objEnable":false,"objVisible":true},"Back_Wall_Floor2":{"objEnable":false,"objVisible":true},"Front_Wall_Floor2":{"objEnable":false,"objVisible":true},"Cacao_Starter_Floor2":{"objEnable":false,"objVisible":true},"btnBack":{"objEnable":true,"objVisible":false},"btnCandyFront":{"objEnable":true,"objVisible":false},"btnRoof":{"objEnable":true,"objVisible":false},"btnCacaoStarter":{"objEnable":true,"objVisible":false},"btnPipe":{"objEnable":true,"objVisible":false},"Decor_Candys_Outside_Floor2":{"objEnable":false,"objVisible":true},"Decor_Candys_Window_Floor2":{"objEnable":false,"objVisible":true}},"Line_CloudyCandys_2":{"Crusher":{"objEnable":false,"objVisible":true},"CandyPress":{"objEnable":false,"objVisible":true},"btnDropper":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"btnVacuum":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"btnPress":{"objEnable":true,"objVisible":false},"btnCrusher":{"objEnable":true,"objVisible":false},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"btnJelly":{"objEnable":true,"objVisible":false},"JellyMachine":{"objEnable":false,"objVisible":true},"btnOven":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true}},"Line_Sci-FiStyle2":{"Crusher":{"objEnable":false,"objVisible":true},"CandyPress":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"btnCrusher":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"Collector":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"btnJelly":{"objEnable":true,"objVisible":false},"btnDropper":{"objEnable":true,"objVisible":false},"btnOven":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"JellyMachine":{"objEnable":false,"objVisible":true}},"Logistic_Line_Paker4":{"Vacuum":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true},"btnPaker":{"objEnable":true,"objVisible":false},"AdvancedPackerV2":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Dropper":{"objEnable":false,"objVisible":true}},"Logistic_Line_Paker1":{"AdvancedPackerV2":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true},"btnPaker":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Vacuum":{"objEnable":false,"objVisible":true},"btnStorage":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true}},"Line_CloudyCandys_1":{"Crusher":{"objEnable":false,"objVisible":true},"CandyPress":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"btnDropper":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"btnPress":{"objEnable":true,"objVisible":false},"btnCrusher":{"objEnable":true,"objVisible":false},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"btnJelly":{"objEnable":true,"objVisible":false},"Conveyer":{"objEnable":false,"objVisible":true},"btnOven":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"JellyMachine":{"objEnable":false,"objVisible":true}},"Factory_Stage02_Line02_ChocolateBar_CandyStyle":{"Crusher":{"objEnable":false,"objVisible":true},"Oven":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"btnDropper":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"Press":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"btnOven":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"Conveyer":{"objEnable":false,"objVisible":true}},"Factory_FurnitureOutside":{"btnFurniture":{"objEnable":true,"objVisible":false},"Furniture":{"objEnable":false,"objVisible":true}},"Logistic_Line_Paker2":{"Vacuum":{"objEnable":false,"objVisible":true},"Dropper":{"objEnable":false,"objVisible":true},"btnPaker":{"objEnable":true,"objVisible":false},"AdvancedPackerV2":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true}},"Factory_Trees":{"btnTreeBack":{"objEnable":true,"objVisible":false},"btnTreeLeft":{"objEnable":true,"objVisible":false},"TreesV1_BackFactorySide":{"objEnable":false,"objVisible":true},"btnTreeRight":{"objEnable":true,"objVisible":false},"TreesV1_RightFactorySide":{"objEnable":false,"objVisible":true},"TreesV1_FrontFactorySide":{"objEnable":false,"objVisible":true},"TreesV1_LeftFactorySide":{"objEnable":false,"objVisible":true},"btnTreeFront":{"objEnable":true,"objVisible":false}},"Line_Sci-FiStyle1":{"Crusher":{"objEnable":false,"objVisible":true},"CandyPress":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"Packerv2":{"objEnable":false,"objVisible":true},"Mixer":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"btnVacuum":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"btnPress":{"objEnable":true,"objVisible":false},"JellyMachine":{"objEnable":false,"objVisible":true},"btnMixer":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"btnJelly":{"objEnable":true,"objVisible":false},"Conveyer":{"objEnable":false,"objVisible":true},"btnOven":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"btnDropper":{"objEnable":true,"objVisible":false}},"Factory_Stage01_Line01":{"Crusher":{"objEnable":false,"objVisible":true},"btnCrusher":{"objEnable":true,"objVisible":false},"Dropper":{"objEnable":false,"objVisible":true},"Press":{"objEnable":false,"objVisible":true},"btnAuto1":{"objEnable":true,"objVisible":false},"Conveyer":{"objEnable":false,"objVisible":true},"Auto":{"objEnable":false,"objVisible":true},"btnConveyer":{"objEnable":true,"objVisible":false},"Oven":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"btnAuto2":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnPack":{"objEnable":true,"objVisible":false},"btnDropper":{"objEnable":true,"objVisible":false},"Packer":{"objEnable":false,"objVisible":true},"btnOven":{"objEnable":true,"objVisible":false},"btnPress":{"objEnable":true,"objVisible":false},"btnAuto3":{"objEnable":true,"objVisible":false}},"Logistic_Line_Paker5":{"AdvancedPackerV2":{"objEnable":false,"objVisible":true},"Dropper":{"objEnable":false,"objVisible":true},"btnPaker":{"objEnable":true,"objVisible":false},"Vacuum":{"objEnable":false,"objVisible":true},"btnVacuum":{"objEnable":true,"objVisible":false},"Collector":{"objEnable":false,"objVisible":true},"Conveyer":{"objEnable":false,"objVisible":true}},"Style_Island_Forest":{"btnLightRight":{"objEnable":true,"objVisible":false},"btnIslandForest":{"objEnable":true,"objVisible":false},"Decor_Light_Floor1":{"objEnable":false,"objVisible":true},"btnFront":{"objEnable":true,"objVisible":false},"Decor_TreesRight":{"objEnable":false,"objVisible":true},"TP_Base":{"objEnable":false,"objVisible":true},"btnRoofPipes":{"objEnable":true,"objVisible":false},"Front":{"objEnable":false,"objVisible":true},"btnTreeRight":{"objEnable":true,"objVisible":false},"Decor_Front":{"objEnable":false,"objVisible":true},"Roof_Pipes":{"objEnable":false,"objVisible":true},"btnDecorBackOutside":{"objEnable":true,"objVisible":false},"btnRoof":{"objEnable":true,"objVisible":false},"btnTreeLeft":{"objEnable":true,"objVisible":false},"Left_1":{"objEnable":false,"objVisible":true},"Light_FrontFactorySideRight":{"objEnable":false,"objVisible":true},"TP_Island":{"objEnable":false,"objVisible":true},"btnLeft":{"objEnable":true,"objVisible":false},"Base":{"objEnable":false,"objVisible":true},"btnBack":{"objEnable":true,"objVisible":false},"btnRight":{"objEnable":true,"objVisible":false},"btnDecorBack":{"objEnable":true,"objVisible":false},"btnLightLeft":{"objEnable":true,"objVisible":false},"btnDecorFront":{"objEnable":true,"objVisible":false},"Decor_TreesLeft":{"objEnable":false,"objVisible":true},"Decor_Pipes":{"objEnable":false,"objVisible":true},"Light_FrontFactorySideLeft":{"objEnable":false,"objVisible":true},"btnDecorLeft":{"objEnable":true,"objVisible":false},"Right_1":{"objEnable":false,"objVisible":true},"Roof":{"objEnable":false,"objVisible":true},"Back_1":{"objEnable":false,"objVisible":true},"Decor_Back":{"objEnable":false,"objVisible":true},"Cacao_Starter_Floor1":{"objEnable":false,"objVisible":true},"Decor_Outside_Back":{"objEnable":false,"objVisible":true},"Decor_Walls_Waterfall":{"objEnable":false,"objVisible":true},"Decor_Walls_Left":{"objEnable":false,"objVisible":true}}}
+    - UGCDays=2
+    - UGCVisitDay=20816
+    - Shop=2
+    - UGCLast=2026-12-29
+    - Tutorial=TutorialEnd
+    - UGCStreak=2
+    - UGCTaken=[]
+    - Stat={"Timer":712,"Day":363,"TimeValue":14964,"TimeEnter":16}
+    - Bonus=[]
+  Child: leaderstats [Folder, 1 anak]
+    - Победки=7324624407201
+  Child: BDloaded [BoolValue, 0 anak]
+  Child: SessionStart [IntValue, 0 anak]
+  Child: Claimed [ObjectValue, 0 anak]
+  Child: Mishka [IntValue, 0 anak]
+
+[SCRIPT POBEDADAILY / PLAYER]
+  Script: Players.kimtan380.PlayerGui.StartMenu.StartMenuCore
+  Script: Players.kimtan380.PlayerGui.CatScene.CatSceneScript
+  Script: Players.kimtan380.PlayerGui.Hint.Background.Hints
+  Script: Players.kimtan380.PlayerGui.Achievement.HideMe
+  Script: Players.kimtan380.PlayerGui.Achievement.Background.AchievementsVisualizer
+  Script: Players.kimtan380.PlayerGui.RewardScreen.ConfettiUiScript
+  Script: Players.kimtan380.PlayerGui.RewardScreen.BackGround.Skip.Close
+  Script: Players.kimtan380.PlayerGui.BonusTimer.HideMe
+  Script: Players.kimtan380.PlayerGui.BonusTimer.Background.BonusVisualizer
+  Script: Players.kimtan380.PlayerGui.BonusTimer.Background.ExitButton.CloseScript
+  Script: Players.kimtan380.PlayerGui.HUD.MoneyScript
+  Script: Players.kimtan380.PlayerGui.HUD.Mishka
+  Script: Players.kimtan380.PlayerGui.HUD.LikesScript
+  Script: Players.kimtan380.PlayerGui.HUD.ReturnToLavkaScript
+  Script: Players.kimtan380.PlayerGui.HUD.Chokolate.Chokolate
+  Script: Players.kimtan380.PlayerGui.HUD.MenuButton.GuiAnimateAndOnboardingScript
+  Script: Players.kimtan380.PlayerGui.HUD.MenuButton.Music.ChangeState
+  Script: Players.kimtan380.PlayerGui.HUD.MenuButton.InviteFriends.btnState.Invite
+  Script: Players.kimtan380.PlayerGui.HUD.MenuButton.BonusTimer.ChangeState
+  Script: Players.kimtan380.PlayerGui.HUD.TimerBonus.BonusVisualizer
+  Script: Players.kimtan380.PlayerGui.HUD.PobedaProgress.Progress
+  Script: Players.kimtan380.PlayerGui.PobedaDaily.Daily
+  --- ISI Daily ---
+local v_u_1 = game.Players.LocalPlayer
+local v_u_2 = script.Parent
+local v_u_3 = v_u_2.Parent
+local v_u_4 = v_u_2:WaitForChild("Container")
+local v_u_5 = v_u_2:WaitForChild("Offer")
+local v6 = game:GetService("ProximityPromptService")
+local v_u_7 = workspace:WaitForChild("UGC")
+local v_u_8 = { "TeddyCharm", "ChocolateBag", "SledBackpack" }
+local v9 = game:GetService("ReplicatedStorage")
+local v_u_10 = require(v9:WaitForChild("PobedaLocale"))
+local v_u_11 = v_u_2:WaitForChild("Notice")
+local v_u_12 = v_u_10.current()
+v_u_2.AutoLocalize = false
+local function v13() -- name: translate
+	-- upvalues: (ref) v_u_12, (copy) v_u_10, (copy) v_u_5, (copy) v_u_4
+	v_u_12 = v_u_10.current()
+	v_u_5.Caption.Text = v_u_12.offer
+	v_u_4.Header.Title.Text = v_u_12.header
+	v_u_4.Action.Caption.Text = v_u_12.claim
+end
+v_u_12 = v_u_10.current()
+v_u_5.Caption.Text = v_u_12.offer
+v_u_4.Header.Title.Text = v_u_12.header
+v_u_4.Action.Caption.Text = v_u_12.claim
+game:GetService("LocalizationService"):GetPropertyChangedSignal("RobloxLocaleId"):Connect(v13)
+local v_u_14 = v_u_12
+for _, v15 in v_u_4:GetDescendants() do
+	if not v15:IsA("TextLabel") then
+		continue
+	end
+	v15.TextScaled = true
+end
+local v_u_16 = nil
+local function v31() -- name: layout
+	-- upvalues: (copy) v_u_2, (copy) v_u_4, (copy) v_u_5, (copy) v_u_11
+	local v17 = v_u_2.AbsoluteSize
+	local v18 = v_u_4.Scale
+	local v19 = (v17.Y - 12) / 436
+	local v20 = v17.X * 0.89 / 334
+	v18.Scale = math.min(1.02, v19, v20)
+	local v21 = v_u_5.Scale
+	local v22 = v17.Y * 0.192
+	local v23 = v17.X * 0.152
+	local v24 = math.min(v22, v23) / 146
+	v21.Scale = math.clamp(v24, 0.53, 1.07)
+	local v25 = v_u_11.Scale
+	local v26 = v17.X * 0.91 / 295
+	local v27 = v17.Y * 0.23 / 69
+	v25.Scale = math.min(1, v26, v27)
+	local v28 = v17.X * 0.086
+	local v29 = 75 * v_u_5.Scale.Scale + 8
+	local v30 = math.max(v28, v29)
+	v_u_5.Position = UDim2.new(1, -v30, 0.32, 0)
+end
+v_u_2:GetPropertyChangedSignal("AbsoluteSize"):Connect(v31)
+local function v_u_54() -- name: render
+	-- upvalues: (copy) v_u_1, (copy) v_u_7, (ref) v_u_14, (copy) v_u_8, (ref) v_u_16, (copy) v_u_4
+	local v32 = v_u_1:GetAttribute("PobedaDays") or 0
+	local v33 = v_u_1:GetAttribute("PobedaBuilt") or 0
+	local v34 = v_u_1:GetAttribute("PobedaTotal") or 211
+	local v35 = v_u_7:GetAttribute("Batch")
+	local v36 = v_u_14.items[v35]
+	local v37
+	if v36 then
+		v37 = v_u_7:FindFirstChild(v_u_8[v35])
+	else
+		v37 = v36
+	end
+	local v38
+	if v37 then
+		v38 = v37:GetAttribute("Stock")
+	else
+		v38 = v37
+	end
+	local v39
+	if v32 >= 3 and v33 == v34 then
+		v39 = v34 > 0
+	else
+		v39 = false
+	end
+	local v40 = v39 and (v37 and v_u_16)
+	if v40 then
+		if v_u_16.Parent == v37 then
+			if v38 then
+				v40 = v38 > 0
+			else
+				v40 = v38
+			end
+		else
+			v40 = false
+		end
+	end
+	v_u_4.Tag.Title.Text = v36 and v_u_14.stock:format(v36, v38 or "\226\128\166") or (v35 == 0 and v_u_14.empty or v_u_14.loading)
+	v_u_4.Status.Text = v32 >= 3 and v_u_14.streak or v_u_14.goal
+	for v41 = 1, 3 do
+		local v42 = v_u_4["Day" .. v41]
+		local v43
+		if v41 <= v32 then
+			v43 = Color3.fromRGB(34, 139, 91)
+		else
+			v43 = Color3.fromRGB(112, 55, 33)
+		end
+		v42.BackgroundColor3 = v43
+		v42.Title.Text = (v41 <= v32 and "\226\156\147 " or "") .. v_u_14.day:format(v41)
+		v_u_4.Stage["Gift" .. v41].ImageTransparency = (v35 == 0 or v35 and v41 < v35) and 0.65 or 0
+	end
+	v_u_4.Built.Text = ("%s   %d / %d"):format(v_u_14.built, v33, v34)
+	local v44 = v_u_4.Track.Fill
+	local v45 = UDim2.fromScale
+	local v46 = v33 / math.max(1, v34)
+	v4
+  Script: Players.kimtan380.PlayerGui.PobedaDaily.Showcase
+  --- ISI Showcase ---
+local v1 = game:GetService("RunService")
+local v_u_2 = workspace:WaitForChild("UGC")
+local v_u_3 = {}
+local function v_u_9(p4) -- name: attach
+	-- upvalues: (copy) v_u_3
+	local v5 = p4:WaitForChild("Showcase", 15)
+	local v6 = p4:WaitForChild("GiftStand", 15)
+	if v5 and v6 then
+		local v7 = v6:WaitForChild("Edge"):WaitForChild("Crown")
+		local v8 = v6:WaitForChild("Plaque"):WaitForChild("Front"):WaitForChild("Caption")
+		v_u_3[p4] = {
+			["mesh"] = v5,
+			["origin"] = v5.CFrame,
+			["comets"] = { v6:WaitForChild("Comet1"), v6:WaitForChild("Comet2") },
+			["light"] = v7,
+			["title"] = v8
+		}
+	end
+end
+v_u_2.ChildAdded:Connect(function(p10)
+	-- upvalues: (copy) v_u_9
+	task.spawn(v_u_9, p10)
+end)
+v_u_2.ChildRemoved:Connect(function(p11)
+	-- upvalues: (copy) v_u_3
+	v_u_3[p11] = nil
+end)
+for _, v12 in v_u_2:GetChildren() do
+	task.spawn(v_u_9, v12)
+end
+local v_u_13 = { "TeddyCharm", "ChocolateBag", "SledBackpack" }
+local v_u_14 = require(game:GetService("ReplicatedStorage"):WaitForChild("PobedaLocale"))
+local v_u_15 = v_u_14.current()
+local function v_u_18() -- name: updateSign
+	-- upvalues: (ref) v_u_15
+	local v16 = workspace:FindFirstChild("GameMap")
+	for _, v17 in {
+		"Leaderboards",
+		"LeaderboardMoney_Empty",
+		"Leaderboard",
+		"SurfaceGui",
+		"TopBar",
+		"PName"
+	} do
+		if not v16 then
+			continue
+		end
+		v16 = v16:FindFirstChild(v17)
+	end
+	if v16 and v16.Text ~= v_u_15.board then
+		v16.AutoLocalize = false
+		v16.TextScaled = true
+		v16.Text = v_u_15.board
+	end
+end
+task.spawn(function()
+	-- upvalues: (ref) v_u_15, (copy) v_u_14, (copy) v_u_18
+	while script.Parent do
+		v_u_15 = v_u_14.current()
+		v_u_18()
+		task.wait(0.5)
+	end
+end)
+local v_u_19 = 0
+v1.Heartbeat:Connect(function(p20)
+	-- upvalues: (ref) v_u_19, (copy) v_u_2, (copy) v_u_3, (copy) v_u_13, (ref) v_u_15
+	v_u_19 = v_u_19 + p20
+	if v_u_19 >= 0.03333333333333333 and workspace.CurrentCamera then
+		v_u_19 = 0
+		local v21 = workspace:GetServerTimeNow()
+		local v22 = v_u_2:GetAttribute("Batch")
+		for v23, v24 in v_u_3 do
+			local v25 = table.find(v_u_13, v23.Name)
+			if not (v25 and v24.mesh.Parent) then
+				continue
+			end
+			local v26 = v25 == v22
+			local v27 = (workspace.CurrentCamera.CFrame.Position - v24.origin.Position).Magnitude < 78
+			local v28 = tostring(v22) .. tostring(v27) .. v_u_15.offer
+			if v24.mode ~= v28 then
+				v24.mode = v28
+				v24.title.AutoLocalize = false
+				v24.title.TextScaled = true
+				local v29 = v23:FindFirstChild("Collect")
+				if v29 then
+					v29.AutoLocalize = false
+					v29.ActionText = v_u_15.claim
+					v29.ObjectText = v_u_15.items[v25]
+				end
+				for _, v30 in v24.comets do
+					v30.Transparency = v27 and v26 and 0 or 1
+					v30.Trail.Enabled = v27 and v26
+				end
+				local v31 = v24.title
+				local v32
+				if v26 then
+					v32 = "\226\152\133  " .. v_u_15.items[v25] .. "  \226\152\133"
+				elseif v22 and (v22 == 0 or v25 < v22) then
+					v32 = v_u_15.sold
+				else
+					v32 = v_u_15.items[v25]
+				end
+				v31.Text = v32
+				local v33 = v24.title
+				local v34
+				if v26 then
+					v34 = Color3.fromRGB(177, 28, 25)
+				else
+					v34 = Color3.fromRGB(85, 41, 23)
+				end
+				v33.BackgroundColor3 = v34
+				for _, v35 in v24.light:GetChildren() do
+					local v36
+					if v27 then
+						v36 = v26 or v35.Name ~= "GoldSpiral"
+					else
+						v36 = v27
+					end
+					v35.Enabled = v36
+					v35.Rate = (v26 and 1 or 0.42) * ({
+						["GoldSpiral"] = 1.5,
+						["Stardust"] = 8,
+						["Twinkle"] = 6
+					})[v35.Name]
+				end
+			end
+			if not v27 then
+				
+  Script: Players.kimtan380.PlayerScripts.Informer
+  Script: Players.kimtan380.PlayerScripts.Music
+  Script: Players.kimtan380.PlayerScripts.ProximityPromptScript
+  Script: Players.kimtan380.PlayerScripts.WindController
+  Script: Players.kimtan380.PlayerScripts.WindController.WindLines
+  Script: Players.kimtan380.PlayerScripts.WindController.WindShake
+  Script: Players.kimtan380.PlayerScripts.WindController.WindShake.Settings
+  Script: Players.kimtan380.PlayerScripts.WindController.WindShake.Octree
+  Script: Players.kimtan380.PlayerScripts.WindController.WindShake.Octree.OctreeNode
+  Script: Players.kimtan380.PlayerScripts.WindController.WindShake.Octree.OctreeRegionUtils
+  Script: Players.kimtan380.PlayerScripts.CoreGUISetUp
+  Script: Players.kimtan380.PlayerScripts.LocalTeleportScript
+  Script: Players.kimtan380.PlayerScripts.GetFave
+  Script: Players.kimtan380.PlayerScripts.PlaySounds
+  Script: Players.kimtan380.PlayerScripts.pleasepleaseplease
+  Script: Players.kimtan380.PlayerScripts.VisualsController
+  Script: Players.kimtan380.PlayerScripts.GuideBeam
+  Script: Players.kimtan380.PlayerScripts.JuiceController
+  Script: Players.kimtan380.PlayerScripts.TravelFx
+  Script: Players.kimtan380.PlayerScripts.CarBar
+  Script: Players.kimtan380.PlayerScripts.ShopFx
+  Script: Players.kimtan380.PlayerScripts.ShopFx
+  Script: Players.kimtan380.PlayerScripts.PlayerModule
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.ClassicCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.CameraUtils
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.VRBaseCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.BaseOcclusion
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.VehicleCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.VehicleCamera.VehicleCameraCore
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.VehicleCamera.VehicleCameraConfig
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.CameraUI
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.ZoomController
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.ZoomController.Popper
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.TransparencyController
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.VRCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.Invisicam
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.Poppercam
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.CameraInput
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.CameraToggleStateController
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.VRCameraTeleportDetector
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.VRVehicleCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.BaseCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.LegacyCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.OrbitalCamera
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CameraModule.MouseLockController
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.Keyboard
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.TouchJump
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.ClickToMoveDisplay
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.DynamicThumbstick
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.Gamepad
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.BaseCharacterController
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.TouchThumbstick
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.VehicleController
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.PathDisplay
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.ClickToMoveController
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.VRNavigation
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.ControlModule.AvatarAbilitiesInterface
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CommonUtils.ConnectionUtil
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CommonUtils.CharacterUtil
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CommonUtils.FlagUtil
+  Script: Players.kimtan380.PlayerScripts.PlayerModule.CommonUtils.CameraWrapper
+  Script: Players.kimtan380.PlayerScripts.RbxCharacterSounds
+  Script: Players.kimtan380.PlayerScripts.RbxCharacterSounds.AtomicBinding
+  Script: Players.kimtan380.PlayerScripts.PlayerScriptsLoader
