@@ -1,0 +1,76 @@
+=== PELACAK 208 / 211 ===
+
+[1] GUI 208/211:
+  Players.kimtan380.PlayerGui.HUD.CarWidget.CarBar.Label => 3/80
+  Players.kimtan380.PlayerGui.PobedaDaily.Container.Built => Bangunan 208 / 211
+
+[2] FOLDER WORKSPACE:
+  bear [Model, 11 anak]: anim(0), ProximityScript(0), InitialPoses(147), Humanoid(2), AnimSaves(0), talk2(0)
+  TeloprtParts [Folder, 4 anak]: TeleportPart(1), TeleportPart(1), TeleportPart(1), TeleportPart(1)
+  GameMap [Folder, 16 anak]: BackClouds(71), SpawnerNPC(6), Cars(4), Town(20), CatScene(1), SoundBuzz(0)
+  UGC [Folder, 3 anak]: SledBackpack(9), ChocolateBag(9), TeddyCharm(9)
+  _Pilot_NewYear [Folder, 3 anak]: NY_G01_BulbString(5), NY_T02_TreeM(5), _ScaleAvatar(19)
+  NPC [Folder, 28 anak]: NPC_1427025859(24), NPC_277090397(22), NPC_1094960771(10), NPC_269299595(23), NPC_1157257843(22), NPC_1841929275(23)
+  yande_4707566 [Model, 24 anak]: Effects(0), Health(0), Animate(22), Shirt(0), Body Colors(0), Humanoid(9)
+  LMNeonFire [Model, 26 anak]: Animate(22), Health(0), Effects(0), Humanoid(9), Accessory (NurbsPath.001Accessory)(1), Accessory (GoldCandyStripeHeadphones)(1)
+  VfxLive [Folder, 0 anak]: 
+  kimtan380 [Model, 35 anak]: Shirt(0), Body Colors(0), Humanoid(9), Effects(0), Health(0), Animate(23)
+
+[3] FOLDER REPLICATEDSTORAGE:
+  Configure [ModuleScript, 0 anak]
+  NumberFormat [ModuleScript, 0 anak]
+  Guide [ModuleScript, 0 anak]
+  PobedaLocale [ModuleScript, 0 anak]
+  PobedaNotice [RemoteEvent, 0 anak]
+  JuiceGui [Folder, 1 anak]
+  PobedaVfx [Folder, 5 anak]
+  Fx [Folder, 4 anak]
+  ConfettiCircle [ImageLabel, 0 anak]
+  ConfettiSquare [ImageLabel, 0 anak]
+  ConfettiStar [ImageLabel, 0 anak]
+  map [Folder, 0 anak]
+  GuiTeamplate [Folder, 3 anak]
+  BuildingsStorage [Folder, 0 anak]
+  DataTable [Folder, 3 anak]
+  Remote [Folder, 10 anak]
+  Assets [Folder, 12 anak]
+
+[4] TOMBOL SENTUH / PROMPT DI MAP:
+  #1 [ProximityPrompt] Workspace.bear.body_2
+  #2 [TouchTransmitter] Workspace.TeloprtParts.TeleportPart
+  #3 [TouchTransmitter] Workspace.TeloprtParts.TeleportPart
+  #4 [TouchTransmitter] Workspace.TeloprtParts.TeleportPart
+  #5 [TouchTransmitter] Workspace.TeloprtParts.TeleportPart
+  #6 [TouchTransmitter] Workspace.GameMap.Town.IslandTP.Island270.PartTP | CKs_Kimtan | Телепорт на остров | Телепорт на остров
+  #7 [TouchTransmitter] Workspace.GameMap.Town.IslandTP.Island0.PartTP | LMNeonFire | Телепорт на остров | Телепорт на остров
+  #8 [TouchTransmitter] Workspace.GameMap.Town.IslandTP.Island90.PartTP | Свободно | Телепорт на остров | Телепорт на остров
+  #9 [TouchTransmitter] Workspace.GameMap.Town.IslandTP.Island180.PartTP | Свободно | Телепорт на остров | Телепорт на остров
+  #10 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop90.Lavka.btnUpgrade.Buttons | Уровень 2 | 100 лайков
+  #11 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop90.Lavka.Base | Уровень 2 | 100 лайков | Candy_Truffle - 2 Pack - 1498 Cocoa_Beans_Plain - 25 Cocoa_Beans_Fried - 169 Packaged_Candy - 4
+  #12 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop90.Lavka.Collect | Уровень 2 | 100 лайков | Candy_Truffle - 2 Pack - 1498 Cocoa_Beans_Plain - 25 Cocoa_Beans_Fried - 169 Packaged_Candy - 4
+  #13 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop180.Lavka.btnUpgrade.Buttons | Уровень 2 | 100 лайков
+  #14 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop180.Lavka.Base | Уровень 2 | 100 лайков | Cocoa_Beans_Plain - 8 Pack - 2696 Cocoa_Beans_Fried - 41 Packaged_Candy - 7
+  #15 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop180.Lavka.Collect | Уровень 2 | 100 лайков | Cocoa_Beans_Plain - 8 Pack - 2696 Cocoa_Beans_Fried - 41 Packaged_Candy - 7
+  #16 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop0.Lavka.btnUpgrade.Buttons | Уровень 2 | 100 лайков
+  #17 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop0.Lavka.Collect | Уровень 2 | 100 лайков | Cocoa_Beans_Fried - 1 Pack - 1676 | LMNeonFire
+  #18 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop270.Lavka.btnUpgrade.Buttons | Уровень 2 | 100 лайков
+  #19 [TouchTransmitter] Workspace.GameMap.Town.PlayersShop270.Lavka.Collect | Уровень 2 | 100 лайков | Cocoa_Beans_Plain - 11 Pack - 2901 Cocoa_Beans_Crumbled - 117 Cocoa_Beans_Fried - 26
+  #20 [TouchTransmitter] Workspace.GameMap.Tycoon270.Factory_Stage02_Line02_ChocolateBar_CandyStyle.Press.TouchPart
+  #21 [TouchTransmitter] Workspace.GameMap.Tycoon270.Factory_Stage02_Line02_ChocolateBar_CandyStyle.Oven.TouchPart
+  #22 [TouchTransmitter] Workspace.GameMap.Tycoon270.Factory_Stage02_Line02_ChocolateBar_CandyStyle.Packerv2.TouchPart
+  #23 [TouchTransmitter] Workspace.GameMap.Tycoon270.Factory_Stage02_Line02_ChocolateBar_CandyStyle.Crusher.TouchPart
+  #24 [TouchTransmitter] Workspace.GameMap.Tycoon270.Factory_Stage02_Line02_ChocolateBar_CandyStyle.Collector.Summa
+  #25 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_1.Collector.Summa
+  #26 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_1.Packerv2.TouchPart
+  #27 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_1.Crusher.TouchPart
+  #28 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_1.CandyPress.TouchPart
+  #29 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_1.Oven.TouchPart
+  #30 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_1.Mixer.TouchPart
+  #31 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_1.JellyMachine.TouchPart
+  #32 [TouchTransmitter] Workspace.GameMap.Tycoon270.Style_Island_Forest.TP_Island.Buttons | Телепорт на Лесной остров
+  #33 [TouchTransmitter] Workspace.GameMap.Tycoon270.Style_Island_Forest.TP_Base.Buttons | Телепорт на базу
+  #34 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_2.CandyPress.TouchPart
+  #35 [TouchTransmitter] Workspace.GameMap.Tycoon270.Line_CloudyCandys_2.JellyMachine.TouchPart
+
+[5] CEK TABEL 211 vs 208 DI MEMORI:
+  Tabel ukuran 211: 0 buah | ukuran 208: 0 buah
