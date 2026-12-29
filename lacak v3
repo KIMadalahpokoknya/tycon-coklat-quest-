@@ -1,0 +1,826 @@
+=== LACAK V3: BEDAH 3 TOMBOL (208/211) ===
+PobedaBuilt = 208 / 211
+myTycoon = Tycoon270
+otherTycoon = Tycoon0
+
+--- [Tycoon270.Line_Castle_01.btnChocolate] ---
+  Class=Model Pivot=-487.2877197265625, 126.20855712890625, 246.0572509765625 Children=7
+  -> Tycoon270.Line_Castle_01.btnChocolate.objVisible [BoolValue] Value=true
+  -> Tycoon270.Line_Castle_01.btnChocolate.Prevision [Folder]
+  -> Tycoon270.Line_Castle_01.btnChocolate.Prevision.button [ObjectValue] Value=btnCrusher
+  -> Tycoon270.Line_Castle_01.btnChocolate.Description [StringValue] Value=Прес конфетный
+  -> Tycoon270.Line_Castle_01.btnChocolate.objEnable [BoolValue] Value=false
+  -> Tycoon270.Line_Castle_01.btnChocolate.Cash [IntValue] Value=40
+  -> Tycoon270.Line_Castle_01.btnChocolate.KIM_Pin [BillboardGui]
+  -> Tycoon270.Line_Castle_01.btnChocolate.KIM_Pin.TextLabel [TextLabel] Text="🟢 INJAK INI: Line_Castle_01.btnChocolate"
+  -> Tycoon270.Line_Castle_01.btnChocolate.KIM_HL [Highlight]
+
+--- [Tycoon270.Line_Castle_01.btnMixer] ---
+  Class=Model Pivot=-494.1308288574219, -873.78955078125, 265.1792907714844 Children=6
+  -> Tycoon270.Line_Castle_01.btnMixer.Cash [IntValue] Value=44000
+  -> Tycoon270.Line_Castle_01.btnMixer.objEnable [BoolValue] Value=true
+  -> Tycoon270.Line_Castle_01.btnMixer.objVisible [BoolValue] Value=false
+  -> Tycoon270.Line_Castle_01.btnMixer.Description [StringValue] Value=Миксер
+  -> Tycoon270.Line_Castle_01.btnMixer.Prevision [Folder]
+  -> Tycoon270.Line_Castle_01.btnMixer.Prevision.button [ObjectValue] Value=btnCrusher
+  -> Tycoon270.Line_Castle_01.btnMixer.Buttons [Part] Pos=(-494.1,-873.8,265.2) Size=(3.4,1.0,3.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Line_Castle_01.btnMixer.Buttons.Mesh [SpecialMesh]
+  -> Tycoon270.Line_Castle_01.btnMixer.Buttons.BillboardGui [BillboardGui]
+  -> Tycoon270.Line_Castle_01.btnMixer.Buttons.BillboardGui.TextLabel [TextLabel] Text="Mixer"
+
+--- [Tycoon270.Factory_Decor_03.btnTop] ---
+  Class=Model Pivot=-395.84954833984375, -902.3877563476562, 3.7495346069335938 Children=7
+  -> Tycoon270.Factory_Decor_03.btnTop.Prevision [Folder]
+  -> Tycoon270.Factory_Decor_03.btnTop.Prevision.button1 [ObjectValue] Value=Roof_Floor2
+  -> Tycoon270.Factory_Decor_03.btnTop.Description [StringValue] Value=Трубы на крыше
+  -> Tycoon270.Factory_Decor_03.btnTop.objEnable [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.btnTop.objVisible [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.btnTop.Cash [IntValue] Value=-40
+  -> Tycoon270.Factory_Decor_03.btnTop.Buttons [Part] Pos=(-395.8,-902.4,3.7) Size=(3.4,1.0,3.0) Trans=0.20 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.btnTop.Buttons.Mesh [SpecialMesh]
+  -> Tycoon270.Factory_Decor_03.btnTop.Buttons.BillboardGui [BillboardGui]
+  -> Tycoon270.Factory_Decor_03.btnTop.Buttons.BillboardGui.TextLabel [TextLabel] Text="btnTop"
+  -> Tycoon270.Factory_Decor_03.btnTop.KIM_HL [Highlight]
+
+--- [Tycoon270.Factory_Decor_03.btnLogo] ---
+  Class=Model Pivot=-394.7750244140625, -902.3877563476562, -16.136573791503906 Children=7
+  -> Tycoon270.Factory_Decor_03.btnLogo.Prevision [Folder]
+  -> Tycoon270.Factory_Decor_03.btnLogo.Prevision.button1 [ObjectValue] Value=Roof_Floor2
+  -> Tycoon270.Factory_Decor_03.btnLogo.Description [StringValue] Value=Логотип
+  -> Tycoon270.Factory_Decor_03.btnLogo.objEnable [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.btnLogo.Cash [IntValue] Value=-40
+  -> Tycoon270.Factory_Decor_03.btnLogo.objVisible [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.btnLogo.Buttons [Part] Pos=(-394.8,-902.4,-16.1) Size=(3.4,1.0,3.0) Trans=0.20 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.btnLogo.Buttons.BillboardGui [BillboardGui]
+  -> Tycoon270.Factory_Decor_03.btnLogo.Buttons.BillboardGui.TextLabel [TextLabel] Text="btnLogo"
+  -> Tycoon270.Factory_Decor_03.btnLogo.Buttons.Mesh [SpecialMesh]
+  -> Tycoon270.Factory_Decor_03.btnLogo.KIM_HL [Highlight]
+
+--- [Tycoon270.Factory_Decor_03.Top3] ---
+  Class=Model Pivot=-443.18707275390625, -783.1451416015625, 20.1392822265625 Children=6
+  -> Tycoon270.Factory_Decor_03.Top3.objEnable [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.Top3.objVisible [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.Top3.Prevision [Folder]
+  -> Tycoon270.Factory_Decor_03.Top3.Prevision.Value [ObjectValue] Value=btnTop
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-444.8,-781.0,16.4) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-444.8,-780.2,16.4) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-443.2,-781.0,24.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-443.2,-780.2,24.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-445.0,-781.0,23.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-445.0,-780.2,23.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-441.3,-780.2,16.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-441.3,-781.0,16.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-443.0,-781.0,16.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-443.0,-780.2,16.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-446.4,-781.0,22.6) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-446.4,-780.2,22.6) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-439.3,-780.2,21.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-439.3,-781.0,21.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-447.1,-781.0,19.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-447.1,-780.2,19.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-447.1,-781.0,21.0) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-447.1,-780.2,21.0) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-440.2,-781.0,22.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-440.2,-780.2,22.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-441.7,-781.0,23.9) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-441.7,-780.2,23.9) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-446.3,-781.0,17.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-446.3,-780.2,17.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-439.1,-780.2,19.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-439.1,-781.0,19.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-439.9,-781.0,17.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-439.9,-780.2,17.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-814.5,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-815.9,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-812.9,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-813.7,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-815.1,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-441.7,-781.9,23.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-446.4,-781.9,22.6) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-447.1,-781.9,19.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-439.2,-781.9,19.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-444.8,-781.9,16.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-443.0,-781.9,16.1) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-439.9,-781.9,17.7) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-447.2,-781.9,21.0) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-443.2,-781.9,24.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-440.2,-781.9,22.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-446.3,-781.9,17.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-441.3,-781.9,16.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-439.3,-781.9,21.3) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-445.0,-781.9,23.8) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-439.9,-785.3,17.7) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-446.4,-785.3,22.6) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-440.2,-785.3,22.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-443.2,-785.3,24.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-447.1,-785.3,19.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-439.2,-785.3,19.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-447.2,-785.3,21.0) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-446.3,-785.3,17.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-441.3,-785.3,16.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-444.8,-785.3,16.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-445.0,-785.3,23.8) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-443.0,-785.3,16.1) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-439.3,-785.3,21.3) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-441.7,-785.3,23.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-800.5,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-798.3,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-801.3,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-799.9,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-443.2,-799.1,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-443.2,-802.8,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-443.2,-780.9,20.1) Size=(1.0,9.7,9.7) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-443.2,-796.9,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-443.2,-787.7,20.1) Size=(1.3,11.8,11.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union.Attachment [Attachment]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union.Attachment.Mist [ParticleEmitter]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-443.2,-817.3,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Part [Part] Pos=(-443.2,-783.1,20.1) Size=(1.3,11.8,11.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-443.1,-790.2,20.1) Size=(3.7,11.6,11.6) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-443.2,-811.5,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Part [Part] Pos=(-443.2,-782.0,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Part [Part] Pos=(-443.2,-808.8,20.1) Size=(40.4,9.8,8.6) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-461.4,-790.8,-30.7) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-461.5,-790.9,-30.7) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-459.1,-790.8,-24.0) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-459.2,-790.9,-24.0) Size=(0.6,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-467.0,-790.8,-33.5) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-467.0,-790.9,-33.5) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-472.6,-790.9,-16.4) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-472.6,-790.8,-16.3) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-461.4,-814.1,-30.7) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-461.5,-814.2,-30.7) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-476.4,-814.1,-20.7) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-476.3,-814.2,-20.7) Size=(0.6,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-476.4,-790.8,-20.7) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-476.3,-790.9,-20.7) Size=(0.6,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-462.0,-790.9,-17.8) Size=(0.5,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-462.0,-790.8,-17.7) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-462.0,-814.2,-17.8) Size=(0.5,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-462.0,-814.1,-17.7) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-472.6,-814.1,-16.3) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-472.6,-814.2,-16.4) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-467.1,-790.8,-15.4) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-467.2,-790.9,-15.4) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-477.1,-814.2,-26.9) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-477.1,-814.1,-26.9) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-473.2,-790.8,-32.2) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-473.2,-790.9,-32.1) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-459.2,-814.2,-24.0) Size=(0.6,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-459.1,-814.1,-24.0) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-477.1,-790.8,-26.9) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-477.1,-790.9,-26.9) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-467.0,-814.2,-33.5) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-467.0,-814.1,-33.5) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-467.1,-814.1,-15.4) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-467.2,-814.2,-15.4) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.Union [UnionOperation] Pos=(-473.2,-814.2,-32.1) Size=(0.4,4.7,3.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Window.PlatformPart [UnionOperation] Pos=(-473.2,-814.1,-32.2) Size=(0.1,3.9,2.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Model.Part [Part] Pos=(-468.1,-743.4,-24.5) Size=(1.8,25.7,6.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Model.Part [Part] Pos=(-468.1,-742.3,-24.5) Size=(0.4,24.9,6.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Model.Part [Part] Pos=(-468.1,-742.8,-24.5) Size=(1.8,25.7,5.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Model.Part [Part] Pos=(-468.1,-744.4,-24.5) Size=(0.4,24.9,6.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Model.Part [Part] Pos=(-468.1,-747.6,-24.5) Size=(1.8,25.7,6.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Model.Part [Part] Pos=(-468.1,-746.2,-24.5) Size=(6.0,21.8,5.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-462.6,-765.2,-17.6) Size=(4.2,17.9,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-459.4,-765.2,-24.5) Size=(4.2,17.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-476.5,-765.1,-21.6) Size=(4.2,17.6,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-470.7,-765.0,-16.0) Size=(4.2,17.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.2,-765.4,-24.5) Size=(18.3,18.2,18.2) Trans=0.15 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.4,-765.1,-33.2) Size=(4.2,17.7,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.2,-764.7,-24.5) Size=(19.9,14.9,14.9) Trans=0.10 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-475.5,-765.1,-29.5) Size=(4.2,17.7,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-462.2,-764.9,-31.1) Size=(4.2,18.0,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.2,-753.3,-24.5) Size=(2.1,19.3,19.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Union [UnionOperation] Pos=(-468.1,-749.7,-24.5) Size=(5.2,17.9,17.9) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.1,-755.4,-24.5) Size=(2.4,21.8,21.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.2,-764.8,-24.4) Size=(2.4,20.4,21.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Union [UnionOperation] Pos=(-468.1,-783.8,-24.6) Size=(8.0,21.4,21.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.2,-794.0,-24.5) Size=(1.2,21.9,20.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.2,-817.5,-24.5) Size=(1.2,21.9,20.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.0,-787.7,-24.5) Size=(1.2,21.9,20.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Union [UnionOperation] Pos=(-468.1,-780.1,-24.6) Size=(8.0,21.4,21.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Union [UnionOperation] Pos=(-468.1,-807.2,-24.6) Size=(8.0,21.4,21.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Union [UnionOperation] Pos=(-468.1,-798.0,-24.6) Size=(8.0,21.4,21.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.0,-811.1,-24.5) Size=(1.2,21.9,20.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.2,-803.6,-24.5) Size=(53.7,18.2,18.2) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Union [UnionOperation] Pos=(-468.1,-821.4,-24.6) Size=(8.0,21.4,21.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.RoofLightTower.Part [Part] Pos=(-468.1,-775.0,-24.5) Size=(2.4,21.8,21.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-465.8,-781.0,22.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-465.8,-780.2,22.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-467.3,-780.2,23.9) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-467.3,-781.0,23.9) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-464.9,-781.0,21.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-464.9,-780.2,21.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-464.8,-780.2,19.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-464.8,-781.0,19.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-472.7,-780.2,21.0) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-472.7,-781.0,21.0) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-470.5,-781.0,16.4) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-470.5,-780.2,16.4) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-466.9,-780.2,16.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-466.9,-781.0,16.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-471.9,-780.2,17.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-471.9,-781.0,17.5) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-468.8,-781.0,24.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-468.8,-780.2,24.2) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-468.6,-780.2,16.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-468.6,-781.0,16.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-472.0,-780.2,22.6) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-472.0,-781.0,22.6) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-472.7,-780.2,19.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-472.7,-781.0,19.1) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-470.6,-781.0,23.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Model.Part [Part] Pos=(-470.6,-780.2,23.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-465.6,-781.0,17.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-465.6,-780.2,17.8) Size=(0.4,1.0,1.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.9,-813.7,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.9,-815.1,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.8,-814.5,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.8,-812.9,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.8,-815.9,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-464.8,-785.3,19.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-467.3,-785.3,23.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-464.9,-785.3,21.3) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-466.9,-785.3,16.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-465.8,-785.3,22.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-468.7,-785.3,16.1) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-472.8,-785.3,21.0) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-470.6,-785.3,23.8) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-470.5,-785.3,16.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-465.5,-785.3,17.7) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-471.9,-785.3,17.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-472.8,-785.3,19.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-472.0,-785.3,22.6) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Strings.Part [Part] Pos=(-468.8,-785.3,24.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.8,-798.3,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.8,-801.3,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.9,-800.5,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.9,-799.1,20.1) Size=(0.4,10.1,10.1) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Model.Part [Part] Pos=(-468.8,-799.9,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light [Model]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-470.5,-781.9,16.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-471.9,-781.9,17.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-466.9,-781.9,16.5) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-465.8,-781.9,22.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-464.8,-781.9,19.4) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-467.3,-781.9,23.9) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-468.8,-781.9,24.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-465.5,-781.9,17.7) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-464.9,-781.9,21.3) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-472.0,-781.9,22.6) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-470.6,-781.9,23.8) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-472.8,-781.9,19.2) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-468.7,-781.9,16.1) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.light.Part [Part] Pos=(-472.8,-781.9,21.0) Size=(3.8,0.8,0.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Part [Part] Pos=(-468.8,-783.1,20.1) Size=(1.3,11.8,11.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-468.8,-780.9,20.1) Size=(1.0,9.7,9.7) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Part [Part] Pos=(-468.8,-782.0,20.1) Size=(1.2,10.5,10.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-468.8,-802.8,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Part [Part] Pos=(-468.8,-808.8,20.1) Size=(40.4,9.8,8.6) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-468.8,-796.9,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-468.8,-811.5,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-468.8,-790.2,20.1) Size=(3.7,11.6,11.6) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-468.8,-787.7,20.1) Size=(1.3,11.8,11.8) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union.Attachment [Attachment]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union.Attachment.Mist [ParticleEmitter]
+  -> Tycoon270.Factory_Decor_03.Top3.SmokePipeRoof.Union [UnionOperation] Pos=(-468.8,-817.3,20.1) Size=(1.7,10.4,10.4) Trans=0.00 Touch=true Collide=true
+
+--- [Tycoon270.Factory_Decor_03.Logo_2] ---
+  Class=Model Pivot=-399.7046813964844, -879.7514038085938, -4.685024261474609 Children=4
+  -> Tycoon270.Factory_Decor_03.Logo_2.objEnable [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.Logo_2.Prevision [Folder]
+  -> Tycoon270.Factory_Decor_03.Logo_2.Prevision.Value [ObjectValue] Value=btnLogo
+  -> Tycoon270.Factory_Decor_03.Logo_2.objVisible [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_03.Logo_2.Logo [Model]
+  -> Tycoon270.Factory_Decor_03.Logo_2.Logo.Victory [MeshPart] Pos=(-399.5,-882.7,-5.0) Size=(15.2,4.2,0.5) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Logo_2.Logo.Basis [MeshPart] Pos=(-400.3,-882.6,-4.8) Size=(18.0,5.5,1.9) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Logo_2.Logo.Outline [MeshPart] Pos=(-400.3,-882.6,-4.8) Size=(18.4,5.9,2.3) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Logo_2.Logo.Outline_Flag [MeshPart] Pos=(-399.2,-880.0,-8.0) Size=(6.7,2.5,0.9) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Logo_2.Logo.Flag [MeshPart] Pos=(-399.2,-880.0,-8.0) Size=(5.8,2.1,0.9) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_03.Logo_2.Logo.Taste [MeshPart] Pos=(-399.5,-884.5,-4.4) Size=(5.0,0.5,0.3) Trans=0.00 Touch=true Collide=true
+
+--- [Tycoon270.Factory_Decor_02.btnRoof] ---
+  Class=Model Pivot=-477.1730041503906, -875.642333984375, 1.0542535781860352 Children=6
+  -> Tycoon270.Factory_Decor_02.btnRoof.objEnable [BoolValue] Value=true
+  -> Tycoon270.Factory_Decor_02.btnRoof.objVisible [BoolValue] Value=false
+  -> Tycoon270.Factory_Decor_02.btnRoof.Description [StringValue] Value=Крыша
+  -> Tycoon270.Factory_Decor_02.btnRoof.Prevision [Folder]
+  -> Tycoon270.Factory_Decor_02.btnRoof.Prevision.button1 [ObjectValue] Value=btnBack
+  -> Tycoon270.Factory_Decor_02.btnRoof.Prevision.button1 [ObjectValue] Value=btnRight
+  -> Tycoon270.Factory_Decor_02.btnRoof.Prevision.button1 [ObjectValue] Value=btnLeft
+  -> Tycoon270.Factory_Decor_02.btnRoof.Prevision.button1 [ObjectValue] Value=btnFront
+  -> Tycoon270.Factory_Decor_02.btnRoof.Cash [IntValue] Value=180
+  -> Tycoon270.Factory_Decor_02.btnRoof.Buttons [Part] Pos=(-477.2,-875.6,1.1) Size=(3.4,1.0,3.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon270.Factory_Decor_02.btnRoof.Buttons.Mesh [SpecialMesh]
+  -> Tycoon270.Factory_Decor_02.btnRoof.Buttons.BillboardGui [BillboardGui]
+  -> Tycoon270.Factory_Decor_02.btnRoof.Buttons.BillboardGui.TextLabel [TextLabel] Text="btnRoof"
+
+--- [Tycoon0.Line_Castle_01.btnChocolate] ---
+  Class=Model Pivot=246.0572509765625, -873.7914428710938, 487.2877197265625 Children=5
+  -> Tycoon0.Line_Castle_01.btnChocolate.objVisible [BoolValue] Value=false
+  -> Tycoon0.Line_Castle_01.btnChocolate.Prevision [Folder]
+  -> Tycoon0.Line_Castle_01.btnChocolate.Prevision.button [ObjectValue] Value=btnCrusher
+  -> Tycoon0.Line_Castle_01.btnChocolate.Description [StringValue] Value=Прес конфетный
+  -> Tycoon0.Line_Castle_01.btnChocolate.objEnable [BoolValue] Value=false
+  -> Tycoon0.Line_Castle_01.btnChocolate.Cash [IntValue] Value=40
+
+--- [Tycoon0.Factory_Decor_03.btnTop] ---
+  Class=Model Pivot=3.7495346069335938, -902.3877563476562, 395.84954833984375 Children=6
+  -> Tycoon0.Factory_Decor_03.btnTop.Prevision [Folder]
+  -> Tycoon0.Factory_Decor_03.btnTop.Prevision.button1 [ObjectValue] Value=Roof_Floor2
+  -> Tycoon0.Factory_Decor_03.btnTop.Description [StringValue] Value=Трубы на крыше
+  -> Tycoon0.Factory_Decor_03.btnTop.objEnable [BoolValue] Value=false
+  -> Tycoon0.Factory_Decor_03.btnTop.objVisible [BoolValue] Value=false
+  -> Tycoon0.Factory_Decor_03.btnTop.Cash [IntValue] Value=-40
+  -> Tycoon0.Factory_Decor_03.btnTop.Buttons [Part] Pos=(3.7,-902.4,395.8) Size=(3.4,1.0,3.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon0.Factory_Decor_03.btnTop.Buttons.BillboardGui [BillboardGui]
+  -> Tycoon0.Factory_Decor_03.btnTop.Buttons.BillboardGui.TextLabel [TextLabel] Text="btnTop"
+  -> Tycoon0.Factory_Decor_03.btnTop.Buttons.Mesh [SpecialMesh]
+
+--- [Tycoon0.Factory_Decor_01.btnFront] ---
+  Class=Model Pivot=2.232853889465332, -902.1556396484375, 424.81103515625 Children=6
+  -> Tycoon0.Factory_Decor_01.btnFront.Cash [IntValue] Value=40
+  -> Tycoon0.Factory_Decor_01.btnFront.objEnable [BoolValue] Value=false
+  -> Tycoon0.Factory_Decor_01.btnFront.Prevision [Folder]
+  -> Tycoon0.Factory_Decor_01.btnFront.Prevision.button1 [ObjectValue] Value=btnPack
+  -> Tycoon0.Factory_Decor_01.btnFront.objVisible [BoolValue] Value=false
+  -> Tycoon0.Factory_Decor_01.btnFront.Description [StringValue] Value=Вход
+  -> Tycoon0.Factory_Decor_01.btnFront.Buttons [Part] Pos=(2.2,-902.2,424.8) Size=(3.4,1.0,3.0) Trans=0.00 Touch=true Collide=true
+  -> Tycoon0.Factory_Decor_01.btnFront.Buttons.BillboardGui [BillboardGui]
+  -> Tycoon0.Factory_Decor_01.btnFront.Buttons.BillboardGui.TextLabel [TextLabel] Text="FRONT"
+  -> Tycoon0.Factory_Decor_01.btnFront.Buttons.Mesh [SpecialMesh]
+
+=== REPLICATEDSTORAGE.REMOTE ===
+  TeleportRequest [RemoteEvent]
+  TeleportTrigger [RemoteEvent]
+  CutSceneBind [BindableEvent]
+  AchievementGive [BindableEvent]
+  EventCommand [RemoteEvent]
+  ClientInformer [RemoteEvent]
+  BindCommand [BindableEvent]
+  RemoteCommand [RemoteFunction]
+  Travel [RemoteEvent]
+  ShopSale [RemoteEvent]
+
+=== BUILDINGSSTORAGE & ASSETS ===
+Folder BuildingsStorage (0 anak):
+Folder Assets (12 anak):
+  - AnimateR15 [Script, 21 anak]
+  - AnimateR6 [Script, 10 anak]
+  - Drop [Folder, 4 anak]
+  - Coin [Model, 2 anak]
+  - Cars [Folder, 4 anak]
+  - BonusEffect [ParticleEmitter, 0 anak]
+  - ExchangeEffect [ParticleEmitter, 0 anak]
+  - Misha [Model, 2 anak]
+  - Price [BillboardGui, 3 anak]
+  - Candy [Folder, 13 anak]
+  - Sound [Folder, 11 anak]
+  - CloudToTeleport [MeshPart, 0 anak]
+
+=== DECOMPILE: Players.kimtan380.PlayerGui.HUD.PobedaProgress.Progress ===
+script.Parent.Visible = false
+
+=== DECOMPILE: Players.kimtan380.PlayerScripts.GuideBeam ===
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = require(v2:WaitForChild("Guide"))
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = Color3.fromRGB(255, 214, 84)
+local v_u_6 = Color3.fromRGB(128, 255, 158)
+local v_u_7 = Color3.fromRGB(255, 214, 84)
+local v_u_8 = nil
+local v_u_9 = nil
+local v_u_10 = nil
+local v_u_11 = nil
+local function v16(p12, p13) -- name: draw
+	-- upvalues: (copy) v_u_4, (ref) v_u_9, (ref) v_u_10, (ref) v_u_8, (ref) v_u_11
+	local v14 = v_u_4.Character
+	if v14 then
+		v14 = v14:FindFirstChild("HumanoidRootPart")
+	end
+	if v14 == nil then
+		return
+	else
+		local v15
+		if p12:IsA("Model") then
+			v15 = p12.PrimaryPart or p12:FindFirstChildWhichIsA("BasePart", true)
+		else
+			v15 = p12
+		end
+		if v15 ~= nil then
+			v_u_9 = Instance.new("Attachment")
+			v_u_9.Parent = v14
+			v_u_10 = Instance.new("Attachment")
+			v_u_10.Parent = v15
+			v_u_8 = Instance.new("Beam")
+			v_u_8.Attachment0 = v_u_9
+			v_u_8.Attachment1 = v_u_10
+			v_u_8.Color = ColorSequence.new(p13)
+			v_u_8.Texture = "rbxassetid://2557513411"
+			v_u_8.TextureMode = Enum.TextureMode.Wrap
+			v_u_8.TextureSpeed = 2
+			v_u_8.Brightness = 10
+			v_u_8.LightEmission = 0
+			v_u_8.LightInfluence = 0
+			v_u_8.FaceCamera = false
+			v_u_8.Segments = 1
+			v_u_8.Parent = v_u_9
+			v_u_11 = p12
+		end
+	end
+end
+local function v_u_28(p17) -- name: freeBase
+	local v18 = workspace:FindFirstChild("GameMap")
+	if v18 == nil then
+		return nil
+	end
+	local v19 = (1 / 0)
+	local v20 = nil
+	for _, v21 in ipairs(v18:GetChildren()) do
+		local v22 = string.match
+		local v23 = v21.Name
+		local v24 = tonumber(v22(v23, "^Tycoon(%d+)$"))
+		local v25
+		if v24 then
+			v25 = v21:FindFirstChild("Owner")
+		else
+			v25 = v24
+		end
+		if not v25 or v25.Value ~= nil then
+			continue
+		end
+		local v26 = workspace:FindFirstChild("GameMap")
+		if v26 then
+			v26 = v26:FindFirstChild("Town")
+		end
+		if v26 then
+			v26 = v26:FindFirstChild("PlayersShop" .. v24)
+		end
+		if v26 then
+			v26 = v26:FindFirstChild("Lavka")
+		end
+		if v26 then
+			v26 = v26:FindFirstChild("Base")
+		end
+		if not v26 then
+			continue
+		end
+		local v27 = (v26.Position - p17.Position).Magnitude
+		if v27 >= v19 then
+			continue
+		end
+		v20 = v26
+		v19 = v27
+	end
+	return v20
+end
+local function v_u_45(p29, p30) -- name: affordableBuild
+	-- upvalues: (copy) v_u_4
+	local v31 = v_u_4:FindFirstChild("DataBase")
+	local v32
+	if v31 then
+		v32 = v31:FindFirstChild("Money")
+	else
+		v32 = v31
+	end
+	if v31 then
+		v31 = v31:FindFirstChild("Likes")
+	end
+	if v32 == nil then
+		return nil
+	end
+	local v33 = (1 / 0)
+	local v34 = nil
+	local v35 = nil
+	for _, v36 in ipairs(p29:GetDescendants()) do
+		if not v36:IsA("Model") then
+			continue
+		end
+		local v37 = v36.Name
+		if string.sub(v37, 1, 3) ~= "btn" then
+			continue
+		end
+		local v38 = v36:FindFirstChild("objVisible")
+		local v39 = v36:FindFirstChild("objEnable")
+		local v40 = v36:FindFirstChild("Cash")
+		local v41 = v36:FindFirstChild("Buttons")
+		if not v38 or (v38.Value ~= true or (not v39 or (v39.Value ~= false or not v40))) then
+			continue
+		end
+		local v42 = v40.Value
+		local v43
+		if v42 >= 0 then
+			v43 = v42 <= v32.Value
+		elseif v31 == nil then
+			v43 = false
+		else
+			v43 = -v42 <= v31.Value
+		end
+		if not v43 or (not v41 or (not v41:IsA("BasePart") or v41.Position.Y <= -100)) then
+			continue
+		end
+		local v44 = (v41.Position - p30.Position).Magnitude
+		if v44 >= v33 then
+			continue
+		end
+		v35 = v36.Name
+		v34 = v41
+		v33 = v44
+	end
+	return v34, v35
+end
+local function v63() -- name: goal
+	-- upvalues: (copy) v_u_4, (copy) v_u_28, (copy) v_u_5, (copy) v_u_3, (copy) v_u_7, (copy) v_u_45, (copy) v_u_6
+	local v46 = v_u_4.Character
+	local v47
+	if v46 then
+		v47 = v46:FindFirstChild("HumanoidRootPart")
+	else
+		v47 = v46
+	end
+	if v47 == nil then
+		return nil
+	end
+	local v48 = v_u_4:FindFirstChild("Claimed")
+	if v48 == nil or v48.Value == nil then
+		return v_u_28(v47), v_u_5, v_u_3.TEXT.claim, "claim"
+	end
+	local v49, v50 = v_u_3.tutorial()
+	if v49 then
+		local v51 = v_u_4:FindFirstChild("PlayerGui")
+		if v51 then
+			v51 = v51:FindFirstChild("Tutorial")
+		end
+		local v52
+		if v51 then
+			v52 = v51:FindFirstChild("MainFrame")
+		else
+			v52 = v51
+		end
+		local v53 = v51 ~= nil and v51.Enabled
+		if v53 then
+			if v52 == nil then
+				v53 = false
+			else
+				v53 = v52.Visible
+			end
+		end
+		if v53 then
+			return v49, v_u_7, v50, "tutorial"
+		end
+	end
+	local v54, v55 = v_u_45(v48.Value, v47)
+	if v54 then
+		local v56
+		if v55 == nil then
+			v56 = false
+		else
+			v56 = string.sub(v55, 1, 9) == "btnIsland"
+		end
+		local v57 = v_u_7
+		local v58
+		if v56 then
+			v58 = v_u_3.TEXT.island
+		else
+			v58 = v_u_3.TEXT.build
+		end
+		return v54, v57, v58, "build"
+	end
+	if v49 then
+		return v49, v_u_7, v50, "tutorial"
+	end
+	if v46:FindFirstChild("DropFolder") == nil then
+		return nil
+	end
+	local v59 = string.match
+	local v60 = v48.Value.Name
+	local v61 = tonumber(v59(v60, "^Tycoon(%d+)$"))
+	local v62
+	if v61 then
+		v62 = workspace:FindFirstChild("GameMap")
+		if v62 then
+			v62 = v62:FindFirstChild("Town")
+		end
+		if v62 then
+			v62 = v62:FindFirstChild("PlayersShop" .. v61)
+		end
+		if v62 then
+			v62 = v62:FindFirstChild("Lavka")
+		end
+	else
+		v62 = v61
+	end
+	if v62 then
+		v62 = v62:FindFirstChild("Collect")
+	end
+	return v62, v_u_6, v_u_3.TEXT.sell, "sell"
+end
+local v_u_64 = nil
+local v_u_65 = 0
+local v_u_66 = os.clock()
+local v_u_67 = nil
+local function v77(p68) -- name: updateHint
+	-- upvalues: (ref) v_u_64, (ref) v_u_65, (ref) v_u_66, (copy) v_u_4, (ref) v_u_67
+	local v69 = os.clock()
+	if p68 ~= v_u_64 then
+		v_u_64 = p68
+		v_u_65 = not p68 and 0 or v69 + 6
+		v_u_66 = v69
+	end
+	local v70 = v_u_4.Character
+	if v70 then
+		v70 = v70:FindFirstChild("HumanoidRootPart")
+	end
+	if v70 and (v_u_67 == nil or (v70.Position - v_u_67).Magnitude > 4) then
+		v_u_67 = v70.Position
+		v_u_66 = v69
+	end
+	if p68 and v69 - v_u_66 >= 30 then
+		v_u_65 = v69 + 6
+		v_u_66 = v69
+	end
+	local v71 = v_u_4:FindFirstChild("PlayerGui")
+	if v71 then
+		v71 = v71:FindFirstChild("HUD")
+	end
+	if v71 then
+		v71 = v71:FindFirstChild("IdleHint")
+	end
+	local v72
+	if v71 then
+		v72 = v71:FindFirstChild("Text")
+	else
+		v72 = v71
+	end
+	if v71 and v72 then
+		local v73
+		if p68 == nil or v69 >= v_u_65 then
+			v73 = false
+		else
+			local v74 = v_u_4:FindFirstChild("PlayerGui")
+			if v74 then
+				v74 = v74:FindFirstChild("Tutorial")
+			end
+			local v75
+			if v74 then
+				v75 = v74:FindFirstChild("MainFrame")
+			else
+				v75 = v74
+			end
+			local v76 = v74 ~= nil and v74.Enabled
+			if v76 then
+				if v75 == nil then
+					v76 = false
+				else
+					v76 = v75.Visible
+				end
+			end
+			v73 = not v76
+		end
+		if v73 then
+			v72.Text = p68
+		end
+		v71.Visible = v73
+	end
+end
+local v78 = v_u_10
+local v79 = v_u_9
+local v80 = v_u_8
+local v81 = v_u_11
+while true do
+	task.wait(0.5)
+	local v82, v83, v84, v85, v86 = pcall(v63)
+	if not v82 then
+		v83 = nil
+		v85 = nil
+	end
+	v77(v83 and v85 and v85 or nil)
+	if v83 and (v_u_4:GetAttribute("TravelTo") ~= "town" and (v86 == "build" or v86 == "sell")) then
+		v83 = nil
+	end
+	if v83 == v81 then
+		if not v80 or v79 ~= nil and (v79.Parent ~= nil and v83.Parent ~= nil) then
+			continue
+		end
+		if v80 then
+			v80:Destroy()
+		end
+		if v79 then
+			v79:Destroy()
+		end
+		if v78 then
+			v78:Destroy()
+		end
+		v_u_8 = nil
+		v_u_9 = nil
+		v_u_10 = nil
+		v_u_11 = nil
+		v78 = v_u_10
+		v79 = v_u_9
+		v80 = v_u_8
+		v81 = v_u_11
+	else
+		if v80 then
+			v80:Destroy()
+		end
+		if v79 then
+			v79:Destroy()
+		end
+		if v78 then
+			v78:Destroy()
+		end
+		v_u_8 = nil
+		v_u_9 = nil
+		v_u_10 = nil
+		v_u_11 = nil
+		if v83 then
+			v16(v83, v84)
+			v78 = v_u_10
+			v79 = v_u_9
+			v80 = v_u_8
+			v81 = v_u_11
+		else
+			v78 = v_u_10
+			v79 = v_u_9
+			v80 = v_u_8
+			v81 = v_u_11
+		end
+	end
+end
+
+=== DECOMPILE: Players.kimtan380.PlayerScripts.Informer ===
+tick()
+local v1 = game:GetService("Players")
+local v_u_2 = game:GetService("StarterGui")
+local v3 = game:GetService("ReplicatedStorage")
+require(v3:WaitForChild("Configure"))
+local _ = v1.LocalPlayer
+local v4 = workspace:WaitForChild("GameMap"):WaitForChild("GameLoaded")
+local v5 = v3.Remote:WaitForChild("ClientInformer")
+function onRemote(p6) -- name: onRemote
+	-- upvalues: (copy) v_u_2
+	v_u_2:SetCore("SendNotification", p6)
+end
+v5.OnClientEvent:Connect(onRemote)
+repeat
+	task.wait(1)
+until v4.Value == true
