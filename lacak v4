@@ -1,0 +1,3813 @@
+=== LACAK V4: CEK STOK UGC & FULL SCRIPT KLAIM ===
+
+[1] ATRIBUT LOCALPLAYER:
+  PobedaBuilt = 208
+  TravelTo = factory
+  VisitUTC = 20817
+  DailyWelcome = false
+  PobedaTotal = 211
+  PobedaDays = 3
+
+[2] WORKSPACE.UGC & STOCK:
+  UGC Attr Batch = 1
+  Item: SledBackpack [Part]
+    Prompt: Workspace.UGC.SledBackpack.Collect Enabled=true Action="Ambil hadiah" Object="Ransel" Dist=9.0 Hold=0.35
+  Item: ChocolateBag [Part]
+    Prompt: Workspace.UGC.ChocolateBag.Collect Enabled=true Action="Ambil hadiah" Object="Tas" Dist=9.0 Hold=0.35
+  Item: TeddyCharm [Part]
+    Attr Stock = 50
+    Prompt: Workspace.UGC.TeddyCharm.Collect Enabled=true Action="Ambil hadiah" Object="Gantungan kunci" Dist=9.0 Hold=0.35
+
+=== FULL DECOMPILE: Players.kimtan380.PlayerGui.PobedaDaily.Daily ===
+local v_u_1 = game.Players.LocalPlayer
+local v_u_2 = script.Parent
+local v_u_3 = v_u_2.Parent
+local v_u_4 = v_u_2:WaitForChild("Container")
+local v_u_5 = v_u_2:WaitForChild("Offer")
+local v6 = game:GetService("ProximityPromptService")
+local v_u_7 = workspace:WaitForChild("UGC")
+local v_u_8 = { "TeddyCharm", "ChocolateBag", "SledBackpack" }
+local v9 = game:GetService("ReplicatedStorage")
+local v_u_10 = require(v9:WaitForChild("PobedaLocale"))
+local v_u_11 = v_u_2:WaitForChild("Notice")
+local v_u_12 = v_u_10.current()
+v_u_2.AutoLocalize = false
+local function v13() -- name: translate
+	-- upvalues: (ref) v_u_12, (copy) v_u_10, (copy) v_u_5, (copy) v_u_4
+	v_u_12 = v_u_10.current()
+	v_u_5.Caption.Text = v_u_12.offer
+	v_u_4.Header.Title.Text = v_u_12.header
+	v_u_4.Action.Caption.Text = v_u_12.claim
+end
+v_u_12 = v_u_10.current()
+v_u_5.Caption.Text = v_u_12.offer
+v_u_4.Header.Title.Text = v_u_12.header
+v_u_4.Action.Caption.Text = v_u_12.claim
+game:GetService("LocalizationService"):GetPropertyChangedSignal("RobloxLocaleId"):Connect(v13)
+local v_u_14 = v_u_12
+for _, v15 in v_u_4:GetDescendants() do
+	if not v15:IsA("TextLabel") then
+		continue
+	end
+	v15.TextScaled = true
+end
+local v_u_16 = nil
+local function v31() -- name: layout
+	-- upvalues: (copy) v_u_2, (copy) v_u_4, (copy) v_u_5, (copy) v_u_11
+	local v17 = v_u_2.AbsoluteSize
+	local v18 = v_u_4.Scale
+	local v19 = (v17.Y - 12) / 436
+	local v20 = v17.X * 0.89 / 334
+	v18.Scale = math.min(1.02, v19, v20)
+	local v21 = v_u_5.Scale
+	local v22 = v17.Y * 0.192
+	local v23 = v17.X * 0.152
+	local v24 = math.min(v22, v23) / 146
+	v21.Scale = math.clamp(v24, 0.53, 1.07)
+	local v25 = v_u_11.Scale
+	local v26 = v17.X * 0.91 / 295
+	local v27 = v17.Y * 0.23 / 69
+	v25.Scale = math.min(1, v26, v27)
+	local v28 = v17.X * 0.086
+	local v29 = 75 * v_u_5.Scale.Scale + 8
+	local v30 = math.max(v28, v29)
+	v_u_5.Position = UDim2.new(1, -v30, 0.32, 0)
+end
+v_u_2:GetPropertyChangedSignal("AbsoluteSize"):Connect(v31)
+local function v_u_54() -- name: render
+	-- upvalues: (copy) v_u_1, (copy) v_u_7, (ref) v_u_14, (copy) v_u_8, (ref) v_u_16, (copy) v_u_4
+	local v32 = v_u_1:GetAttribute("PobedaDays") or 0
+	local v33 = v_u_1:GetAttribute("PobedaBuilt") or 0
+	local v34 = v_u_1:GetAttribute("PobedaTotal") or 211
+	local v35 = v_u_7:GetAttribute("Batch")
+	local v36 = v_u_14.items[v35]
+	local v37
+	if v36 then
+		v37 = v_u_7:FindFirstChild(v_u_8[v35])
+	else
+		v37 = v36
+	end
+	local v38
+	if v37 then
+		v38 = v37:GetAttribute("Stock")
+	else
+		v38 = v37
+	end
+	local v39
+	if v32 >= 3 and v33 == v34 then
+		v39 = v34 > 0
+	else
+		v39 = false
+	end
+	local v40 = v39 and (v37 and v_u_16)
+	if v40 then
+		if v_u_16.Parent == v37 then
+			if v38 then
+				v40 = v38 > 0
+			else
+				v40 = v38
+			end
+		else
+			v40 = false
+		end
+	end
+	v_u_4.Tag.Title.Text = v36 and v_u_14.stock:format(v36, v38 or "\226\128\166") or (v35 == 0 and v_u_14.empty or v_u_14.loading)
+	v_u_4.Status.Text = v32 >= 3 and v_u_14.streak or v_u_14.goal
+	for v41 = 1, 3 do
+		local v42 = v_u_4["Day" .. v41]
+		local v43
+		if v41 <= v32 then
+			v43 = Color3.fromRGB(34, 139, 91)
+		else
+			v43 = Color3.fromRGB(112, 55, 33)
+		end
+		v42.BackgroundColor3 = v43
+		v42.Title.Text = (v41 <= v32 and "\226\156\147 " or "") .. v_u_14.day:format(v41)
+		v_u_4.Stage["Gift" .. v41].ImageTransparency = (v35 == 0 or v35 and v41 < v35) and 0.65 or 0
+	end
+	v_u_4.Built.Text = ("%s   %d / %d"):format(v_u_14.built, v33, v34)
+	local v44 = v_u_4.Track.Fill
+	local v45 = UDim2.fromScale
+	local v46 = v33 / math.max(1, v34)
+	v44.Size = v45(math.clamp(v46, 0, 1), 1)
+	v_u_4.Action.Visible = v40 == true
+	v_u_4.Timer.Visible = not v40
+	if v36 then
+		if v32 < 3 then
+			local v47 = workspace:GetServerTimeNow()
+			local v48 = math.floor(v47)
+			local v49 = v_u_1:GetAttribute("VisitUTC")
+			if not v49 then
+				local v50 = v48 / 86400
+				v49 = math.floor(v50)
+			end
+			local v51 = (v49 + 1) * 86400 - v48
+			local v52 = v_u_4.Timer
+			local v53
+			if v51 <= 0 then
+				v53 = v_u_14.rejoin
+			else
+				v53 = v_u_14.nextDay:format(("%02d:%02d:%02d"):format(v51 // 3600, v51 // 60 % 60, v51 % 60))
+			end
+			v52.Text = v53
+			return
+		elseif v39 then
+			v_u_4.Timer.Text = v_u_14.visit:format(v36)
+		else
+			v_u_4.Timer.Text = v_u_14.finish
+		end
+	else
+		v_u_4.Timer.Text = v35 == 0 and v_u_14.empty or v_u_14.loading
+		return
+	end
+end
+v_u_5.Hit.Activated:Connect(function()
+	-- upvalues: (copy) v_u_4, (copy) v_u_5, (copy) v_u_54
+	v_u_4.Visible = true
+	v_u_5.Visible = false
+	v_u_54()
+end)
+v_u_4.Header.CloseBtn.Activated:Connect(function()
+	-- upvalues: (copy) v_u_4, (copy) v_u_5, (copy) v_u_11
+	v_u_4.Visible = false
+	v_u_5.Visible = not v_u_11.Visible
+end)
+v_u_4.Action.Collect.Activated:Connect(function()
+	-- upvalues: (ref) v_u_16, (copy) v_u_4, (copy) v_u_3, (copy) v_u_1, (copy) v_u_5, (copy) v_u_11
+	local v55 = v_u_16
+	if v55 and (v55.Parent and v_u_4.Action.Visible) then
+		local v56 = v_u_3:FindFirstChild("HUD")
+		local v57 = v_u_3:FindFirstChild("StartMenu")
+		local v58 = v56 and v56.Enabled
+		if v58 then
+			if v57 then
+				v57 = v57.Enabled
+			end
+			v58 = not v57
+			if v58 then
+				v58 = v_u_1:GetAttribute("PobedaTotal") ~= nil
+			end
+		end
+		if v58 then
+			v_u_4.Visible = false
+			v_u_5.Visible = not v_u_11.Visible
+			v55:InputHoldBegin()
+			task.wait(v55.HoldDuration + 0.12)
+			if v55.Parent then
+				v55:InputHoldEnd()
+			end
+			return
+		end
+	end
+end)
+v6.PromptShown:Connect(function(p59)
+	-- upvalues: (copy) v_u_7, (ref) v_u_16
+	if p59.Name == "Collect" and p59:IsDescendantOf(v_u_7) then
+		v_u_16 = p59
+	end
+end)
+v6.PromptHidden:Connect(function(p60)
+	-- upvalues: (ref) v_u_16
+	if p60 == v_u_16 then
+		v_u_16 = nil
+	end
+end)
+v6.PromptTriggered:Connect(function(p61)
+	-- upvalues: (ref) v_u_16, (copy) v_u_4, (copy) v_u_5, (copy) v_u_11
+	if p61 == v_u_16 then
+		v_u_4.Visible = false
+		v_u_5.Visible = not v_u_11.Visible
+	end
+end)
+local v_u_62 = 0
+v9:WaitForChild("PobedaNotice").OnClientEvent:Connect(function(p63, ...)
+	-- upvalues: (ref) v_u_62, (copy) v_u_4, (copy) v_u_5, (copy) v_u_11, (copy) v_u_10, (ref) v_u_14, (copy) v_u_2
+	v_u_62 = v_u_62 + 1
+	local v_u_64 = v_u_62
+	v_u_4.Visible = false
+	v_u_5.Visible = not v_u_11.Visible
+	v_u_5.Visible = false
+	v_u_11.Message.Text = v_u_10.message(v_u_14, p63, ...)
+	v_u_11.Visible = true
+	task.delay(4, function()
+		-- upvalues: (copy) v_u_64, (ref) v_u_62, (ref) v_u_2, (ref) v_u_11, (ref) v_u_5, (ref) v_u_4
+		if v_u_64 == v_u_62 and v_u_2.Parent then
+			v_u_11.Visible = false
+			v_u_5.Visible = not v_u_4.Visible
+		end
+	end)
+end)
+v31()
+v_u_4.Visible = false
+v_u_5.Visible = not v_u_11.Visible
+task.wait(2.2)
+while v_u_2.Parent do
+	local v65 = v_u_3:FindFirstChild("HUD")
+	local v66 = v_u_3:FindFirstChild("StartMenu")
+	local v67 = v65 and v65.Enabled
+	if v67 then
+		if v66 then
+			v66 = v66.Enabled
+		end
+		v67 = not v66
+		if v67 then
+			v67 = v_u_1:GetAttribute("PobedaTotal") ~= nil
+		end
+	end
+	local v68 = v67 == true
+	if v_u_2.Enabled ~= v68 then
+		v_u_2.Enabled = v68
+		v31()
+		if not v68 then
+			v_u_4.Visible = false
+			v_u_5.Visible = not v_u_11.Visible
+		end
+	end
+	if v68 and v_u_4.Visible then
+		v_u_54()
+	end
+	task.wait(0.25)
+end
+
+=== FULL DECOMPILE: ReplicatedStorage.PobedaLocale ===
+local v1 = {
+	"offer",
+	"header",
+	"claim",
+	"keychain",
+	"bag",
+	"backpack",
+	"stock",
+	"sold",
+	"empty",
+	"loading",
+	"goal",
+	"streak",
+	"day",
+	"built",
+	"nextDay",
+	"rejoin",
+	"finish",
+	"visit",
+	"boardDays",
+	"boardBuild",
+	"received",
+	"pending",
+	"progress",
+	"soon",
+	"retry",
+	"current",
+	"unavailable",
+	"inventory",
+	"owned",
+	"changed",
+	"back",
+	"check",
+	"failed"
+}
+local v_u_2 = {}
+local v_u_3 = {}
+for v4, v5 in {
+	["en"] = {
+		"Free UGC",
+		"UGC Rewards",
+		"Claim gift",
+		"Keychain",
+		"Bag",
+		"Backpack",
+		"%s \226\128\162 %s/50 left",
+		"Sold out",
+		"All gifts claimed",
+		"Checking stock\226\128\166",
+		"Log in 3 days in a row",
+		"3 days in a row \226\156\147",
+		"Day %d",
+		"Buildings",
+		"Next day in %s",
+		"New day! Rejoin the game",
+		"Finish all buildings",
+		"Visit the %s stand",
+		"3 days in a row",
+		"Build everything",
+		"In your Roblox inventory: %s",
+		"Still pending. Check your Roblox inventory.",
+		"Days %d/3 \226\128\162 Buildings %d/%d",
+		"The giveaway hasn\226\128\153t started yet.",
+		"Checking stock. Try again.",
+		"Available now: %s",
+		"Gifts are unavailable right now.",
+		"Can\226\128\153t check inventory. Try again.",
+		"You already have a Pobeda gift.",
+		"New batch! Check the stands.",
+		"Return to the stand.",
+		"Check your progress.",
+		"Can\226\128\153t open the claim window. Try again."
+	},
+	["ru"] = {
+		"UGC \208\177\208\181\209\129\208\191\208\187\208\176\209\130\208\189\208\190",
+		"\208\159\208\190\208\180\208\176\209\128\208\186\208\184 UGC",
+		"\208\151\208\176\208\177\209\128\208\176\209\130\209\140 \208\191\208\190\208\180\208\176\209\128\208\190\208\186",
+		"\208\145\209\128\208\181\208\187\208\190\208\186",
+		"\208\161\209\131\208\188\208\186\208\176",
+		"\208\160\209\142\208\186\208\183\208\176\208\186",
+		"%s \226\128\162 \208\190\209\129\209\130\208\176\208\187\208\190\209\129\209\140 %s/50",
+		"\208\160\208\176\208\183\208\190\208\177\209\128\208\176\208\187\208\184",
+		"\208\159\208\190\208\180\208\176\209\128\208\186\208\184 \208\183\208\176\208\186\208\190\208\189\209\135\208\184\208\187\208\184\209\129\209\140",
+		"\208\159\209\128\208\190\208\178\208\181\209\128\209\143\208\181\208\188 \208\190\209\129\209\130\208\176\209\130\208\190\208\186\226\128\166",
+		"\208\151\208\176\209\133\208\190\208\180\208\184 3 \208\180\208\189\209\143 \208\191\208\190\208\180\209\128\209\143\208\180",
+		"3 \208\180\208\189\209\143 \208\191\208\190\208\180\209\128\209\143\208\180 \226\156\147",
+		"\208\148\208\181\208\189\209\140 %d",
+		"\208\159\208\190\209\129\209\130\209\128\208\190\208\185\208\186\208\184",
+		"\208\148\208\190 \208\189\208\190\208\178\208\190\208\179\208\190 \208\180\208\189\209\143 %s",
+		"\208\157\208\190\208\178\209\139\208\185 \208\180\208\181\208\189\209\140! \208\159\208\181\209\128\208\181\208\183\208\176\208\185\208\180\208\184 \208\178 \208\184\208\179\209\128\209\131",
+		"\208\151\208\176\208\178\208\181\209\128\209\136\208\184 \208\178\209\129\208\181 \208\191\208\190\209\129\209\130\209\128\208\190\208\185\208\186\208\184",
+		"\208\154 \208\178\208\184\209\130\209\128\208\184\208\189\208\181 \194\171%s\194\187 \208\178 \208\179\208\190\209\128\208\190\208\180\208\181",
+		"3 \208\180\208\189\209\143 \208\191\208\190\208\180\209\128\209\143\208\180",
+		"\208\146\209\129\208\181 \208\191\208\190\209\129\209\130\209\128\208\190\208\185\208\186\208\184",
+		"\208\146 \208\184\208\189\208\178\208\181\208\189\209\130\208\176\209\128\208\181 Roblox: %s",
+		"\208\150\208\180\209\145\208\188 \208\191\208\190\208\180\209\130\208\178\208\181\209\128\208\182\208\180\208\181\208\189\208\184\209\143. \208\159\209\128\208\190\208\178\208\181\209\128\209\140 \208\184\208\189\208\178\208\181\208\189\209\130\208\176\209\128\209\140 Roblox.",
+		"\208\148\208\189\208\184 %d/3 \226\128\162 \208\159\208\190\209\129\209\130\209\128\208\190\208\185\208\186\208\184 %d/%d",
+		"\208\160\208\176\208\183\208\180\208\176\209\135\208\176 \208\181\209\137\209\145 \208\189\208\181 \208\189\208\176\209\135\208\176\208\187\208\176\209\129\209\140.",
+		"\208\159\209\128\208\190\208\178\208\181\209\128\209\143\208\181\208\188 \208\190\209\129\209\130\208\176\209\130\208\190\208\186. \208\159\208\190\208\191\209\128\208\190\208\177\209\131\208\185 \208\181\209\137\209\145 \209\128\208\176\208\183.",
+		"\208\161\208\181\208\185\209\135\208\176\209\129 \208\178\209\139\208\180\208\176\209\145\209\130\209\129\209\143: %s",
+		"\208\160\208\176\208\183\208\180\208\176\209\135\208\176 \208\178\209\128\208\181\208\188\208\181\208\189\208\189\208\190 \208\189\208\181\208\180\208\190\209\129\209\130\209\131\208\191\208\189\208\176.",
+		"\208\152\208\189\208\178\208\181\208\189\209\130\208\176\209\128\209\140 \208\189\208\181\208\180\208\190\209\129\209\130\209\131\208\191\208\181\208\189. \208\159\208\190\208\178\209\130\208\190\209\128\208\184 \208\191\208\190\208\183\208\182\208\181.",
+		"\208\163 \209\130\208\181\208\177\209\143 \209\131\208\182\208\181 \208\181\209\129\209\130\209\140 \208\191\208\190\208\180\208\176\209\128\208\190\208\186 \194\171\208\159\208\190\208\177\208\181\208\180\209\139\194\187.",
+		"\208\157\208\190\208\178\209\139\208\185 \209\130\208\184\209\128\208\176\208\182! \208\159\209\128\208\190\208\178\208\181\209\128\209\140 \208\178\208\184\209\130\209\128\208\184\208\189\209\139.",
+		"\208\146\208\181\209\128\208\189\208\184\209\129\209\140 \208\186 \208\178\208\184\209\130\209\128\208\184\208\189\208\181.",
+		"\208\159\209\128\208\190\208\178\208\181\209\128\209\140 \208\191\209\128\208\190\208\179\209\128\208\181\209\129\209\129 \208\183\208\176\208\180\208\176\208\189\208\184\208\185.",
+		"\208\157\208\181 \209\131\208\180\208\176\208\187\208\190\209\129\209\140 \208\190\209\130\208\186\209\128\209\139\209\130\209\140 \208\190\208\186\208\189\208\190. \208\159\208\190\208\178\209\130\208\190\209\128\208\184 \208\191\208\190\208\183\208\182\208\181."
+	},
+	["pt"] = {
+		"UGC gr\195\161tis",
+		"Presentes UGC",
+		"Resgatar",
+		"Chaveiro",
+		"Bolsa",
+		"Mochila",
+		"%s \226\128\162 restam %s/50",
+		"Esgotado",
+		"Presentes esgotados",
+		"Verificando estoque\226\128\166",
+		"Entre 3 dias seguidos",
+		"3 dias seguidos \226\156\147",
+		"Dia %d",
+		"Constru\195\167\195\181es",
+		"Novo dia em %s",
+		"Novo dia! Entre de novo",
+		"Conclua as constru\195\167\195\181es",
+		"V\195\161 ao expositor: %s",
+		"3 dias seguidos",
+		"Construa tudo",
+		"No invent\195\161rio do Roblox: %s",
+		"Aguardando confirma\195\167\195\163o. Confira o invent\195\161rio.",
+		"Dias %d/3 \226\128\162 Constru\195\167\195\181es %d/%d",
+		"A distribui\195\167\195\163o ainda n\195\163o come\195\167ou.",
+		"Verificando estoque. Tente de novo.",
+		"Dispon\195\173vel agora: %s",
+		"Presentes indispon\195\173veis agora.",
+		"Erro no invent\195\161rio. Tente de novo.",
+		"Voc\195\170 j\195\161 tem um presente da Pobeda.",
+		"Novo lote! Confira os expositores.",
+		"Volte ao expositor.",
+		"Confira seu progresso.",
+		"Erro ao abrir a janela. Tente de novo."
+	},
+	["es"] = {
+		"UGC gratis",
+		"Regalos UGC",
+		"Reclamar",
+		"Llavero",
+		"Bolso",
+		"Mochila",
+		"%s \226\128\162 quedan %s/50",
+		"Agotado",
+		"Regalos agotados",
+		"Comprobando existencias\226\128\166",
+		"Entra 3 d\195\173as seguidos",
+		"3 d\195\173as seguidos \226\156\147",
+		"D\195\173a %d",
+		"Construcciones",
+		"Nuevo d\195\173a en %s",
+		"\194\161Nuevo d\195\173a! Vuelve a entrar",
+		"Completa las construcciones",
+		"Ve al expositor: %s",
+		"3 d\195\173as seguidos",
+		"Construye todo",
+		"En tu inventario de Roblox: %s",
+		"Pendiente de confirmaci\195\179n. Revisa tu inventario.",
+		"D\195\173as %d/3 \226\128\162 Edificios %d/%d",
+		"El reparto a\195\186n no ha empezado.",
+		"Comprobando stock. Vuelve a intentarlo.",
+		"Disponible ahora: %s",
+		"Regalos no disponibles por ahora.",
+		"Error de inventario. Int\195\169ntalo de nuevo.",
+		"Ya tienes un regalo de Pobeda.",
+		"\194\161Nuevo lote! Revisa los expositores.",
+		"Vuelve al expositor.",
+		"Revisa tu progreso.",
+		"No se pudo abrir la ventana. Int\195\169ntalo de nuevo."
+	},
+	["fr"] = {
+		"UGC gratuit",
+		"Cadeaux UGC",
+		"R\195\169cup\195\169rer",
+		"Porte-cl\195\169s",
+		"Sac",
+		"Sac \195\160 dos",
+		"%s \226\128\162 reste %s/50",
+		"\195\137puis\195\169",
+		"Cadeaux \195\169puis\195\169s",
+		"V\195\169rification du stock\226\128\166",
+		"Joue 3 jours de suite",
+		"3 jours de suite \226\156\147",
+		"Jour %d",
+		"B\195\162timents",
+		"Nouveau jour dans %s",
+		"Nouveau jour ! Rejoins le jeu",
+		"Termine tous les b\195\162timents",
+		"Va au stand : %s",
+		"3 jours de suite",
+		"Construis tout",
+		"Dans ton inventaire Roblox : %s",
+		"En attente. V\195\169rifie ton inventaire Roblox.",
+		"Jours %d/3 \226\128\162 B\195\162timents %d/%d",
+		"La distribution n\226\128\153a pas commenc\195\169.",
+		"V\195\169rification du stock. R\195\169essaie.",
+		"Disponible : %s",
+		"Cadeaux indisponibles pour le moment.",
+		"Inventaire indisponible. R\195\169essaie.",
+		"Tu as d\195\169j\195\160 un cadeau Pobeda.",
+		"Nouveau lot ! V\195\169rifie les stands.",
+		"Retourne au stand.",
+		"V\195\169rifie ta progression.",
+		"Impossible d\226\128\153ouvrir la fen\195\170tre. R\195\169essaie."
+	},
+	["de"] = {
+		"Gratis-UGC",
+		"UGC-Geschenke",
+		"Abholen",
+		"Anh\195\164nger",
+		"Tasche",
+		"Rucksack",
+		"%s \226\128\162 noch %s/50",
+		"Vergriffen",
+		"Alle Geschenke vergeben",
+		"Pr\195\188fe Bestand\226\128\166",
+		"Spiele 3 Tage in Folge",
+		"3 Tage in Folge \226\156\147",
+		"Tag %d",
+		"Geb\195\164ude",
+		"Neuer Tag in %s",
+		"Neuer Tag! Tritt erneut bei",
+		"Baue alle Geb\195\164ude",
+		"Zum Stand: %s",
+		"3 Tage in Folge",
+		"Baue alles",
+		"Im Roblox-Inventar: %s",
+		"Best\195\164tigung fehlt. Pr\195\188fe dein Inventar.",
+		"Tage %d/3 \226\128\162 Geb\195\164ude %d/%d",
+		"Die Aktion hat noch nicht begonnen.",
+		"Bestand wird gepr\195\188ft. Versuch es erneut.",
+		"Jetzt verf\195\188gbar: %s",
+		"Derzeit keine Geschenke verf\195\188gbar.",
+		"Inventar nicht verf\195\188gbar. Versuche es erneut.",
+		"Du hast schon ein Pobeda-Geschenk.",
+		"Neue Serie! Pr\195\188fe die St\195\164nde.",
+		"Geh zur\195\188ck zum Stand.",
+		"Pr\195\188fe deinen Fortschritt.",
+		"Fenster nicht verf\195\188gbar. Versuche es erneut."
+	},
+	["id"] = {
+		"UGC gratis",
+		"Hadiah UGC",
+		"Ambil hadiah",
+		"Gantungan kunci",
+		"Tas",
+		"Ransel",
+		"%s \226\128\162 sisa %s/50",
+		"Habis",
+		"Semua hadiah habis",
+		"Memeriksa stok\226\128\166",
+		"Masuk 3 hari berturut-turut",
+		"3 hari berturut-turut \226\156\147",
+		"Hari %d",
+		"Bangunan",
+		"Hari baru dalam %s",
+		"Hari baru! Masuk lagi",
+		"Selesaikan semua bangunan",
+		"Ke stan: %s",
+		"3 hari berturut-turut",
+		"Bangun semuanya",
+		"Di inventaris Roblox: %s",
+		"Menunggu konfirmasi. Cek inventaris.",
+		"Hari %d/3 \226\128\162 Bangunan %d/%d",
+		"Pembagian hadiah belum dimulai.",
+		"Memeriksa stok. Coba lagi.",
+		"Tersedia: %s",
+		"Hadiah belum tersedia saat ini.",
+		"Inventaris tidak tersedia. Coba lagi.",
+		"Kamu sudah punya hadiah Pobeda.",
+		"Hadiah berganti! Cek stan.",
+		"Kembali ke stan.",
+		"Periksa progresmu.",
+		"Jendela gagal dibuka. Coba lagi."
+	},
+	["tr"] = {
+		"\195\156cretsiz UGC",
+		"UGC Hediyeleri",
+		"Hediyeyi al",
+		"Anahtarl\196\177k",
+		"\195\135anta",
+		"S\196\177rt \195\167antas\196\177",
+		"%s \226\128\162 kalan %s/50",
+		"T\195\188kendi",
+		"Hediyeler t\195\188kendi",
+		"Stok kontrol ediliyor\226\128\166",
+		"3 g\195\188n \195\188st \195\188ste giri\197\159 yap",
+		"3 g\195\188n \195\188st \195\188ste \226\156\147",
+		"G\195\188n %d",
+		"Binalar",
+		"Yeni g\195\188ne %s",
+		"Yeni g\195\188n! Tekrar giri\197\159 yap",
+		"T\195\188m binalar\196\177 tamamla",
+		"Standa git: %s",
+		"3 g\195\188n \195\188st \195\188ste",
+		"T\195\188m binalar\196\177 yap",
+		"Roblox envanterinde: %s",
+		"Onay bekleniyor. Envanterini kontrol et.",
+		"G\195\188n %d/3 \226\128\162 Binalar %d/%d",
+		"Da\196\159\196\177t\196\177m hen\195\188z ba\197\159lamad\196\177.",
+		"Stok kontrol ediliyor. Tekrar dene.",
+		"\197\158u anda: %s",
+		"Hediyeler \197\159u anda al\196\177nam\196\177yor.",
+		"Envanter kontrol edilemedi. Tekrar dene.",
+		"Zaten bir Pobeda hediyen var.",
+		"Yeni seri! Stantlar\196\177 kontrol et.",
+		"Standa geri d\195\182n.",
+		"\196\176lerlemene bak.",
+		"Pencere a\195\167\196\177lamad\196\177. Tekrar dene."
+	}
+} do
+	local v6 = #v5 == #v1
+	local v7 = "Incomplete UGC locale: " .. v4
+	assert(v6, v7)
+	local v8 = {}
+	for v9, v10 in ipairs(v1) do
+		v8[v10] = v5[v9]
+	end
+	v8.items = table.freeze({ v8.keychain, v8.bag, v8.backpack })
+	v8.board = table.concat({ v8.offer, v8.boardDays, v8.boardBuild }, "\n")
+	v_u_2[v4] = table.freeze(v8)
+end
+function v_u_3.get(p11) -- name: get
+	-- upvalues: (copy) v_u_2
+	local v12 = string.lower(p11 or ""):match("^%a+")
+	return v_u_2[v12 == "in" and "id" or v12] or v_u_2.en
+end
+function v_u_3.current() -- name: current
+	-- upvalues: (copy) v_u_3
+	return v_u_3.get(game:GetService("LocalizationService").RobloxLocaleId)
+end
+function v_u_3.message(p13, p14, ...) -- name: message
+	if p14 == "received" or p14 == "current" then
+		return p13[p14]:format(p13.items[select(1, ...)])
+	else
+		return p13[p14]:format(...)
+	end
+end
+return table.freeze(v_u_3)
+
+=== FULL DECOMPILE: ReplicatedStorage.Guide ===
+local v_u_1 = {
+	["TEXT"] = {
+		["givemoney"] = "\208\158\209\130\208\189\208\181\209\129\208\184 \208\186\208\190\208\189\209\132\208\181\209\130\209\139 \208\188\208\184\209\136\208\186\208\181",
+		["collect"] = "\208\161\208\190\208\177\208\181\209\128\208\184 \208\186\208\190\208\189\209\132\208\181\209\130\209\139 \208\189\208\176 \208\191\208\187\208\190\209\137\208\176\208\180\208\184",
+		["gototp"] = "\208\152\208\180\208\184 \208\186 \209\130\208\181\208\187\208\181\208\191\208\190\209\128\209\130\209\131",
+		["firstbutton"] = "\208\146\208\186\208\187\209\142\209\135\208\184 \208\186\208\190\208\189\208\178\208\181\208\185\208\181\209\128",
+		["firstbuy"] = "\208\154\209\131\208\191\208\184 \208\191\208\181\209\128\208\178\209\131\209\142 \209\129\209\130\208\176\208\189\209\134\208\184\209\142",
+		["firststore"] = "\208\151\208\176\208\177\208\181\209\128\208\184 \209\136\208\190\208\186\208\190\208\187\208\176\208\180 \209\129\208\190 \209\129\208\186\208\187\208\176\208\180\208\176",
+		["gostore"] = "\208\159\209\128\208\190\208\180\208\176\208\185 \209\136\208\190\208\186\208\190\208\187\208\176\208\180 \208\178 \208\187\208\176\208\178\208\186\208\181",
+		["buycar"] = "\208\154\209\131\208\191\208\184 \208\188\208\176\209\136\208\184\208\189\209\131 \208\180\208\190\209\129\209\130\208\176\208\178\208\186\208\184",
+		["buylogist"] = "\208\154\209\131\208\191\208\184 \208\187\208\190\208\179\208\184\209\129\209\130\208\184\208\186\209\131",
+		["claim"] = "\208\151\208\176\208\185\208\188\208\184 \209\129\208\178\208\190\209\142 \208\187\208\176\208\178\208\186\209\131",
+		["sell"] = "\208\159\209\128\208\190\208\180\208\176\208\185 \209\136\208\190\208\186\208\190\208\187\208\176\208\180 \208\178 \208\187\208\176\208\178\208\186\208\181",
+		["build"] = "\208\154\209\131\208\191\208\184 \208\189\208\190\208\178\209\131\209\142 \209\129\209\130\208\176\208\189\209\134\208\184\209\142",
+		["island"] = "\208\154\209\131\208\191\208\184 \208\190\209\129\209\130\209\128\208\190\208\178"
+	}
+}
+local v_u_2 = nil
+function v_u_1.setTutorial(p3, p4) -- name: setTutorial
+	-- upvalues: (copy) v_u_1, (ref) v_u_2
+	local v5 = {
+		["target"] = p3,
+		["text"] = p4 and v_u_1.TEXT[p4] or nil
+	}
+	v_u_2 = v5
+	return v5
+end
+function v_u_1.clearTutorial(p6) -- name: clearTutorial
+	-- upvalues: (ref) v_u_2
+	if v_u_2 == p6 then
+		v_u_2 = nil
+	end
+end
+function v_u_1.tutorial() -- name: tutorial
+	-- upvalues: (ref) v_u_2
+	local v7 = v_u_2
+	if v7 and v7.target.Parent then
+		return v7.target, v7.text
+	else
+		return nil, nil
+	end
+end
+return v_u_1
+
+=== FULL DECOMPILE: Players.kimtan380.PlayerScripts.pleasepleaseplease ===
+local v_u_1 = workspace:WaitForChild("PleaseLikeUs")
+local v_u_2 = game.Players.LocalPlayer
+local v_u_3 = v_u_2:WaitForChild("PlayerGui"):WaitForChild("pleaserateus")
+v_u_1.Touched:Connect(function(p4)
+	-- upvalues: (copy) v_u_2, (copy) v_u_3, (copy) v_u_1
+	if p4.Parent == v_u_2.Character then
+		v_u_3.Enabled = true
+		v_u_1:Destroy()
+		task.wait(4)
+		v_u_3.Enabled = false
+	end
+end)
+
+=== FULL DECOMPILE: Players.kimtan380.PlayerScripts.GetFave ===
+wait(30)
+local v_u_1 = game:GetService("AvatarEditorService")
+pcall(function()
+	-- upvalues: (copy) v_u_1
+	v_u_1:PromptAllowInventoryReadAccess()
+	v_u_1.PromptAllowInventoryReadAccessCompleted:Wait()
+	if v_u_1:GetFavorite(game.PlaceId, Enum.AvatarItemType.Asset) ~= true then
+		v_u_1:PromptSetFavorite(game.PlaceId, Enum.AvatarItemType.Asset, true)
+	end
+end)
+
+=== FULL DECOMPILE: Players.kimtan380.PlayerScripts.LocalTeleportScript ===
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = workspace.CurrentCamera
+local v5 = v2:WaitForChild("Remote")
+local v6 = v5:WaitForChild("TeleportTrigger")
+local v_u_7 = v5:WaitForChild("TeleportRequest")
+local v_u_8 = v1.LocalPlayer:WaitForChild("PlayerGui"):WaitForChild("TeleportScreen")
+local v_u_9 = v_u_8:WaitForChild("frameToBlack")
+local v_u_10 = false
+local function v13() -- name: teleportSequence
+	-- upvalues: (ref) v_u_10, (copy) v_u_9, (copy) v_u_8, (copy) v_u_3, (copy) v_u_4, (copy) v_u_7
+	if not v_u_10 then
+		v_u_10 = true
+		v_u_9.BackgroundTransparency = 1
+		v_u_8.Enabled = true
+		local v11 = v_u_3:Create(v_u_9, TweenInfo.new(0.5), {
+			["BackgroundTransparency"] = 0
+		})
+		v11:Play()
+		v11.Completed:Wait()
+		task.wait(1.5)
+		v_u_4.CameraType = Enum.CameraType.Scriptable
+		v_u_4.CFrame = CFrame.new(Vector3.new(-87.591, 83.48, -77.883), Vector3.new(75.414, 8.977, 61.909))
+		workspace.Gravity = 20
+		v_u_7:FireServer()
+		local v12 = v_u_3:Create(v_u_9, TweenInfo.new(1), {
+			["BackgroundTransparency"] = 1
+		})
+		v12:Play()
+		v12.Completed:Wait()
+		v_u_8.Enabled = false
+		task.wait(1)
+		v_u_4.CameraType = Enum.CameraType.Custom
+		task.delay(1, function()
+			workspace.Gravity = 196.2
+		end)
+		v_u_10 = false
+	end
+end
+v6.OnClientEvent:Connect(v13)
+
+=== FULL DECOMPILE: Players.kimtan380.PlayerScripts.CarBar ===
+local v_u_1 = game:GetService("HttpService")
+local v2 = game:GetService("Players")
+local v3 = game:GetService("RunService")
+local v_u_4 = v2.LocalPlayer
+local v_u_5 = nil
+local v_u_6 = false
+local function v_u_13() -- name: getLeaves
+	-- upvalues: (ref) v_u_5, (copy) v_u_4, (ref) v_u_6
+	local v7 = v_u_5
+	if v7 and (v7.w.Parent and v7.w:IsDescendantOf(v_u_4)) then
+		return v7
+	else
+		v_u_5 = nil
+		local v8 = v_u_4:FindFirstChild("PlayerGui")
+		if v8 then
+			v8 = v8:FindFirstChild("HUD")
+		end
+		if v8 then
+			v8 = v8:FindFirstChild("CarWidget")
+		end
+		if v8 then
+			local v9 = v8:FindFirstChild("CarBar")
+			local v10
+			if v9 then
+				v10 = v9:FindFirstChild("Fill")
+			else
+				v10 = v9
+			end
+			local v11
+			if v10 then
+				v11 = v10:FindFirstChild("Plate")
+			else
+				v11 = v10
+			end
+			if v9 then
+				v9 = v9:FindFirstChild("Label")
+			end
+			local v12 = v8:FindFirstChild("CarIcon")
+			if v10 and (v11 and (v9 and v12)) then
+				v_u_5 = {
+					["w"] = v8,
+					["fill"] = v10,
+					["plate"] = v11,
+					["label"] = v9,
+					["icon"] = v12
+				}
+				return v_u_5
+			else
+				if not v_u_6 then
+					v_u_6 = true
+					warn("no_gui HUD.CarWidget leaves (CarBar.Fill.Plate / CarBar.Label / CarIcon)")
+				end
+				return nil
+			end
+		else
+			return nil
+		end
+	end
+end
+local v_u_14 = {}
+local v_u_15 = 0
+local function v_u_22(p16, p17) -- name: set
+	local v18 = p16.fill
+	local v19 = p16.plate
+	local v20 = p16.icon
+	local v21 = math.clamp(p17, 0.001, 1)
+	v18.Size = UDim2.fromScale(v21, 1)
+	v19.Size = UDim2.fromScale(1 / v21, 1)
+	v20.Position = UDim2.new(v21 * 0.8799999999999999 + 0.06, 0, v20.Position.Y.Scale, v20.Position.Y.Offset)
+end
+v3.RenderStepped:Connect(function(p23)
+	-- upvalues: (copy) v_u_13, (copy) v_u_4, (copy) v_u_14, (copy) v_u_1, (ref) v_u_15, (copy) v_u_22
+	local v24 = v_u_13()
+	if v24 then
+		local v25 = v24.w
+		local v26 = v24.label
+		local v27 = v_u_4:FindFirstChild("Claimed")
+		if v27 then
+			v27 = v27.Value
+		end
+		if v27 then
+			v27 = v27:FindFirstChild("Factory_Stage01_Line01")
+		end
+		if v27 then
+			v27 = v27:FindFirstChild("Auto")
+		end
+		if v27 then
+			v27 = v27:FindFirstChild("Visual")
+		end
+		local v28
+		if v27 then
+			v28 = v27:GetAttribute("Cap")
+		else
+			v28 = v27
+		end
+		if v27 and (type(v28) == "number" and v28 > 0) then
+			v25.Visible = true
+			local v29 = v27:GetAttribute("DriveStart")
+			local v30
+			if type(v29) == "number" then
+				local v31 = v27:GetAttribute("DrivePath")
+				local v32 = not v31 or v_u_14[v31]
+				if not v32 then
+					local v33 = v_u_1.JSONDecode
+					local v34 = v_u_1
+					local v35, v36 = pcall(v33, v34, v31)
+					v32 = (not v35 or type(v36) ~= "table") and 30 or (v36.total or 30) + (v36.unloadTime or 0)
+					v_u_14[v31] = v32
+				end
+				local v37 = workspace:GetServerTimeNow() - v29
+				v30 = v37 / v32
+				local v38 = v32 - v37
+				local v39 = math.ceil(v38)
+				local v40 = math.max(0, v39)
+				v26.Text = string.format("%d:%02d", v40 // 60, v40 % 60)
+			else
+				local v41 = v27:GetAttribute("Load")
+				local v42 = type(v41) ~= "number" and 0 or v41
+				v30 = v42 / v28
+				v26.Text = v42 .. "/" .. v28
+			end
+			if v30 < v_u_15 - 0.25 then
+				v_u_15 = v30
+			else
+				local v43 = v_u_15
+				local v44 = v30 - v_u_15
+				local v45 = p23 * 12
+				v_u_15 = v43 + v44 * math.min(1, v45)
+			end
+			v_u_22(v24, v_u_15)
+		else
+			v25.Visible = false
+		end
+	else
+		return
+	end
+end)
+
+=== FULL DECOMPILE: Players.kimtan380.PlayerScripts.ShopFx ===
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = require(v1:WaitForChild("Fx"):WaitForChild("Vfx"))
+local v3 = v1:WaitForChild("Remote"):WaitForChild("ShopSale")
+local v_u_4 = {
+	["id"] = "rbxassetid://17208380755",
+	["volume"] = 0.7
+}
+local v_u_5 = {
+	["id"] = "rbxassetid://17208319162",
+	["volume"] = 0.45
+}
+local function v_u_11(p6, p7, p8) -- name: sound3d
+	local v_u_9 = Instance.new("Attachment")
+	v_u_9.WorldPosition = p7
+	v_u_9.Parent = workspace.Terrain
+	local v10 = Instance.new("Sound")
+	v10.SoundId = p6.id
+	v10.Volume = p6.volume
+	v10.PlaybackSpeed = p8 or 1
+	v10.RollOffMaxDistance = 220
+	v10.RollOffMinDistance = 20
+	v10.Parent = v_u_9
+	v10:Play()
+	task.delay(3, function()
+		-- upvalues: (copy) v_u_9
+		v_u_9:Destroy()
+	end)
+end
+v3.OnClientEvent:Connect(function(_, _, p12, p13, p14)
+	-- upvalues: (copy) v_u_2, (copy) v_u_11, (copy) v_u_4, (copy) v_u_5
+	local v15 = workspace.CurrentCamera
+	if v15 and (v15.CFrame.Position - p13).Magnitude <= 220 then
+		local v16 = p13 + Vector3.new(0, 4, 0)
+		v_u_2.play("CandyPickup", v16)
+		v_u_11(v_u_4, v16)
+		for v17 = 1, math.clamp(p14 or 1, 1, 4) do
+			task.delay(v17 * 0.12, v_u_11, v_u_5, v16, v17 * 0.06 + 1)
+		end
+		local v_u_18 = p12 and (p12.Parent and p12:FindFirstChild("Head"))
+		if v_u_18 then
+			task.delay(0.15, function()
+				-- upvalues: (ref) v_u_2, (copy) v_u_18
+				v_u_2.play("CandyPickup", v_u_18.Position + Vector3.new(0, 1.5, 0))
+			end)
+		end
+	end
+end)
+
+=== SCAN PEMAKAI REMOTE DI CLIENT ===
+
+--- MATCH: Players.kimtan380.PlayerGui.CatScene.CatSceneScript ---
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = v2:WaitForChild("Remote"):WaitForChild("EventCommand")
+local v6 = v2.Remote:WaitForChild("CutSceneBind")
+local v_u_7 = v_u_4.PlayerGui:WaitForChild("HUD", 10)
+if not v_u_7 then
+	warn("no_gui HUD")
+end
+local v_u_8 = script.Parent:WaitForChild("MainFrame")
+local v_u_9 = v_u_8:WaitForChild("Buble"):WaitForChild("txtMessage")
+script.Parent.Enabled = true
+v_u_8.Visible = false
+function PlayIntro(p10, p11, _) -- name: PlayIntro
+	-- upvalues: (copy) v_u_4, (copy) v_u_3, (copy) v_u_9, (copy) v_u_8, (copy) v_u_7, (copy) v_u_5
+	local v12 = p10 == "CatScene" and (p11 and workspace.GameMap.CatScene:FindFirstChild(p11))
+	if v12 then
+		local v13 = require(v12)
+		repeat
+			task.wait(0.1)
+		until workspace.CurrentCamera.CameraSubject ~= nil
+		repeat
+			wait(0.1)
+			workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
+		until workspace.CurrentCamera.CameraType == Enum.CameraType.Scriptable
+		local v14 = v_u_4.Character
+		local v15 = v14:FindFirstChild("HumanoidRootPart")
+		v15.Anchored = true
+		local v_u_16 = false
+		script.Parent.MainFrame.Buble.Skip.Activated:Connect(function()
+			-- upvalues: (ref) v_u_16
+			v_u_16 = true
+			script.Parent.MainFrame.Buble.Skip.Visible = false
+		end)
+		local v17 = workspace.CurrentCamera
+		v17.CFrame = v12:WaitForChild(v13[1][1]).CFrame
+		v17.CameraSubject = nil
+		local v18 = tick()
+		local v19 = v_u_16
+		for v20 = 2, #v13 do
+			local v21 = v_u_3:Create(v17, TweenInfo.new(v13[v20][2], Enum.EasingStyle.Linear, Enum.EasingDirection.Out), {
+				["CFrame"] = v12:WaitForChild(v13[v20][1]).CFrame
+			})
+			v21:Play()
+			if v13[v20][3] ~= nil and v13[v20][4] ~= nil then
+				v_u_9.Text = v13[v20][3]
+				v18 = tick() + v13[v20][4]
+				v_u_8.Visible = true
+			end
+			task.wait(0.1)
+			if v18 < tick() then
+				v_u_8.Visible = false
+			end
+			if v19 == true then
+				v21:Pause()
+			end
+			if v21.PlaybackState == Enum.PlaybackState.Playing then
+				continue
+			end
+			if v19 ~= true then
+				break
+			end
+		end
+		v15.Anchored = false
+		v17.CameraSubject = v14
+		repeat
+			task.wait()
+			v17.CameraType = Enum.CameraType.Custom
+		until v17.CameraType == Enum.CameraType.Custom
+		task.wait()
+		v17.CameraType = Enum.CameraType.Attach
+		task.wait()
+		v17.CameraType = Enum.CameraType.Custom
+		script.Parent.Enabled = false
+		v_u_7.Enabled = true
+		v_u_5:FireServer("EndCutscene")
+	end
+end
+v6.Event:Connect(PlayIntro)
+
+--- MATCH: Players.kimtan380.PlayerGui.BonusTimer.Background.BonusVisualizer ---
+task.wait(5)
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = v1.LocalPlayer
+local v_u_4 = require(v2:WaitForChild("Configure"))
+local v_u_5 = v2.Remote:WaitForChild("RemoteCommand")
+buttonGet = Color3.new(0.498039, 0.498039, 0.498039)
+buttonReady = Color3.new(0.333333, 1, 0)
+buttonOff = Color3.new(1, 0.333333, 0)
+local v_u_6 = script.Parent.Parent
+local v_u_7 = script.Parent:WaitForChild("BonusList")
+local v_u_8 = v_u_7:WaitForChild("UIListLayout")
+local v_u_9 = v_u_7:WaitForChild("Sample"):Clone()
+function GetTime(p10) -- name: GetTime
+	local v11 = p10.Value - DateTime.now().UnixTimestamp
+	if v11 < 60 then
+		return v11
+	elseif v11 < 3600 then
+		local v12 = v11 / 60
+		local v13 = math.floor(v12) .. ":"
+		if v11 % 60 < 10 then
+			return v13 .. "0" .. v11 % 60
+		else
+			return v13 .. v11 % 60
+		end
+	else
+		local v14 = v11 / 3600
+		local v15 = math.floor(v14)
+		local v16 = (v11 - v15 * 3600) / 60
+		local v17 = math.floor(v16)
+		local v18 = v11 % 60
+		local v19 = v15 .. ":"
+		local v20
+		if v17 < 10 then
+			v20 = v19 .. "0" .. v17
+		else
+			v20 = v19 .. v17
+		end
+		if v18 < 10 then
+			return v20 .. ":0" .. v18
+		else
+			return v20 .. ":" .. v18
+		end
+	end
+end
+function ReView() -- name: ReView
+	-- upvalues: (copy) v_u_6, (copy) v_u_8, (copy) v_u_7, (copy) v_u_4, (copy) v_u_3, (copy) v_u_9, (copy) v_u_5
+	if v_u_6.Enabled == true then
+		v_u_8.Parent = script
+		v_u_7:ClearAllChildren()
+		v_u_8.Parent = v_u_7
+		local v21 = v_u_4.Bonus
+		local v22 = v_u_3:WaitForChild("SessionStart")
+		local v23 = DateTime.now().UnixTimestamp - v22.Value
+		for v24, v25 in pairs(v21) do
+			warn(v24)
+			local v26 = string.sub(v24, 2)
+			local v27 = tonumber(v26)
+			local v28 = v27 * 60
+			print(v23, v27, "=>", v28, v25)
+			local v_u_29 = v_u_9:Clone()
+			v_u_29.Name = v24
+			v_u_29.Parent = v_u_7
+			v_u_29.LayoutOrder = v27
+			v_u_29.EndTime.Value = v22.Value + v28
+			v_u_29.OnProcent.Text = "+" .. v25 .. "%"
+			if v_u_3.SessionStart:FindFirstChild(v24) then
+				v_u_29.BackButton.ImageColor3 = buttonGet
+				v_u_29.InfoTxt.Text = "\208\159\208\190\208\187\209\131\209\135\208\181\208\189\208\190"
+				v_u_29.BackButton.Interactable = false
+			else
+				if v23 < v28 then
+					v_u_29.BackButton.ImageColor3 = buttonOff
+					v_u_29.BackButton.Interactable = false
+					for _, v30 in pairs(v_u_29:GetChildren()) do
+						if not v30:IsA("TextLabel") then
+							continue
+						end
+						v30.TextTransparency = 0.5
+					end
+					task.spawn(function()
+						-- upvalues: (copy) v_u_29
+						if DateTime.now().UnixTimestamp < v_u_29.EndTime.Value then
+							v_u_29.InfoTxt.Text = GetTime(v_u_29.EndTime)
+							task.wait(1)
+							if v_u_29:FindFirstChild("EndTime") ~= nil then
+								continue
+							end
+						end
+						if v_u_29:FindFirstChild("EndTime") ~= nil then
+							v_u_29.InfoTxt.Text = "\208\159\208\190\208\187\209\131\209\135\208\184\209\130\209\140"
+							v_u_29.BackButton.ImageColor3 = buttonReady
+							v_u_29.BackButton.Interactable = true
+							for _, v31 in pairs(v_u_29:GetChildren()) do
+								if not v31:IsA("TextLabel") then
+									continue
+								end
+								v31.TextTransparency = 0
+							end
+						end
+					end)
+				else
+					v_u_29.InfoTxt.Text = "\208\159\208\190\208\187\209\131\209\135\208\184\209\130\209\140"
+					v_u_29.BackButton.ImageColor3 = buttonReady
+					v_u_29.BackButton.Interactable = true
+				end
+				v_u_29.BackButton.Activated:Connect(function()
+					-- upvalues: (copy) v_u_29, (ref) v_u_5
+					warn("[", v_u_29, "]")
+					if v_u_5:InvokeServer("GetBonus", v_u_29.Name) == true then
+						v_u_29.BackButton.ImageColor3 = buttonGet
+						v_u_29.InfoTxt.Text = "\208\159\208\190\208\187\209\131\209\135\208\181\208\189\208\190"
+						v_u_29.BackButton.Interactable = false
+					end
+				end)
+			end
+		end
+	end
+end
+v_u_6:GetPropertyChangedSignal("Enabled"):Connect(ReView)
+
+--- MATCH: Players.kimtan380.PlayerGui.HUD.TimerBonus.BonusVisualizer ---
+script.Parent.Visible = false
+local v1 = game:GetService("ReplicatedStorage")
+local v_u_2 = game:GetService("TweenService")
+local v3 = game:GetService("Players")
+local v4 = v1:WaitForChild("Remote")
+v1:WaitForChild("DataTable")
+local v_u_5 = require(v1:WaitForChild("Configure"))
+local v_u_6 = v4:WaitForChild("RemoteCommand")
+local v_u_7 = v3.LocalPlayer
+v_u_7.Character:WaitForChild("HumanoidRootPart")
+local v_u_8 = script.Parent.BonusTimer
+local _ = script.Parent.BonusImage
+local v_u_9 = script.Parent.Parent.Parent:WaitForChild("RewardScreen")
+local v_u_10 = v_u_9.Confeti
+local function v_u_16(p11, p12, p13) -- name: nextTier
+	for _, v14 in ipairs(p11) do
+		if p12[v14] then
+			continue
+		end
+		local v15 = string.sub(v14, 2)
+		return v14, p13 + tonumber(v15) * 60 + 1
+	end
+	return nil, nil
+end
+local v_u_17 = false
+local v_u_18 = "t1"
+local v_u_19 = {
+	"t1",
+	"t5",
+	"t15",
+	"t30",
+	"t60",
+	"t120",
+	"t240",
+	"t480"
+}
+wait(8)
+local v_u_20 = { v1:WaitForChild("ConfettiCircle"), v1:WaitForChild("ConfettiSquare"), v1:WaitForChild("ConfettiStar") }
+local v_u_21 = UDim2.new(0.5, 0, 0.5, 0)
+local function v_u_29() -- name: spawnConfetti
+	-- upvalues: (copy) v_u_20, (copy) v_u_21, (copy) v_u_10, (copy) v_u_2
+	for _ = 1, 40 do
+		local v_u_22 = v_u_20[math.random(1, #v_u_20)]:Clone()
+		v_u_22.Position = v_u_21
+		v_u_22.AnchorPoint = Vector2.new(0.5, 0.5)
+		v_u_22.Size = UDim2.new(0, 35, 0, 35)
+		v_u_22.Rotation = math.random(0, 360)
+		v_u_22.BackgroundTransparency = 1
+		v_u_22.ImageTransparency = 0
+		v_u_22.Parent = v_u_10
+		local v23 = math.random(-500, 500)
+		local v24 = math.random(-650, 150)
+		local v25 = UDim2.new(0.5, v23, 0.5, v24)
+		local v26 = UDim2.new(0.5, v23, 1.1, 0)
+		local v27 = v_u_2:Create(v_u_22, TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+			["Position"] = v25,
+			["Rotation"] = v_u_22.Rotation + math.random(90, 180)
+		})
+		local v_u_28 = v_u_2:Create(v_u_22, TweenInfo.new(2.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+			["Position"] = nil,
+			["Rotation"] = nil,
+			["ImageTransparency"] = 1,
+			["Position"] = v26,
+			["Rotation"] = v_u_22.Rotation + math.random(360, 720)
+		})
+		v27:Play()
+		v27.Completed:Connect(function()
+			-- upvalues: (copy) v_u_28
+			v_u_28:Play()
+		end)
+		v_u_28.Completed:Connect(function()
+			-- upvalues: (copy) v_u_22
+			v_u_22:Destroy()
+		end)
+		wait(0.03)
+	end
+end
+function GetTime(p30) -- name: GetTime
+	local v31 = p30.Value - DateTime.now().UnixTimestamp
+	if v31 < 60 then
+		return v31
+	elseif v31 < 3600 then
+		local v32 = v31 / 60
+		local v33 = math.floor(v32) .. ":"
+		if v31 % 60 < 10 then
+			return v33 .. "0" .. v31 % 60
+		else
+			return v33 .. v31 % 60
+		end
+	else
+		local v34 = v31 / 3600
+		local v35 = math.floor(v34)
+		local v36 = (v31 - v35 * 3600) / 60
+		local v37 = math.floor(v36)
+		local v38 = v31 % 60
+		local v39 = v35 .. ":"
+		local v40
+		if v37 < 10 then
+			v40 = v39 .. "0" .. v37
+		else
+			v40 = v39 .. v37
+		end
+		if v38 < 10 then
+			return v40 .. ":0" .. v38
+		else
+			return v40 .. ":" .. v38
+		end
+	end
+end
+local v_u_41 = false
+function Collect() -- name: Collect
+	-- upvalues: (copy) v_u_6, (ref) v_u_18, (ref) v_u_17, (copy) v_u_9, (copy) v_u_5, (copy) v_u_29, (ref) v_u_41
+	v_u_17 = v_u_6:InvokeServer("GetBonus", v_u_18)
+	if v_u_17 == true then
+		local v42 = v_u_9.Background.RewardText
+		local v43 = v_u_5.Bonus[v_u_18] .. "% \208\186 \208\183\208\176\209\128\208\176\208\177\208\190\209\130\208\186\209\131"
+		v42.Text = "\208\145\208\190\208\189\209\131\209\129 +" .. tostring(v43)
+		v_u_9.Enabled = true
+		v_u_29()
+	else
+		v_u_41 = true
+	end
+end
+script.Parent.Activated:Connect(Collect)
+local v_u_44 = false
+function StartBonus(p45) -- name: StartBonus
+	-- upvalues: (ref) v_u_44, (copy) v_u_7, (copy) v_u_16, (copy) v_u_19, (ref) v_u_18, (ref) v_u_17, (ref) v_u_41, (copy) v_u_8
+	if p45.Name == "Claimed" and not v_u_44 then
+		v_u_44 = true
+		local v46 = v_u_7:WaitForChild("SessionStart")
+		while script.Parent.Parent do
+			local v47 = {}
+			for _, v48 in v46:GetChildren() do
+				v47[v48.Name] = true
+			end
+			local v49, v50 = v_u_16(v_u_19, v47, v46.Value)
+			if v49 == nil then
+				script.Parent.Visible = false
+				return
+			end
+			v_u_18 = v49
+			v_u_17 = false
+			v_u_41 = false
+			script.Parent.Interactable = false
+			script.Parent.EndTimer.Value = v50
+			while DateTime.now().UnixTimestamp < v50 do
+				v_u_8.Text = "\208\148\208\190 \208\191\208\190\208\180\208\176\209\128\208\186\208\176 \208\190\209\129\209\130\208\176\208\187\208\190\209\129\209\140: " .. GetTime(script.Parent.EndTimer)
+				script.Parent.Visible = true
+				task.wait(1)
+			end
+			v_u_8.Text = "\208\159\208\190\208\187\209\131\209\135\208\184\209\130\209\140 \208\191\208\190\208\180\208\176\209\128\208\190\208\186"
+			script.Parent.Visible = true
+			script.Parent.Interactable = true
+			repeat
+				task.wait(0.2)
+			until v_u_17 == true or (v_u_41 or (v46:FindFirstChild(v49) ~= nil or script.Parent.Parent == nil))
+			if not v_u_41 or v46:FindFirstChild(v49) ~= nil then
+				break
+			end
+			task.wait(2)
+		end
+	end
+end
+v_u_7.ChildAdded:Connect(StartBonus)
+local v51 = v_u_7:FindFirstChild("Claimed")
+if v51 then
+	task.spawn(StartBonus, v51)
+end
+
+--- MATCH: Players.kimtan380.PlayerGui.PobedaDaily.Showcase ---
+local v1 = game:GetService("RunService")
+local v_u_2 = workspace:WaitForChild("UGC")
+local v_u_3 = {}
+local function v_u_9(p4) -- name: attach
+	-- upvalues: (copy) v_u_3
+	local v5 = p4:WaitForChild("Showcase", 15)
+	local v6 = p4:WaitForChild("GiftStand", 15)
+	if v5 and v6 then
+		local v7 = v6:WaitForChild("Edge"):WaitForChild("Crown")
+		local v8 = v6:WaitForChild("Plaque"):WaitForChild("Front"):WaitForChild("Caption")
+		v_u_3[p4] = {
+			["mesh"] = v5,
+			["origin"] = v5.CFrame,
+			["comets"] = { v6:WaitForChild("Comet1"), v6:WaitForChild("Comet2") },
+			["light"] = v7,
+			["title"] = v8
+		}
+	end
+end
+v_u_2.ChildAdded:Connect(function(p10)
+	-- upvalues: (copy) v_u_9
+	task.spawn(v_u_9, p10)
+end)
+v_u_2.ChildRemoved:Connect(function(p11)
+	-- upvalues: (copy) v_u_3
+	v_u_3[p11] = nil
+end)
+for _, v12 in v_u_2:GetChildren() do
+	task.spawn(v_u_9, v12)
+end
+local v_u_13 = { "TeddyCharm", "ChocolateBag", "SledBackpack" }
+local v_u_14 = require(game:GetService("ReplicatedStorage"):WaitForChild("PobedaLocale"))
+local v_u_15 = v_u_14.current()
+local function v_u_18() -- name: updateSign
+	-- upvalues: (ref) v_u_15
+	local v16 = workspace:FindFirstChild("GameMap")
+	for _, v17 in {
+		"Leaderboards",
+		"LeaderboardMoney_Empty",
+		"Leaderboard",
+		"SurfaceGui",
+		"TopBar",
+		"PName"
+	} do
+		if not v16 then
+			continue
+		end
+		v16 = v16:FindFirstChild(v17)
+	end
+	if v16 and v16.Text ~= v_u_15.board then
+		v16.AutoLocalize = false
+		v16.TextScaled = true
+		v16.Text = v_u_15.board
+	end
+end
+task.spawn(function()
+	-- upvalues: (ref) v_u_15, (copy) v_u_14, (copy) v_u_18
+	while script.Parent do
+		v_u_15 = v_u_14.current()
+		v_u_18()
+		task.wait(0.5)
+	end
+end)
+local v_u_19 = 0
+v1.Heartbeat:Connect(function(p20)
+	-- upvalues: (ref) v_u_19, (copy) v_u_2, (copy) v_u_3, (copy) v_u_13, (ref) v_u_15
+	v_u_19 = v_u_19 + p20
+	if v_u_19 >= 0.03333333333333333 and workspace.CurrentCamera then
+		v_u_19 = 0
+		local v21 = workspace:GetServerTimeNow()
+		local v22 = v_u_2:GetAttribute("Batch")
+		for v23, v24 in v_u_3 do
+			local v25 = table.find(v_u_13, v23.Name)
+			if not (v25 and v24.mesh.Parent) then
+				continue
+			end
+			local v26 = v25 == v22
+			local v27 = (workspace.CurrentCamera.CFrame.Position - v24.origin.Position).Magnitude < 78
+			local v28 = tostring(v22) .. tostring(v27) .. v_u_15.offer
+			if v24.mode ~= v28 then
+				v24.mode = v28
+				v24.title.AutoLocalize = false
+				v24.title.TextScaled = true
+				local v29 = v23:FindFirstChild("Collect")
+				if v29 then
+					v29.AutoLocalize = false
+					v29.ActionText = v_u_15.claim
+					v29.ObjectText = v_u_15.items[v25]
+				end
+				for _, v30 in v24.comets do
+					v30.Transparency = v27 and v26 and 0 or 1
+					v30.Trail.Enabled = v27 and v26
+				end
+				local v31 = v24.title
+				local v32
+				if v26 then
+					v32 = "\226\152\133  " .. v_u_15.items[v25] .. "  \226\152\133"
+				elseif v22 and (v22 == 0 or v25 < v22) then
+					v32 = v_u_15.sold
+				else
+					v32 = v_u_15.items[v25]
+				end
+				v31.Text = v32
+				local v33 = v24.title
+				local v34
+				if v26 then
+					v34 = Color3.fromRGB(177, 28, 25)
+				else
+					v34 = Color3.fromRGB(85, 41, 23)
+				end
+				v33.BackgroundColor3 = v34
+				for _, v35 in v24.light:GetChildren() do
+					local v36
+					if v27 then
+						v36 = v26 or v35.Name ~= "GoldSpiral"
+					else
+						v36 = v27
+					end
+					v35.Enabled = v36
+					v35.Rate = (v26 and 1 or 0.42) * ({
+						["GoldSpiral"] = 1.5,
+						["Stardust"] = 8,
+						["Twinkle"] = 6
+					})[v35.Name]
+				end
+			end
+			if not v27 then
+				continue
+			end
+			if v26 then
+				for v37, v38 in v24.comets do
+					local v39 = v21 * 1.7 + v37 * 3.141592653589793
+					local v40 = v23.Position
+					local v41 = math.cos(v39) * 2.83
+					local v42 = v39 * 2 + v21 * 0.55
+					local v43 = math.sin(v42) * 0.48 + 2.28
+					local v44 = math.sin(v39) * 2.83
+					v38.Position = v40 + Vector3.new(v41, v43, v44)
+				end
+			end
+			local v45 = v24.mesh
+			local v46 = v24.origin
+			local v47 = CFrame.new
+			local v48 = v21 * 1.65 + v25
+			local v49 = v46 * v47(0, math.sin(v48) * 0.2, 0)
+			local v50 = CFrame.Angles
+			local v51 = v21 * 0.85 + v25
+			v45.CFrame = v49 * v50(0, math.sin(v51) * 0.32, 0)
+		end
+	end
+end)
+
+--- MATCH: Players.kimtan380.PlayerScripts.VisualsController ---
+local v_u_1 = game:GetService("CollectionService")
+local v_u_2 = game:GetService("HttpService")
+local v3 = game:GetService("RunService")
+local v_u_4 = game:GetService("Players")
+local v_u_5 = {}
+local v_u_6 = {}
+local v_u_7 = {}
+local v_u_8 = {}
+local v_u_9 = {}
+local v_u_10 = {}
+local v_u_11 = {}
+local function v14(p12) -- name: addGear
+	-- upvalues: (copy) v_u_5
+	if p12:IsA("BasePart") then
+		local v13 = p12:GetAttribute("DegPerFrame") or 1
+		v_u_5[p12] = {
+			["center"] = nil,
+			["orient"] = nil,
+			["angle"] = 0,
+			["radPerSec"] = nil,
+			["center"] = p12.Position,
+			["orient"] = p12.CFrame - p12.Position,
+			["radPerSec"] = math.rad(v13) * 60
+		}
+	end
+end
+local function v17(p15) -- name: addFloat
+	-- upvalues: (copy) v_u_6
+	if p15:IsA("BasePart") then
+		local v16 = not p15:GetAttribute("RandomPhase") and 0 or math.random() * 3.141592653589793 * 2
+		v_u_6[p15] = {
+			["amp"] = nil,
+			["speed"] = nil,
+			["phase"] = nil,
+			["axisX"] = nil,
+			["applied"] = 0,
+			["amp"] = p15:GetAttribute("Amplitude") or 2,
+			["speed"] = p15:GetAttribute("Speed") or 1.5,
+			["phase"] = v16,
+			["axisX"] = p15:GetAttribute("AxisX") == true
+		}
+	end
+end
+local function v19(p18) -- name: addBelt
+	-- upvalues: (copy) v_u_7
+	if p18:IsA("Texture") then
+		v_u_7[p18] = p18:GetAttribute("Speed") or 10
+	end
+end
+local function v_u_24(p20, p_u_21, p_u_22) -- name: watchEnable
+	local v_u_23 = p20.Parent
+	if v_u_23 then
+		v_u_23 = v_u_23:FindFirstChild("objEnable")
+	end
+	if v_u_23 == nil then
+		p_u_21()
+		return
+	else
+		v_u_23.Changed:Connect(function() -- name: apply
+			-- upvalues: (copy) v_u_23, (copy) p_u_21, (copy) p_u_22
+			if v_u_23.Value == true then
+				p_u_21()
+			else
+				p_u_22()
+			end
+		end)
+		if v_u_23.Value == true then
+			p_u_21()
+		else
+			p_u_22()
+		end
+	end
+end
+local v_u_25 = {
+	["X"] = 1,
+	["Y"] = 2,
+	["Z"] = 3
+}
+local function v37(p_u_26) -- name: addSpin
+	-- upvalues: (copy) v_u_2, (copy) v_u_24, (copy) v_u_8, (copy) v_u_25
+	local v27 = p_u_26:GetAttribute("SpinParts")
+	local v_u_28 = tonumber(p_u_26:GetAttribute("SpinDuration"))
+	if type(v27) == "string" and (v_u_28 and v_u_28 > 0) then
+		local v29 = v_u_2.JSONDecode
+		local v30 = v_u_2
+		local v31, v_u_32 = pcall(v29, v30, v27)
+		if v31 and type(v_u_32) == "table" then
+			v_u_24(p_u_26, function()
+				-- upvalues: (ref) v_u_8, (copy) p_u_26, (copy) v_u_32, (ref) v_u_25, (copy) v_u_28
+				if not v_u_8[p_u_26] then
+					local v33 = {}
+					for _, v34 in ipairs(v_u_32) do
+						local v35 = p_u_26:FindFirstChild(v34[1])
+						if not v35 then
+							continue
+						end
+						local v36 = {
+							["inst"] = v35,
+							["cf"] = v35:GetPivot(),
+							["axis"] = v_u_25[v34[2]] or 3,
+							["back"] = v34[3] == 1
+						}
+						table.insert(v33, v36)
+					end
+					if #v33 > 0 then
+						v_u_8[p_u_26] = {
+							["parts"] = v33,
+							["dur"] = v_u_28,
+							["t0"] = os.clock()
+						}
+					end
+				end
+			end, function()
+				-- upvalues: (ref) v_u_8, (copy) p_u_26
+				v_u_8[p_u_26] = nil
+			end)
+		end
+	else
+		return
+	end
+end
+local function v44(p_u_38) -- name: addPress
+	-- upvalues: (copy) v_u_24, (copy) v_u_9
+	local v_u_39 = p_u_38:GetAttribute("PressPart")
+	local v_u_40 = p_u_38:GetAttribute("PressSound")
+	if type(v_u_39) == "string" and type(v_u_40) == "string" then
+		v_u_24(p_u_38, function()
+			-- upvalues: (ref) v_u_9, (copy) p_u_38, (copy) v_u_39, (copy) v_u_40
+			if v_u_9[p_u_38] then
+				return
+			else
+				local v_u_41 = p_u_38:FindFirstChild(v_u_39)
+				local v_u_42
+				if v_u_41 then
+					v_u_42 = v_u_41:FindFirstChild(v_u_40)
+				else
+					v_u_42 = v_u_41
+				end
+				if v_u_41 and v_u_42 then
+					v_u_9[p_u_38] = false
+					task.spawn(function()
+						-- upvalues: (copy) v_u_42, (ref) v_u_9, (ref) p_u_38, (copy) v_u_41
+						if not v_u_42.IsLoaded then
+							v_u_42.Loaded:Wait()
+						end
+						if v_u_9[p_u_38] == nil then
+							return
+						else
+							local v43 = v_u_42.TimeLength
+							if v43 <= 0 then
+								v_u_9[p_u_38] = nil
+							else
+								v_u_9[p_u_38] = {
+									["part"] = nil,
+									["cf"] = nil,
+									["sound"] = nil,
+									["half"] = nil,
+									["t0"] = nil,
+									["cycle"] = -1,
+									["part"] = v_u_41,
+									["cf"] = v_u_41:GetPivot(),
+									["sound"] = v_u_42,
+									["half"] = v43,
+									["t0"] = os.clock()
+								}
+							end
+						end
+					end)
+				end
+			end
+		end, function()
+			-- upvalues: (ref) v_u_9, (copy) p_u_38
+			v_u_9[p_u_38] = nil
+		end)
+	end
+end
+local function v49(p45) -- name: addMove
+	-- upvalues: (copy) v_u_10
+	if p45:IsA("BasePart") or p45:IsA("Model") then
+		local v46 = v_u_10
+		local v47 = {
+			["origin"] = p45:GetPivot().Position,
+			["ampX"] = p45:GetAttribute("AmpX") or 1,
+			["ampY"] = p45:GetAttribute("AmpY") or 2,
+			["ampZ"] = p45:GetAttribute("AmpZ") or 1,
+			["speedX"] = p45:GetAttribute("SpeedX") or 0.3,
+			["speedY"] = p45:GetAttribute("SpeedY") or 0.5,
+			["speedZ"] = p45:GetAttribute("SpeedZ") or 0.2
+		}
+		local v48 = p45:GetAttribute("RotAmount") or 2
+		v47.rot = math.rad(v48)
+		v46[p45] = v47
+	end
+end
+local v_u_50 = game:GetService("ReplicatedStorage"):WaitForChild("PobedaVfx", 10)
+local v_u_51
+if v_u_50 then
+	v_u_51 = v_u_50:FindFirstChild("CandyAura")
+else
+	v_u_51 = v_u_50
+end
+if v_u_51 then
+	v_u_51 = v_u_51:FindFirstChild("A")
+end
+if v_u_51 == nil then
+	warn("no_vfx CandyAura")
+end
+local function v_u_56(p52) -- name: addCoinFx
+	-- upvalues: (copy) v_u_51
+	local v53 = {}
+	if v_u_51 then
+		local v54 = v_u_51:Clone()
+		v54.CFrame = CFrame.new()
+		for _, v55 in ipairs(v54:GetChildren()) do
+			if not v55:IsA("ParticleEmitter") then
+				continue
+			end
+			v55.Enabled = false
+			table.insert(v53, v55)
+		end
+		v54.Parent = p52
+	end
+	return v53
+end
+local v_u_57 = RaycastParams.new()
+v_u_57.FilterType = Enum.RaycastFilterType.Exclude
+local function v_u_65(p58) -- name: coinGround
+	-- upvalues: (copy) v_u_4, (copy) v_u_57
+	local v59 = { p58.Parent }
+	local v60 = p58.Parent and p58.Parent.Parent
+	if v60 then
+		v60 = p58.Parent.Parent.Parent
+	end
+	if v60 and v60:IsA("BasePart") then
+		table.insert(v59, v60)
+	end
+	for _, v61 in ipairs(v_u_4:GetPlayers()) do
+		if not v61.Character then
+			continue
+		end
+		local v62 = v61.Character
+		table.insert(v59, v62)
+	end
+	v_u_57.FilterDescendantsInstances = v59
+	local v63 = p58:GetPivot().Position
+	local v64 = workspace:Raycast(v63 + Vector3.new(0, 1, 0), Vector3.new(0, -12, 0), v_u_57)
+	if v64 then
+		v64 = v64.Position.Y
+	end
+	return v64
+end
+local v_u_66 = v_u_4.LocalPlayer
+local v_u_67 = {}
+local v_u_68 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local function v_u_74(p69, p70) -- name: coinShow
+	-- upvalues: (copy) v_u_67
+	local v71 = p69.Parent
+	if v71 ~= nil then
+		for _, v72 in ipairs(v71:GetDescendants()) do
+			if not v72:IsA("BasePart") then
+				continue
+			end
+			v72.LocalTransparencyModifier = p70 and 0 or 1
+		end
+		for _, v73 in ipairs(v_u_67[p69] or {}) do
+			v73.Enabled = false
+		end
+	end
+end
+local v_u_75 = 0
+local v_u_76 = 0
+local function v_u_84(p77) -- name: grabSound
+	-- upvalues: (ref) v_u_75, (ref) v_u_76, (copy) v_u_66
+	local v78 = p77:FindFirstChild("GrabSound")
+	local v79 = v78 and v78:IsA("ObjectValue")
+	if v79 then
+		v79 = v78.Value
+	end
+	if v79 and v79:IsA("Sound") then
+		local v80 = os.clock()
+		local v81
+		if v80 - v_u_76 < 0.5 then
+			local v82 = v_u_75 + 1
+			v81 = math.min(v82, 5)
+		else
+			v81 = 0
+		end
+		v_u_75 = v81
+		v_u_76 = v80
+		local v_u_83 = v79:Clone()
+		v_u_83.Looped = false
+		v_u_83.PlaybackSpeed = v79.PlaybackSpeed * 2 ^ (v_u_75 / 12)
+		v_u_83.Parent = v_u_66:FindFirstChildOfClass("PlayerGui") or workspace.CurrentCamera
+		v_u_83:Play()
+		v_u_83.Ended:Once(function()
+			-- upvalues: (copy) v_u_83
+			v_u_83:Destroy()
+		end)
+	end
+end
+local function v_u_90(p85, p86, p87) -- name: magnetStart
+	-- upvalues: (copy) v_u_68, (copy) v_u_74, (copy) v_u_66, (copy) v_u_84
+	local v88 = p85:GetPivot()
+	local v89 = v_u_68[p85]
+	if v89 then
+		if v89.player == p86 then
+			v89.predicted = false
+		else
+			v_u_68[p85] = {
+				["t0"] = os.clock(),
+				["from"] = v88.Position,
+				["home"] = v89.home,
+				["player"] = p86
+			}
+			if v89.hidden then
+				v_u_74(p85, true)
+				return
+			end
+		end
+	else
+		p85.CanTouch = false
+		if p86 == v_u_66 then
+			v_u_84(p85)
+		end
+		v_u_68[p85] = {
+			["t0"] = os.clock(),
+			["from"] = v88.Position,
+			["home"] = v88,
+			["player"] = p86,
+			["predicted"] = p87
+		}
+	end
+end
+local function v96(p91, p92, p_u_93) -- name: bind
+	-- upvalues: (copy) v_u_1, (copy) v_u_67
+	for _, v94 in ipairs(v_u_1:GetTagged(p91)) do
+		p92(v94)
+	end
+	v_u_1:GetInstanceAddedSignal(p91):Connect(p92)
+	v_u_1:GetInstanceRemovedSignal(p91):Connect(function(p95)
+		-- upvalues: (copy) p_u_93, (ref) v_u_67
+		p_u_93[p95] = nil
+		v_u_67[p95] = nil
+	end)
+end
+v96("VisGear", v14, v_u_5)
+v96("VisFloat", v17, v_u_6)
+v96("VisConveyor", v19, v_u_7)
+v96("VisSpin", v37, v_u_8)
+v96("VisPress", v44, v_u_9)
+v96("VisMove", v49, v_u_10)
+v96("VisCoin", function(p_u_97) -- name: addCoin
+	-- upvalues: (copy) v_u_4, (copy) v_u_90, (copy) v_u_68, (copy) v_u_74, (copy) v_u_56, (copy) v_u_67, (copy) v_u_65, (copy) v_u_11
+	if p_u_97:IsA("BasePart") and p_u_97:IsDescendantOf(workspace) then
+		p_u_97:GetAttributeChangedSignal("MagnetTo"):Connect(function()
+			-- upvalues: (copy) p_u_97, (ref) v_u_4, (ref) v_u_90, (ref) v_u_68, (ref) v_u_74
+			local v98 = p_u_97:GetAttribute("MagnetTo")
+			local v99
+			if v98 then
+				v99 = v_u_4:GetPlayerByUserId(v98)
+			else
+				v99 = v98
+			end
+			if v99 then
+				v_u_90(p_u_97, v99, false)
+			elseif v98 and (v_u_68[p_u_97] and v_u_68[p_u_97].predicted) then
+				local v100 = p_u_97
+				local v101 = v_u_68[v100]
+				if v101 == nil then
+					return
+				end
+				v_u_68[v100] = nil
+				v100:PivotTo(v101.home)
+				v100.CanTouch = true
+				if v101.hidden then
+					v_u_74(v100, true)
+				end
+			end
+		end)
+		local v_u_102 = v_u_56(p_u_97)
+		v_u_67[p_u_97] = v_u_102
+		task.delay(p_u_97:GetAttribute("FallTime") or 4, function()
+			-- upvalues: (copy) p_u_97, (ref) v_u_65, (ref) v_u_11, (copy) v_u_102
+			if p_u_97.Parent ~= nil then
+				local v103 = p_u_97:GetPivot().Position
+				local v104 = v_u_65(p_u_97)
+				local v105
+				if v104 then
+					local v106 = v103.X
+					local v107 = v104 + 2.6
+					local v108 = v103.Z
+					v105 = Vector3.new(v106, v107, v108)
+				else
+					local v109 = p_u_97:GetAttribute("RiseY") or 3
+					v105 = v103 + Vector3.new(0, v109, 0)
+				end
+				local v110 = v_u_11
+				local v111 = p_u_97
+				local v112 = {
+					["base"] = nil,
+					["yaw"] = nil,
+					["spinTime"] = nil,
+					["bobTime"] = nil,
+					["bobHeight"] = nil,
+					["t0"] = nil,
+					["fx"] = nil,
+					["fxOn"] = false,
+					["base"] = v105
+				}
+				local v113 = CFrame.Angles
+				local v114 = p_u_97:GetAttribute("YawBase") or -90
+				v112.yaw = v113(0, math.rad(v114), 0)
+				v112.spinTime = p_u_97:GetAttribute("SpinTime") or 5.7
+				v112.bobTime = p_u_97:GetAttribute("BobTime") or 2.3
+				v112.bobHeight = v104 and 0.6 or (p_u_97:GetAttribute("BobHeight") or 1)
+				v112.t0 = os.clock()
+				v112.fx = v_u_102
+				v110[v111] = v112
+			end
+		end)
+	end
+end, v_u_11)
+local v_u_115 = {}
+local v_u_116 = {}
+if v_u_50 then
+	v_u_50 = v_u_50:FindFirstChild("TreeFx")
+end
+if v_u_50 == nil then
+	warn("no_vfx TreeFx")
+end
+local function v_u_125(p117, p118) -- name: scaleSeq
+	local v119 = {}
+	for _, v120 in ipairs(p117.Keypoints) do
+		local v121 = NumberSequenceKeypoint.new
+		local v122 = v120.Time
+		local v123 = v120.Value * p118
+		local v124 = v120.Envelope * p118
+		table.insert(v119, v121(v122, v123, v124))
+	end
+	return NumberSequence.new(v119)
+end
+local function v_u_135(p126) -- name: treeFxBuild
+	-- upvalues: (copy) v_u_50, (copy) v_u_125
+	local v127 = p126:FindFirstChild("Body")
+	if v_u_50 == nil or (v127 == nil or not v127:IsA("BasePart")) then
+		return nil
+	end
+	local v128 = v127.Size.Y
+	local v129 = v128 / 22
+	local v130 = {}
+	for _, v131 in ipairs(v_u_50:GetChildren()) do
+		if not v131:IsA("Attachment") then
+			continue
+		end
+		local v132 = v131:Clone()
+		local v133
+		if v132.Name == "Star" then
+			v133 = v128 / 2 - v128 * 0.123
+		else
+			v133 = -v128 / 2 + v128 * 0.5
+		end
+		v132.CFrame = CFrame.new(0, v133, 0)
+		for _, v134 in ipairs(v132:GetChildren()) do
+			if not v134:IsA("ParticleEmitter") then
+				continue
+			end
+			v134.Enabled = false
+			v134.Size = v_u_125(v134.Size, (math.sqrt(v129)))
+			v134.Speed = NumberRange.new(v134.Speed.Min * v129, v134.Speed.Max * v129)
+			v134.Acceleration = v134.Acceleration * v129
+			table.insert(v130, v134)
+		end
+		v132.Parent = v127
+	end
+	return v130
+end
+v96("VisTwinkle", function(p136) -- name: addTwinkle
+	-- upvalues: (copy) v_u_115
+	if p136:IsA("BasePart") and p136:IsDescendantOf(workspace) then
+		local v137 = v_u_115
+		local v138 = {
+			["base"] = nil,
+			["speed"] = nil,
+			["min"] = nil,
+			["phase"] = nil,
+			["dim"] = false,
+			["base"] = p136.Color,
+			["speed"] = p136:GetAttribute("TwinkleSpeed") or 0.8
+		}
+		local v139 = p136:GetAttribute("TwinkleMin") or 0.55
+		v138.min = math.clamp(v139, 0, 1)
+		v138.phase = math.random() * 3.141592653589793 * 2
+		v137[p136] = v138
+	end
+end, v_u_115)
+v96("VisTree", function(p140) -- name: addTree
+	-- upvalues: (copy) v_u_116
+	if p140:IsA("Model") and p140:IsDescendantOf(workspace) then
+		v_u_116[p140] = {
+			["lit"] = false,
+			["fx"] = nil
+		}
+	end
+end, v_u_116)
+local v_u_141 = 0
+local v_u_142 = 0
+v3.Heartbeat:Connect(function()
+	-- upvalues: (ref) v_u_141, (copy) v_u_115, (ref) v_u_142, (copy) v_u_116, (copy) v_u_11, (copy) v_u_135
+	local v143 = os.clock()
+	if v143 - v_u_141 >= 0.1 then
+		v_u_141 = v143
+		local v144 = workspace.CurrentCamera.CFrame.Position
+		for v145, v146 in pairs(v_u_115) do
+			if v145.Parent == nil then
+				v_u_115[v145] = nil
+			elseif (v145.Position - v144).Magnitude <= 200 then
+				local v147 = v143 * v146.speed * 3.141592653589793 * 2 + v146.phase
+				local v148 = math.sin(v147)
+				local v149 = v147 * 2.3 + 1.7
+				local v150 = (v148 + math.sin(v149) * 0.5) / 1.5
+				local v151 = v146.min + (1 - v146.min) * (v150 * 0.5 + 0.5)
+				v145.Color = Color3.new(v146.base.R * v151, v146.base.G * v151, v146.base.B * v151)
+				v146.dim = true
+			else
+				if not v146.dim then
+					continue
+				end
+				v145.Color = v146.base
+				v146.dim = false
+			end
+		end
+	end
+	if v143 - v_u_142 >= 0.25 then
+		v_u_142 = v143
+		local v152 = workspace.CurrentCamera.CFrame.Position
+		local v153 = {}
+		for v154, _ in pairs(v_u_116) do
+			if v154.Parent == nil then
+				v_u_116[v154] = nil
+			else
+				local v155 = v154:FindFirstChild("Body")
+				local v156 = not v155 and (1 / 0) or (v155.Position - v152).Magnitude
+				if v156 > 110 then
+					continue
+				end
+				table.insert(v153, {
+					["m"] = v154,
+					["d"] = v156
+				})
+			end
+		end
+		table.sort(v153, function(p157, p158)
+			return p157.d < p158.d
+		end)
+		local v159 = 0
+		for _, v160 in pairs(v_u_11) do
+			if not v160.fxOn then
+				continue
+			end
+			v159 = v159 + #v160.fx
+		end
+		local v161 = (30 - v159) / 5
+		local v162 = math.floor(v161)
+		local v163 = math.clamp(v162, 0, 3)
+		local v164 = #v153
+		local v165 = {}
+		for v166 = 1, math.min(v164, v163) do
+			v165[v153[v166].m] = true
+		end
+		for v167, v168 in pairs(v_u_116) do
+			local v169 = v165[v167] == true
+			if v169 and v168.fx == nil then
+				v168.fx = v_u_135(v167)
+			end
+			if v169 == v168.lit or not v168.fx then
+				continue
+			end
+			v168.lit = v169
+			for _, v170 in ipairs(v168.fx) do
+				v170.Enabled = v169
+			end
+		end
+	end
+end)
+local v_u_171 = {}
+local function v_u_188(p172) -- name: carRoute
+	-- upvalues: (copy) v_u_2
+	local v173 = p172:GetAttribute("DrivePath")
+	if type(v173) ~= "string" then
+		return nil
+	end
+	local v174 = v_u_2.JSONDecode
+	local v175 = v_u_2
+	local v176, v177 = pcall(v174, v175, v173)
+	if v176 and type(v177) == "table" then
+		local v178 = v177.pts
+		if type(v178) == "table" and #v177.pts >= 2 then
+			local v179 = {}
+			local v180 = { 0 }
+			for v181, v182 in ipairs(v177.pts) do
+				local v183 = v182[1]
+				local v184 = v182[2]
+				local v185 = v182[3]
+				v179[v181] = Vector3.new(v183, v184, v185)
+			end
+			local v186 = 0
+			for v187 = 2, #v179 do
+				v186 = v186 + (v179[v187] - v179[v187 - 1]).Magnitude
+				v180[v187] = v186
+			end
+			return v186 > 0 and {
+				["pts"] = v179,
+				["cum"] = v180,
+				["len"] = v186,
+				["unloadAt"] = v177.unloadAt or 0,
+				["unloadTime"] = v177.unloadTime or 0,
+				["time"] = v177.total or 30
+			} or nil
+		end
+	end
+	return nil
+end
+local function v_u_196(p189, p190) -- name: carPoint
+	local v191 = p189.len
+	local v192 = math.clamp(p190, 0, v191)
+	local v193 = 2
+	while v193 < #p189.pts and p189.cum[v193] < v192 do
+		v193 = v193 + 1
+	end
+	local v194 = p189.cum[v193 - 1]
+	local v195 = p189.cum[v193]
+	return p189.pts[v193 - 1]:Lerp(p189.pts[v193], v194 >= v195 and 0 or (v192 - v194) / (v195 - v194))
+end
+local function v_u_201(p197, p198) -- name: kitHide
+	local v199 = p197:FindFirstChild("C01RotorKit")
+	if v199 ~= nil then
+		for _, v200 in ipairs(v199:GetChildren()) do
+			if not v200:IsA("BasePart") then
+				continue
+			end
+			v200.LocalTransparencyModifier = p198 and 1 or 0
+		end
+	end
+end
+local function v_u_207(p202) -- name: kitRayParams
+	-- upvalues: (copy) v_u_4
+	local v203 = RaycastParams.new()
+	v203.FilterType = Enum.RaycastFilterType.Exclude
+	local v204 = { p202.Parent or p202 }
+	for _, v205 in ipairs(v_u_4:GetPlayers()) do
+		if not v205.Character then
+			continue
+		end
+		local v206 = v205.Character
+		table.insert(v204, v206)
+	end
+	v203.FilterDescendantsInstances = v204
+	return v203
+end
+local function v_u_220(p208, p209, p210) -- name: kitStart
+	-- upvalues: (copy) v_u_207
+	local v211 = p209:FindFirstChild("C01RotorKit")
+	if v211 ~= nil then
+		local v212 = v211:FindFirstChild("Mast")
+		local v213 = p210.CFrame
+		local v214
+		if v212 then
+			v214 = v212.Position
+		else
+			v214 = v211:GetPivot().Position
+		end
+		p208.kit = {
+			["parts"] = nil,
+			["anchor"] = nil,
+			["spin"] = 3,
+			["angle"] = 0,
+			["air"] = false,
+			["rayAt"] = 0,
+			["rp"] = nil,
+			["parts"] = {},
+			["anchor"] = v213:PointToObjectSpace(v214),
+			["rp"] = v_u_207(p209)
+		}
+		for _, v215 in ipairs(v211:GetChildren()) do
+			if not v215:IsA("BasePart") then
+				continue
+			end
+			local v216 = {}
+			for _, v217 in ipairs(v215:GetChildren()) do
+				if not (v217:IsA("WeldConstraint") and v217.Enabled) then
+					continue
+				end
+				v217.Enabled = false
+				table.insert(v216, v217)
+			end
+			v215.Anchored = true
+			local v218 = p208.kit.parts
+			local v219 = {
+				["part"] = v215,
+				["off"] = p210.CFrame:ToObjectSpace(v215.CFrame),
+				["size"] = v215.Size,
+				["welds"] = v216,
+				["axis"] = v215.Name == "Rotor" and "y" or (v215.Name:match("^Prop") and "z" or nil),
+				["dir"] = v215.Name == "Prop_L" and -1 or 1
+			}
+			table.insert(v218, v219)
+		end
+	end
+end
+local function v_u_225(p221, p222) -- name: kitStop
+	-- upvalues: (copy) v_u_201
+	if p221.kit ~= nil then
+		for _, v223 in ipairs(p221.kit.parts) do
+			if not v223.part.Parent then
+				continue
+			end
+			v223.part.Size = v223.size
+			v223.part.CFrame = p221.home * v223.off
+			for _, v224 in ipairs(v223.welds) do
+				v224.Enabled = true
+			end
+			v223.part.Anchored = false
+		end
+		p221.kit = nil
+		v_u_201(p222, true)
+	end
+end
+local function v_u_245(p226, p227, p228, p229) -- name: kitFrame
+	local v230 = p226.kit
+	local v231 = p226.route
+	v230.rayAt = v230.rayAt - p229
+	if v230.rayAt <= 0 then
+		v230.rayAt = 0.25
+		v230.air = workspace:Raycast(p227.Position, Vector3.new(0, -20, 0), v230.rp) == nil
+	end
+	local v232 = v230.air and 16 or 3
+	local v233 = v230.spin
+	local v234 = v232 - v230.spin
+	local v235 = p229 * 4
+	v230.spin = v233 + v234 * math.min(1, v235)
+	v230.angle = (v230.angle + v230.spin * p229) % 6.283185307179586
+	local v236 = v231.time + (v231.unloadAt <= 0 and 0 or v231.unloadTime) - p228
+	local v237 = math.min(p228, v236) / 0.3
+	local v238
+	if v237 >= 1 then
+		v238 = 1
+	else
+		local v239 = math.clamp(v237, 0, 1)
+		local v240 = 1 + 2.70158 * (v239 - 1) ^ 3 + 1.70158 * (v239 - 1) ^ 2
+		v238 = math.max(0.01, v240)
+	end
+	for _, v241 in ipairs(v230.parts) do
+		local v242 = v241.part
+		if not v242.Parent then
+			continue
+		end
+		local v243 = v230.anchor + (v241.off.Position - v230.anchor) * v238
+		local v244 = v241.off.Rotation
+		if v241.axis == "y" then
+			v244 = CFrame.Angles(0, v230.angle, 0) * v244
+		elseif v241.axis == "z" then
+			v244 = CFrame.Angles(0, 0, v230.angle * 1.5 * v241.dir) * v244
+		end
+		v242.CFrame = p227 * CFrame.new(v243) * v244
+		if v238 ~= 1 or v242.Size ~= v241.size then
+			v242.Size = v241.size * v238
+		end
+		if v242.LocalTransparencyModifier == 0 then
+			continue
+		end
+		v242.LocalTransparencyModifier = 0
+	end
+end
+local function v_u_251(p246) -- name: carStop
+	-- upvalues: (copy) v_u_171, (copy) v_u_225
+	local v247 = v_u_171[p246]
+	if v247 then
+		v_u_171[p246] = false
+		if v247.root.Parent then
+			v247.root.CFrame = v247.home
+		end
+		for _, v248 in ipairs(v247.wheels) do
+			if not v248.part.Parent then
+				continue
+			end
+			v248.part.CFrame = v247.home * v248.off
+			for _, v249 in ipairs(v248.welds) do
+				v249.Enabled = true
+			end
+			v248.part.Anchored = false
+		end
+		for _, v250 in ipairs(v247.mist) do
+			v250.Enabled = false
+		end
+		v_u_225(v247, p246)
+	end
+end
+local function v_u_268(p252) -- name: carStart
+	-- upvalues: (copy) v_u_188, (copy) v_u_220, (copy) v_u_171
+	local v253 = p252.Parent
+	if v253 then
+		v253 = p252.Parent.PrimaryPart
+	end
+	local v254 = v_u_188(p252)
+	if v253 ~= nil and v254 ~= nil then
+		local v255 = v253.CFrame
+		local v256 = #v254.pts
+		if (v254.pts[1] - v255.Position).Magnitude < 3 then
+			v254.pts[1] = v255.Position
+		end
+		if (v254.pts[v256] - v255.Position).Magnitude < 3 then
+			v254.pts[v256] = v255.Position
+		end
+		v254.len = 0
+		for v257 = 2, v256 do
+			v254.len = v254.len + (v254.pts[v257] - v254.pts[v257 - 1]).Magnitude
+			v254.cum[v257] = v254.len
+		end
+		local v258 = {
+			["root"] = v253,
+			["route"] = v254,
+			["home"] = v255,
+			["wheels"] = {},
+			["mist"] = {},
+			["cf"] = v255.Rotation
+		}
+		for _, v259 in ipairs(p252:GetDescendants()) do
+			if v259:IsA("BasePart") and v259.Name:find("Wheel") then
+				local v260 = {}
+				for _, v261 in ipairs(v259:GetChildren()) do
+					if not (v261:IsA("WeldConstraint") and v261.Enabled) then
+						continue
+					end
+					v261.Enabled = false
+					table.insert(v260, v261)
+				end
+				v259.Anchored = true
+				local v262 = v258.wheels
+				local v263 = {
+					["part"] = v259,
+					["off"] = v253.CFrame:ToObjectSpace(v259.CFrame)
+				}
+				local v264 = v259.Size.Y
+				local v265 = v259.Size.Z
+				local v266 = math.min(v264, v265) / 2
+				v263.r = math.max(0.5, v266)
+				v263.welds = v260
+				table.insert(v262, v263)
+			else
+				if not v259:IsA("ParticleEmitter") or v259.Name ~= "Mist" then
+					continue
+				end
+				v259.Enabled = true
+				local v267 = v258.mist
+				table.insert(v267, v259)
+			end
+		end
+		v_u_220(v258, p252, v253)
+		v_u_171[p252] = v258
+	end
+end
+v96("VisCar", function(p_u_269) -- name: addCar
+	-- upvalues: (copy) v_u_171, (copy) v_u_201, (copy) v_u_268, (copy) v_u_251
+	if p_u_269:IsDescendantOf(workspace) then
+		v_u_171[p_u_269] = false
+		v_u_201(p_u_269, true)
+		p_u_269.DescendantAdded:Connect(function(p270)
+			-- upvalues: (ref) v_u_171, (copy) p_u_269
+			if not v_u_171[p_u_269] and (p270:IsA("BasePart") and (p270.Parent and p270.Parent.Name == "C01RotorKit")) then
+				p270.LocalTransparencyModifier = 1
+			end
+		end)
+		p_u_269:GetAttributeChangedSignal("DriveStart"):Connect(function()
+			-- upvalues: (copy) p_u_269, (ref) v_u_171, (ref) v_u_268, (ref) v_u_251
+			local v271 = p_u_269
+			local v272 = v271:GetAttribute("DriveStart") ~= nil
+			if v272 and not v_u_171[v271] then
+				v_u_268(v271)
+			elseif not v272 and v_u_171[v271] then
+				v_u_251(v271)
+			end
+		end)
+		local v273 = p_u_269:GetAttribute("DriveStart") ~= nil
+		if v273 and not v_u_171[p_u_269] then
+			v_u_268(p_u_269)
+		elseif not v273 and v_u_171[p_u_269] then
+			v_u_251(p_u_269)
+		end
+	else
+		return
+	end
+end, v_u_171)
+local v_u_274 = 0
+local v_u_275 = 0
+local v_u_276 = 0
+local v_u_277 = 0
+local v_u_278 = 0
+v3.Heartbeat:Connect(function(p279)
+	-- upvalues: (copy) v_u_66, (copy) v_u_171, (copy) v_u_251, (copy) v_u_196, (copy) v_u_245, (ref) v_u_274, (ref) v_u_275, (ref) v_u_276, (ref) v_u_278, (ref) v_u_277
+	local v280 = v_u_66:GetAttribute("VisDebug") == true
+	local v281 = not v280 and 0 or os.clock()
+	local v282 = workspace:GetServerTimeNow()
+	local v283 = 0
+	for v284, v285 in pairs(v_u_171) do
+		if v285 == false then
+			continue
+		end
+		local v286 = v284:GetAttribute("DriveStart")
+		if v284.Parent == nil or (v285.root.Parent == nil or v286 == nil) then
+			v_u_251(v284)
+		else
+			v283 = v283 + 1
+			local v287 = v285.route
+			local v288 = v282 - v286
+			local v289 = v287.unloadAt <= 0 and (1 / 0) or v287.cum[v287.unloadAt] / v287.len * v287.time
+			if v289 < v288 then
+				local v290 = v288 - v287.unloadTime
+				v288 = math.max(v289, v290)
+			end
+			local v291 = v288 / v287.time
+			local v292 = math.clamp(v291, 0, 1) * v287.len
+			local v293 = v_u_196(v287, v292)
+			local v294 = v_u_196(v287, v292 + 8) - v293
+			if v294.Magnitude < 0.5 then
+				v294 = v293 - v_u_196(v287, v292 - 8)
+			end
+			local v295 = v285.cf
+			if v294.Magnitude >= 0.5 then
+				v295 = CFrame.lookAt(v293, v293 - v294.Unit)
+			end
+			local v296 = v295 or v285.home
+			if v285.cf == nil then
+				v285.cf = v296
+			else
+				local v297 = v285.cf
+				local v298 = p279 * 6
+				v285.cf = v297:Lerp(v296, (math.min(1, v298)))
+			end
+			local v299 = CFrame.new(v293) * v285.cf.Rotation
+			v285.root.CFrame = v299
+			for _, v300 in ipairs(v285.wheels) do
+				if not v300.part.Parent then
+					continue
+				end
+				v300.part.CFrame = v299 * CFrame.new(v300.off.Position) * CFrame.Angles(v292 / v300.r, 0, 0) * v300.off.Rotation
+			end
+			if not v285.kit then
+				break
+			end
+			v_u_245(v285, v299, v282 - v286, p279)
+		end
+	end
+	if v280 then
+		local v301 = (os.clock() - v281) * 1000
+		v_u_274 = v_u_274 + v301
+		local v302 = v_u_275
+		v_u_275 = math.max(v302, v301)
+		v_u_276 = v_u_276 + 1
+		local v303 = v_u_278
+		v_u_278 = math.max(v303, v283)
+		if os.clock() - v_u_277 >= 1 then
+			v_u_66:SetAttribute("VisCarMs", v_u_274 / v_u_276)
+			v_u_66:SetAttribute("VisCarMaxMs", v_u_275)
+			v_u_66:SetAttribute("VisCarCount", v_u_278)
+			local v304 = os.clock()
+			v_u_274 = 0
+			v_u_275 = 0
+			v_u_276 = 0
+			v_u_277 = v304
+			v_u_278 = 0
+		end
+	end
+end)
+local v_u_305 = 0
+v3.Heartbeat:Connect(function(p306)
+	-- upvalues: (copy) v_u_5, (copy) v_u_6, (copy) v_u_7, (copy) v_u_8, (copy) v_u_10, (copy) v_u_66, (copy) v_u_67, (copy) v_u_68, (copy) v_u_90, (copy) v_u_74, (copy) v_u_11, (ref) v_u_305, (copy) v_u_9
+	local v307 = os.clock()
+	for v308, v309 in pairs(v_u_5) do
+		if v308.Parent == nil then
+			v_u_5[v308] = nil
+		else
+			v309.angle = v309.angle + v309.radPerSec * p306
+			v308.CFrame = CFrame.new(v309.center) * v309.orient * CFrame.Angles(0, 0, v309.angle)
+		end
+	end
+	for v310, v311 in pairs(v_u_6) do
+		if v310.Parent == nil then
+			v_u_6[v310] = nil
+		else
+			local v312 = v307 * v311.speed + v311.phase
+			local v313 = math.sin(v312) * v311.amp
+			local v314 = v313 - v311.applied
+			if v311.axisX then
+				v310.Position = v310.Position + Vector3.new(v314, 0, 0)
+			else
+				v310.Position = v310.Position + Vector3.new(0, v314, 0)
+			end
+			v311.applied = v313
+		end
+	end
+	for v315, v316 in pairs(v_u_7) do
+		if v315.Parent == nil then
+			v_u_7[v315] = nil
+		else
+			v315.OffsetStudsV = (v315.OffsetStudsV - v316 * p306) % v315.StudsPerTileV
+		end
+	end
+	for v317, v318 in pairs(v_u_8) do
+		if v317.Parent == nil then
+			v_u_8[v317] = nil
+		else
+			local v319 = (v307 - v318.t0) % v318.dur / v318.dur * 360
+			for _, v320 in ipairs(v318.parts) do
+				local v321
+				if v320.back then
+					v321 = 360 - v319 or v319
+				else
+					v321 = v319
+				end
+				local v322 = 0
+				local v323 = 0
+				local v324 = 0
+				if v320.axis == 1 then
+					v322 = math.rad(v321)
+				elseif v320.axis == 2 then
+					v323 = math.rad(v321)
+				else
+					v324 = math.rad(v321)
+				end
+				v320.inst:PivotTo(v320.cf * CFrame.Angles(v322, v323, v324))
+			end
+		end
+	end
+	for v325, v326 in pairs(v_u_10) do
+		if v325.Parent == nil then
+			v_u_10[v325] = nil
+		else
+			local v327 = v326.origin
+			local v328 = v307 * v326.speedX
+			local v329 = math.sin(v328) * v326.ampX
+			local v330 = v307 * v326.speedY
+			local v331 = math.sin(v330) * v326.ampY
+			local v332 = v307 * v326.speedZ
+			local v333 = math.sin(v332) * v326.ampZ
+			local v334 = v327 + Vector3.new(v329, v331, v333)
+			local v335 = v307 * 0.7
+			local v336 = math.sin(v335) * v326.rot
+			local v337 = v307 * 0.5
+			local v338 = math.cos(v337) * v326.rot
+			v325:PivotTo(CFrame.new(v334) * CFrame.Angles(0, v338, v336))
+		end
+	end
+	local v339 = v_u_66.Character
+	if v339 then
+		v339 = v_u_66.Character:FindFirstChild("HumanoidRootPart")
+	end
+	local v340 = workspace:GetAttribute("CoinPickRadius")
+	if v339 and (typeof(v340) == "number" and v340 > 0) then
+		local v341 = v339.Position
+		local v342 = v340 * v340
+		for v343 in pairs(v_u_67) do
+			if v_u_68[v343] ~= nil or (not v343.Parent or v343:GetAttribute("MagnetTo") ~= nil) then
+				continue
+			end
+			local v344 = v343.Position - v341
+			local v345 = v344.Y
+			if math.abs(v345) > 8 or v344.X * v344.X + v344.Z * v344.Z > v342 then
+				continue
+			end
+			v_u_90(v343, v_u_66, true)
+		end
+	end
+	for v346, v347 in pairs(v_u_68) do
+		local v348 = v347.player.Character
+		if v348 then
+			v348 = v348:FindFirstChild("HumanoidRootPart")
+		end
+		if v346.Parent == nil then
+			v_u_68[v346] = nil
+		elseif v347.predicted and v307 - v347.t0 > 0.8 then
+			local v349 = v_u_68[v346]
+			if v349 == nil then
+				continue
+			end
+			v_u_68[v346] = nil
+			v346:PivotTo(v349.home)
+			v346.CanTouch = true
+			if not v349.hidden then
+				continue
+			end
+			v_u_74(v346, true)
+		else
+			if not v348 then
+				continue
+			end
+			local v350 = (v307 - v347.t0) / 0.25
+			local v351 = math.clamp(v350, 0, 1)
+			local v352 = v347.from:Lerp(v348.Position, v351 * v351)
+			v346:PivotTo(CFrame.new(v352) * (v346:GetPivot() - v346:GetPivot().Position))
+			if v351 < 1 or v347.hidden then
+				continue
+			end
+			v347.hidden = true
+			v_u_74(v346, false)
+		end
+	end
+	for v353, v354 in pairs(v_u_11) do
+		if v353.Parent == nil then
+			v_u_11[v353] = nil
+		else
+			if v_u_68[v353] then
+				continue
+			end
+			local v355 = v307 - v354.t0
+			local v356 = v355 % v354.spinTime / v354.spinTime * 360
+			local v357 = v355 % (v354.bobTime * 2) / v354.bobTime
+			local v358 = 3.141592653589793 * (v357 <= 1 and v357 and v357 or 2 - v357)
+			local v359 = (1 - math.cos(v358)) / 2 * v354.bobHeight
+			v353:PivotTo(CFrame.new(v354.base + Vector3.new(0, v359, 0)) * CFrame.Angles(0, math.rad(v356), 0) * v354.yaw)
+		end
+	end
+	if v307 - v_u_305 >= 0.1 then
+		v_u_305 = v307
+		local v360 = workspace.CurrentCamera.CFrame.Position
+		local v361 = {}
+		for v362, v363 in pairs(v_u_11) do
+			local v364 = (v363.base - v360).Magnitude
+			if v364 > 120 or v_u_68[v362] ~= nil then
+				continue
+			end
+			table.insert(v361, {
+				["c"] = v363,
+				["d"] = v364
+			})
+		end
+		table.sort(v361, function(p365, p366)
+			return p365.d < p366.d
+		end)
+		local v367 = #v361
+		local v368 = {}
+		for v369 = 1, math.min(v367, 6) do
+			v368[v361[v369].c] = true
+		end
+		for v370, v371 in pairs(v_u_11) do
+			local v372 = v368[v371] == true
+			if v_u_68[v370] and v_u_68[v370].hidden then
+				v371.fxOn = false
+			else
+				if v372 == v371.fxOn then
+					continue
+				end
+				v371.fxOn = v372
+				for _, v373 in ipairs(v371.fx) do
+					v373.Enabled = v372
+				end
+			end
+		end
+	end
+	for v374, v375 in pairs(v_u_9) do
+		if v375 == false then
+			continue
+		end
+		if v374.Parent == nil then
+			v_u_9[v374] = nil
+		else
+			local v376 = v375.half * 2
+			local v377 = v307 - v375.t0
+			local v378 = v377 % v376 / v375.half
+			local v379 = v378 <= 1 and v378 and v378 or 2 - v378
+			v375.part:PivotTo(v375.cf + Vector3.new(0, v379, 0))
+			local v380 = v377 / v376
+			local v381 = math.floor(v380)
+			if v381 == v375.cycle then
+				continue
+			end
+			v375.cycle = v381
+			v375.sound:Stop()
+			v375.sound:Play()
+		end
+	end
+end)
+
+--- MATCH: Players.kimtan380.PlayerScripts.GuideBeam ---
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = require(v2:WaitForChild("Guide"))
+local v_u_4 = v1.LocalPlayer
+local v_u_5 = Color3.fromRGB(255, 214, 84)
+local v_u_6 = Color3.fromRGB(128, 255, 158)
+local v_u_7 = Color3.fromRGB(255, 214, 84)
+local v_u_8 = nil
+local v_u_9 = nil
+local v_u_10 = nil
+local v_u_11 = nil
+local function v16(p12, p13) -- name: draw
+	-- upvalues: (copy) v_u_4, (ref) v_u_9, (ref) v_u_10, (ref) v_u_8, (ref) v_u_11
+	local v14 = v_u_4.Character
+	if v14 then
+		v14 = v14:FindFirstChild("HumanoidRootPart")
+	end
+	if v14 == nil then
+		return
+	else
+		local v15
+		if p12:IsA("Model") then
+			v15 = p12.PrimaryPart or p12:FindFirstChildWhichIsA("BasePart", true)
+		else
+			v15 = p12
+		end
+		if v15 ~= nil then
+			v_u_9 = Instance.new("Attachment")
+			v_u_9.Parent = v14
+			v_u_10 = Instance.new("Attachment")
+			v_u_10.Parent = v15
+			v_u_8 = Instance.new("Beam")
+			v_u_8.Attachment0 = v_u_9
+			v_u_8.Attachment1 = v_u_10
+			v_u_8.Color = ColorSequence.new(p13)
+			v_u_8.Texture = "rbxassetid://2557513411"
+			v_u_8.TextureMode = Enum.TextureMode.Wrap
+			v_u_8.TextureSpeed = 2
+			v_u_8.Brightness = 10
+			v_u_8.LightEmission = 0
+			v_u_8.LightInfluence = 0
+			v_u_8.FaceCamera = false
+			v_u_8.Segments = 1
+			v_u_8.Parent = v_u_9
+			v_u_11 = p12
+		end
+	end
+end
+local function v_u_28(p17) -- name: freeBase
+	local v18 = workspace:FindFirstChild("GameMap")
+	if v18 == nil then
+		return nil
+	end
+	local v19 = (1 / 0)
+	local v20 = nil
+	for _, v21 in ipairs(v18:GetChildren()) do
+		local v22 = string.match
+		local v23 = v21.Name
+		local v24 = tonumber(v22(v23, "^Tycoon(%d+)$"))
+		local v25
+		if v24 then
+			v25 = v21:FindFirstChild("Owner")
+		else
+			v25 = v24
+		end
+		if not v25 or v25.Value ~= nil then
+			continue
+		end
+		local v26 = workspace:FindFirstChild("GameMap")
+		if v26 then
+			v26 = v26:FindFirstChild("Town")
+		end
+		if v26 then
+			v26 = v26:FindFirstChild("PlayersShop" .. v24)
+		end
+		if v26 then
+			v26 = v26:FindFirstChild("Lavka")
+		end
+		if v26 then
+			v26 = v26:FindFirstChild("Base")
+		end
+		if not v26 then
+			continue
+		end
+		local v27 = (v26.Position - p17.Position).Magnitude
+		if v27 >= v19 then
+			continue
+		end
+		v20 = v26
+		v19 = v27
+	end
+	return v20
+end
+local function v_u_45(p29, p30) -- name: affordableBuild
+	-- upvalues: (copy) v_u_4
+	local v31 = v_u_4:FindFirstChild("DataBase")
+	local v32
+	if v31 then
+		v32 = v31:FindFirstChild("Money")
+	else
+		v32 = v31
+	end
+	if v31 then
+		v31 = v31:FindFirstChild("Likes")
+	end
+	if v32 == nil then
+		return nil
+	end
+	local v33 = (1 / 0)
+	local v34 = nil
+	local v35 = nil
+	for _, v36 in ipairs(p29:GetDescendants()) do
+		if not v36:IsA("Model") then
+			continue
+		end
+		local v37 = v36.Name
+		if string.sub(v37, 1, 3) ~= "btn" then
+			continue
+		end
+		local v38 = v36:FindFirstChild("objVisible")
+		local v39 = v36:FindFirstChild("objEnable")
+		local v40 = v36:FindFirstChild("Cash")
+		local v41 = v36:FindFirstChild("Buttons")
+		if not v38 or (v38.Value ~= true or (not v39 or (v39.Value ~= false or not v40))) then
+			continue
+		end
+		local v42 = v40.Value
+		local v43
+		if v42 >= 0 then
+			v43 = v42 <= v32.Value
+		elseif v31 == nil then
+			v43 = false
+		else
+			v43 = -v42 <= v31.Value
+		end
+		if not v43 or (not v41 or (not v41:IsA("BasePart") or v41.Position.Y <= -100)) then
+			continue
+		end
+		local v44 = (v41.Position - p30.Position).Magnitude
+		if v44 >= v33 then
+			continue
+		end
+		v35 = v36.Name
+		v34 = v41
+		v33 = v44
+	end
+	return v34, v35
+end
+local function v63() -- name: goal
+	-- upvalues: (copy) v_u_4, (copy) v_u_28, (copy) v_u_5, (copy) v_u_3, (copy) v_u_7, (copy) v_u_45, (copy) v_u_6
+	local v46 = v_u_4.Character
+	local v47
+	if v46 then
+		v47 = v46:FindFirstChild("HumanoidRootPart")
+	else
+		v47 = v46
+	end
+	if v47 == nil then
+		return nil
+	end
+	local v48 = v_u_4:FindFirstChild("Claimed")
+	if v48 == nil or v48.Value == nil then
+		return v_u_28(v47), v_u_5, v_u_3.TEXT.claim, "claim"
+	end
+	local v49, v50 = v_u_3.tutorial()
+	if v49 then
+		local v51 = v_u_4:FindFirstChild("PlayerGui")
+		if v51 then
+			v51 = v51:FindFirstChild("Tutorial")
+		end
+		local v52
+		if v51 then
+			v52 = v51:FindFirstChild("MainFrame")
+		else
+			v52 = v51
+		end
+		local v53 = v51 ~= nil and v51.Enabled
+		if v53 then
+			if v52 == nil then
+				v53 = false
+			else
+				v53 = v52.Visible
+			end
+		end
+		if v53 then
+			return v49, v_u_7, v50, "tutorial"
+		end
+	end
+	local v54, v55 = v_u_45(v48.Value, v47)
+	if v54 then
+		local v56
+		if v55 == nil then
+			v56 = false
+		else
+			v56 = string.sub(v55, 1, 9) == "btnIsland"
+		end
+		local v57 = v_u_7
+		local v58
+		if v56 then
+			v58 = v_u_3.TEXT.island
+		else
+			v58 = v_u_3.TEXT.build
+		end
+		return v54, v57, v58, "build"
+	end
+	if v49 then
+		return v49, v_u_7, v50, "tutorial"
+	end
+	if v46:FindFirstChild("DropFolder") == nil then
+		return nil
+	end
+	local v59 = string.match
+	local v60 = v48.Value.Name
+	local v61 = tonumber(v59(v60, "^Tycoon(%d+)$"))
+	local v62
+	if v61 then
+		v62 = workspace:FindFirstChild("GameMap")
+		if v62 then
+			v62 = v62:FindFirstChild("Town")
+		end
+		if v62 then
+			v62 = v62:FindFirstChild("PlayersShop" .. v61)
+		end
+		if v62 then
+			v62 = v62:FindFirstChild("Lavka")
+		end
+	else
+		v62 = v61
+	end
+	if v62 then
+		v62 = v62:FindFirstChild("Collect")
+	end
+	return v62, v_u_6, v_u_3.TEXT.sell, "sell"
+end
+local v_u_64 = nil
+local v_u_65 = 0
+local v_u_66 = os.clock()
+local v_u_67 = nil
+local function v77(p68) -- name: updateHint
+	-- upvalues: (ref) v_u_64, (ref) v_u_65, (ref) v_u_66, (copy) v_u_4, (ref) v_u_67
+	local v69 = os.clock()
+	if p68 ~= v_u_64 then
+		v_u_64 = p68
+		v_u_65 = not p68 and 0 or v69 + 6
+		v_u_66 = v69
+	end
+	local v70 = v_u_4.Character
+	if v70 then
+		v70 = v70:FindFirstChild("HumanoidRootPart")
+	end
+	if v70 and (v_u_67 == nil or (v70.Position - v_u_67).Magnitude > 4) then
+		v_u_67 = v70.Position
+		v_u_66 = v69
+	end
+	if p68 and v69 - v_u_66 >= 30 then
+		v_u_65 = v69 + 6
+		v_u_66 = v69
+	end
+	local v71 = v_u_4:FindFirstChild("PlayerGui")
+	if v71 then
+		v71 = v71:FindFirstChild("HUD")
+	end
+	if v71 then
+		v71 = v71:FindFirstChild("IdleHint")
+	end
+	local v72
+	if v71 then
+		v72 = v71:FindFirstChild("Text")
+	else
+		v72 = v71
+	end
+	if v71 and v72 then
+		local v73
+		if p68 == nil or v69 >= v_u_65 then
+			v73 = false
+		else
+			local v74 = v_u_4:FindFirstChild("PlayerGui")
+			if v74 then
+				v74 = v74:FindFirstChild("Tutorial")
+			end
+			local v75
+			if v74 then
+				v75 = v74:FindFirstChild("MainFrame")
+			else
+				v75 = v74
+			end
+			local v76 = v74 ~= nil and v74.Enabled
+			if v76 then
+				if v75 == nil then
+					v76 = false
+				else
+					v76 = v75.Visible
+				end
+			end
+			v73 = not v76
+		end
+		if v73 then
+			v72.Text = p68
+		end
+		v71.Visible = v73
+	end
+end
+local v78 = v_u_10
+local v79 = v_u_9
+local v80 = v_u_8
+local v81 = v_u_11
+while true do
+	task.wait(0.5)
+	local v82, v83, v84, v85, v86 = pcall(v63)
+	if not v82 then
+		v83 = nil
+		v85 = nil
+	end
+	v77(v83 and v85 and v85 or nil)
+	if v83 and (v_u_4:GetAttribute("TravelTo") ~= "town" and (v86 == "build" or v86 == "sell")) then
+		v83 = nil
+	end
+	if v83 == v81 then
+		if not v80 or v79 ~= nil and (v79.Parent ~= nil and v83.Parent ~= nil) then
+			continue
+		end
+		if v80 then
+			v80:Destroy()
+		end
+		if v79 then
+			v79:Destroy()
+		end
+		if v78 then
+			v78:Destroy()
+		end
+		v_u_8 = nil
+		v_u_9 = nil
+		v_u_10 = nil
+		v_u_11 = nil
+		v78 = v_u_10
+		v79 = v_u_9
+		v80 = v_u_8
+		v81 = v_u_11
+	else
+		if v80 then
+			v80:Destroy()
+		end
+		if v79 then
+			v79:Destroy()
+		end
+		if v78 then
+			v78:Destroy()
+		end
+		v_u_8 = nil
+		v_u_9 = nil
+		v_u_10 = nil
+		v_u_11 = nil
+		if v83 then
+			v16(v83, v84)
+			v78 = v_u_10
+			v79 = v_u_9
+			v80 = v_u_8
+			v81 = v_u_11
+		else
+			v78 = v_u_10
+			v79 = v_u_9
+			v80 = v_u_8
+			v81 = v_u_11
+		end
+	end
+end
+
+--- MATCH: Players.kimtan380.PlayerScripts.JuiceController ---
+local v1 = game:GetService("Players")
+local v2 = game:GetService("ReplicatedStorage")
+local v_u_3 = game:GetService("TweenService")
+local v_u_4 = game:GetService("Debris")
+local v_u_5 = require(v2:WaitForChild("NumberFormat"))
+local v_u_6 = require(v2:WaitForChild("Fx"):WaitForChild("BuildFX"))
+local v_u_7 = require(v2:WaitForChild("Fx"):WaitForChild("BuildDust"))
+local v_u_8 = v1.LocalPlayer
+local v_u_9 = v2:WaitForChild("Assets")
+local v10 = workspace:WaitForChild("GameMap")
+local v_u_11 = {
+	["armDelay"] = 4,
+	["revealWait"] = 1.5,
+	["burst"] = nil,
+	["pickup"] = nil,
+	["pop"] = nil,
+	["fail"] = nil,
+	["saleWindow"] = 0.6,
+	["saleChime"] = nil,
+	["burst"] = {
+		["build"] = 30,
+		["button"] = 6,
+		["purchase"] = 12,
+		["sale"] = 25
+	},
+	["pickup"] = {
+		["volume"] = 0.35,
+		["resetAfter"] = 0.45,
+		["semitoneCap"] = 12,
+		["minGap"] = 0.06,
+		["soundNames"] = nil,
+		["soundNames"] = {
+			"pickup",
+			"Pickup",
+			"collect",
+			"Collect",
+			"coin",
+			"Coin",
+			"pop",
+			"Pop"
+		}
+	},
+	["pop"] = {
+		["merge"] = 0.3,
+		["anchor"] = nil,
+		["jitter"] = nil,
+		["rise"] = 0.06,
+		["riseSeconds"] = 0.4,
+		["flySeconds"] = 0.45,
+		["flyEndScale"] = 0.35,
+		["flyFade"] = 0.12,
+		["iconBump"] = 1.2,
+		["iconPx"] = 44,
+		["textPx"] = nil,
+		["gapPx"] = 6,
+		["maxLive"] = 16,
+		["anchor"] = Vector2.new(0.5, 0.58),
+		["jitter"] = Vector2.new(0.12, 0.07),
+		["textPx"] = Vector2.new(150, 44)
+	},
+	["fail"] = {
+		["cycles"] = 3,
+		["time"] = 0.2,
+		["studs"] = 0.35,
+		["radius"] = 15,
+		["color"] = nil,
+		["color"] = Color3.fromRGB(255, 80, 80)
+	},
+	["saleChime"] = {
+		["resetAfter"] = 1.5,
+		["semitoneCap"] = 12,
+		["perItemGap"] = 0.06,
+		["maxTicks"] = 8,
+		["volume"] = 0.4
+	}
+}
+local function v16(p12) -- name: findSound
+	-- upvalues: (copy) v_u_9
+	local v13 = v_u_9:FindFirstChild("Sound")
+	if v13 == nil then
+		return nil
+	end
+	for _, v14 in ipairs(p12) do
+		local v15 = v13:FindFirstChild(v14, true)
+		if not (v15 and v15:IsA("Sound")) then
+			continue
+		end
+		return v15
+	end
+	return nil
+end
+local v17 = v10:FindFirstChild("SoundBuzz")
+local v_u_18
+if v17 and v17:IsA("ObjectValue") then
+	v_u_18 = v17.Value
+else
+	v_u_18 = nil
+end
+local v_u_19 = v16({ "success" })
+local v_u_20 = v16(v_u_11.pickup.soundNames)
+local v_u_21 = {}
+for _, v22 in ipairs({ "ExchangeEffect", "BonusEffect" }) do
+	local v23 = v_u_9:FindFirstChild(v22)
+	if not v23 then
+		continue
+	end
+	table.insert(v_u_21, v23)
+end
+local v_u_24 = { v_u_9:FindFirstChild("ExchangeEffect") }
+local function v_u_28(p25) -- name: collectEmitters
+	local v26 = {}
+	if p25:IsA("ParticleEmitter") then
+		table.insert(v26, p25)
+	end
+	for _, v27 in ipairs(p25:GetDescendants()) do
+		if not v27:IsA("ParticleEmitter") then
+			continue
+		end
+		table.insert(v26, v27)
+	end
+	return v26
+end
+local function v_u_38(p29, p30, p31) -- name: burstAt
+	-- upvalues: (copy) v_u_28, (copy) v_u_4
+	if p31 > 0 and #p30 ~= 0 then
+		local v32 = Instance.new("Attachment")
+		v32.WorldPosition = p29
+		v32.Parent = workspace.Terrain
+		local v33 = 1
+		for _, v34 in ipairs(p30) do
+			for _, v35 in ipairs((v_u_28(v34))) do
+				local v36 = v35:Clone()
+				v36.Enabled = false
+				v36.Parent = v32
+				v36:Emit(p31)
+				local v37 = v36.Lifetime.Max
+				v33 = math.max(v33, v37)
+			end
+		end
+		v_u_4:AddItem(v32, v33 + 0.5)
+	end
+end
+local function v_u_41(p39) -- name: waitShown
+	-- upvalues: (copy) v_u_11
+	local v40 = os.clock() + v_u_11.revealWait
+	while os.clock() < v40 do
+		if p39.Parent == nil then
+			return false
+		end
+		if p39:GetPivot().Position.Y > -100 then
+			return true
+		end
+		task.wait()
+	end
+	return false
+end
+local function v_u_50(p_u_42) -- name: onReveal
+	-- upvalues: (copy) v_u_41, (copy) v_u_38, (copy) v_u_24, (copy) v_u_11, (copy) v_u_6, (copy) v_u_7, (copy) v_u_21
+	if v_u_41(p_u_42) then
+		local v43 = p_u_42:FindFirstChild("Cash") ~= nil
+		local v44, v45, v46 = pcall(function()
+			-- upvalues: (copy) p_u_42
+			return p_u_42:GetBoundingBox()
+		end)
+		local v47
+		if v44 then
+			local v48 = v45.Position
+			local v49 = v46.Y / 2
+			v47 = v48 - Vector3.new(0, v49, 0)
+		else
+			v47 = nil
+		end
+		if v43 then
+			if v47 then
+				v_u_38(v47, v_u_24, v_u_11.burst.button)
+			end
+		else
+			v_u_6.play({ p_u_42 }, nil)
+			v_u_7.play(p_u_42)
+			if v47 then
+				v_u_38(v47, v_u_21, v_u_11.burst.build)
+			end
+		end
+	else
+		return
+	end
+end
+local v_u_51 = {}
+local function v_u_63(p_u_52, p_u_53) -- name: watchModel
+	-- upvalues: (copy) v_u_51, (copy) v_u_50, (copy) v_u_38, (copy) v_u_21, (copy) v_u_11
+	if p_u_53:IsA("Model") then
+		local v54 = p_u_53:FindFirstChild("objVisible")
+		if v54 and v54:IsA("BoolValue") then
+			v54.Changed:Connect(function(p55)
+				-- upvalues: (copy) p_u_52, (ref) v_u_51, (ref) v_u_50, (copy) p_u_53
+				if p55 == true then
+					local v56 = v_u_51[p_u_52]
+					local v57 = v56 ~= nil and v56.mine
+					if v57 then
+						v57 = os.clock() >= v56.armedAt
+					end
+					if v57 then
+						task.spawn(v_u_50, p_u_53)
+					end
+				end
+			end)
+		end
+		local v58 = p_u_53:FindFirstChild("objEnable")
+		if v58 and (v58:IsA("BoolValue") and p_u_53:FindFirstChild("Cash")) then
+			v58.Changed:Connect(function(p59)
+				-- upvalues: (copy) p_u_52, (ref) v_u_51, (copy) p_u_53, (ref) v_u_38, (ref) v_u_21, (ref) v_u_11
+				if p59 == true then
+					local v60 = v_u_51[p_u_52]
+					local v61 = v60 ~= nil and v60.mine
+					if v61 then
+						v61 = os.clock() >= v60.armedAt
+					end
+					if v61 then
+						local v62 = p_u_53:GetPivot().Position
+						if v62.Y < -100 then
+							v62 = v62 + Vector3.new(0, 1000, 0)
+						end
+						v_u_38(v62, v_u_21, v_u_11.burst.purchase)
+					end
+				end
+			end)
+		end
+	end
+end
+local function v_u_72(p64) -- name: watchTycoon
+	-- upvalues: (copy) v_u_51, (copy) v_u_8, (copy) v_u_11, (copy) v_u_63
+	if v_u_51[p64] then
+		return
+	else
+		local v_u_65 = p64:FindFirstChild("Owner")
+		if v_u_65 ~= nil and v_u_65:IsA("ObjectValue") then
+			local v_u_66 = {
+				["mine"] = false,
+				["armedAt"] = (1 / 0)
+			}
+			v_u_51[p64] = v_u_66
+			local function v68() -- name: refresh
+				-- upvalues: (copy) v_u_65, (ref) v_u_8, (copy) v_u_66, (ref) v_u_11
+				local v67 = v_u_65.Value == v_u_8
+				if v67 and not v_u_66.mine then
+					v_u_66.armedAt = os.clock() + v_u_11.armDelay
+				end
+				v_u_66.mine = v67
+			end
+			v_u_65.Changed:Connect(v68)
+			local v69 = v_u_65.Value == v_u_8
+			if v69 and not v_u_66.mine then
+				v_u_66.armedAt = os.clock() + v_u_11.armDelay
+			end
+			v_u_66.mine = v69
+			for _, v70 in ipairs(p64:GetChildren()) do
+				if not v70:IsA("Folder") then
+					continue
+				end
+				for _, v71 in ipairs(v70:GetChildren()) do
+					v_u_63(p64, v71)
+				end
+			end
+		end
+	end
+end
+local function v_u_77(p73, p74, p75) -- name: playFlat
+	-- upvalues: (copy) v_u_8, (copy) v_u_4
+	if p73 ~= nil and p73:IsA("Sound") then
+		local v76 = p73:Clone()
+		v76.Looped = false
+		if p74 then
+			v76.Volume = p74
+		end
+		if p75 then
+			v76.PlaybackSpeed = p75
+		end
+		v76.Parent = v_u_8:FindFirstChildOfClass("PlayerGui") or workspace.CurrentCamera
+		v76:Play()
+		v_u_4:AddItem(v76, 6)
+	end
+end
+for _, v78 in ipairs(v10:GetChildren()) do
+	local v79 = v78:IsA("Model")
+	if v79 then
+		v79 = string.match(v78.Name, "^Tycoon%d+$") ~= nil
+	end
+	if not v79 then
+		continue
+	end
+	task.spawn(v_u_72, v78)
+end
+v10.ChildAdded:Connect(function(p80)
+	-- upvalues: (copy) v_u_72
+	local v81 = p80:IsA("Model")
+	if v81 then
+		v81 = string.match(p80.Name, "^Tycoon%d+$") ~= nil
+	end
+	if v81 then
+		task.wait()
+		v_u_72(p80)
+	end
+end)
+local v_u_82 = 0
+local v_u_83 = 0
+local v_u_84 = 0
+local function v_u_89() -- name: pickupTick
+	-- upvalues: (ref) v_u_84, (copy) v_u_11, (ref) v_u_83, (ref) v_u_82, (copy) v_u_77, (copy) v_u_20
+	local v85 = os.clock()
+	if v85 - v_u_84 >= v_u_11.pickup.minGap then
+		if v85 - v_u_83 > v_u_11.pickup.resetAfter then
+			v_u_82 = 0
+		end
+		v_u_83 = v85
+		v_u_84 = v85
+		local v86 = 2 ^ (v_u_82 / 12)
+		local v87 = v_u_82 + 1
+		local v88 = v_u_11.pickup.semitoneCap
+		v_u_82 = math.min(v87, v88)
+		v_u_77(v_u_20, v_u_11.pickup.volume, v86)
+	end
+end
+local v_u_90 = v2:WaitForChild("JuiceGui", 10)
+if v_u_90 then
+	v_u_90 = v_u_90:FindFirstChild("PowerBillboard")
+end
+if v_u_90 then
+	v_u_90 = v_u_90:FindFirstChildWhichIsA("TextLabel")
+end
+if v_u_90 == nil then
+	warn("no_gui JuiceGui.PowerBillboard.TextLabel")
+end
+local v_u_91 = 0
+local v_u_92 = setmetatable({}, {
+	["__mode"] = "k"
+})
+local v_u_93 = nil
+local function v_u_98(p94, p95) -- name: fadeAll
+	-- upvalues: (copy) v_u_3
+	local v96 = p94:GetDescendants()
+	table.insert(v96, p94)
+	for _, v97 in ipairs(v96) do
+		if v97:IsA("TextLabel") then
+			v_u_3:Create(v97, p95, {
+				["TextTransparency"] = 1,
+				["TextStrokeTransparency"] = 1
+			}):Play()
+		elseif v97:IsA("ImageLabel") then
+			v_u_3:Create(v97, p95, {
+				["ImageTransparency"] = 1
+			}):Play()
+		else
+			if not v97:IsA("UIStroke") then
+				continue
+			end
+			v_u_3:Create(v97, p95, {
+				["Transparency"] = 1
+			}):Play()
+		end
+	end
+end
+local function v_u_103(p_u_99) -- name: bumpIcon
+	-- upvalues: (copy) v_u_92, (copy) v_u_3, (copy) v_u_11
+	if not v_u_92[p_u_99] then
+		v_u_92[p_u_99] = true
+		local v_u_100 = p_u_99:FindFirstChild("LandBump")
+		if v_u_100 == nil then
+			v_u_100 = Instance.new("UIScale")
+			v_u_100.Name = "LandBump"
+			v_u_100.Parent = p_u_99
+		end
+		local v101 = v_u_3:Create(v_u_100, TweenInfo.new(0.07, Enum.EasingStyle.Quad), {
+			["Scale"] = v_u_11.pop.iconBump
+		})
+		v101.Completed:Once(function()
+			-- upvalues: (ref) v_u_3, (ref) v_u_100, (ref) v_u_92, (copy) p_u_99
+			local v102 = v_u_3:Create(v_u_100, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+				["Scale"] = 1
+			})
+			v102.Completed:Once(function()
+				-- upvalues: (ref) v_u_92, (ref) p_u_99
+				v_u_92[p_u_99] = nil
+			end)
+			v102:Play()
+		end)
+		v101:Play()
+	end
+end
+local function v_u_130(p104, p105) -- name: popGain
+	-- upvalues: (copy) v_u_11, (ref) v_u_93, (copy) v_u_5, (copy) v_u_8, (copy) v_u_90, (ref) v_u_91, (copy) v_u_3, (copy) v_u_98, (copy) v_u_103
+	local v_u_106 = v_u_11.pop
+	local v107 = os.clock()
+	if v_u_93 and (v_u_93.counter == p105 and (v_u_93.text.Parent and v107 - v_u_93.born < v_u_106.merge)) then
+		local v108 = v_u_93
+		v108.total = v108.total + p104
+		v_u_93.text.Text = "+" .. v_u_5.abbrev(v_u_93.total)
+		return
+	else
+		local v_u_109 = v_u_8:FindFirstChildOfClass("PlayerGui")
+		if v_u_109 then
+			v_u_109 = v_u_109:FindFirstChild("HUD")
+		end
+		if v_u_90 ~= nil and (v_u_109 ~= nil and (v_u_109:IsA("ScreenGui") and v_u_91 < v_u_106.maxLive)) then
+			local v110 = v_u_109:FindFirstChild("Currency")
+			if p105 then
+				if v110 then
+					v110 = v110:FindFirstChild(p105)
+				end
+			else
+				v110 = p105
+			end
+			local v_u_111
+			if v110 then
+				v_u_111 = v110:FindFirstChild("ImageLabel")
+			else
+				v_u_111 = v110
+			end
+			if v110 then
+				v110 = v110:FindFirstChild("TextLabel")
+			end
+			local v_u_112 = v_u_90:Clone()
+			v_u_112.Name = "GainPopup_Active"
+			v_u_112.Size = UDim2.fromOffset(v_u_106.textPx.X, v_u_106.textPx.Y)
+			v_u_112.AnchorPoint = Vector2.new(0.5, 0.5)
+			v_u_112.BackgroundTransparency = 1
+			v_u_112.TextScaled = true
+			local v113
+			if v_u_111 then
+				v113 = Enum.TextXAlignment.Left
+			else
+				v113 = Enum.TextXAlignment.Center
+			end
+			v_u_112.TextXAlignment = v113
+			v_u_112.ZIndex = 50
+			v_u_112.Text = "+" .. v_u_5.abbrev(p104)
+			if v110 then
+				v_u_112.FontFace = v110.FontFace
+			end
+			if v_u_111 then
+				local v114 = v_u_111:Clone()
+				for _, v115 in ipairs(v114:GetChildren()) do
+					v115:Destroy()
+				end
+				v114.Size = UDim2.fromOffset(v_u_106.iconPx, v_u_106.iconPx)
+				v114.AnchorPoint = Vector2.new(1, 0.5)
+				v114.Position = UDim2.new(0, -v_u_106.gapPx, 0.5, 0)
+				v114.BackgroundTransparency = 1
+				v114.ImageTransparency = 0
+				v114.Visible = true
+				v114.ZIndex = 50
+				v114.Parent = v_u_112
+			end
+			local v116 = v_u_106.anchor.X + (math.random() * 2 - 1) * v_u_106.jitter.X
+			local v117 = math.clamp(v116, 0.05, 0.95)
+			local v118 = v_u_106.anchor.Y + (math.random() * 2 - 1) * v_u_106.jitter.Y
+			local v119 = math.clamp(v118, 0.05, 0.95)
+			v_u_112.Position = UDim2.fromScale(v117, v119)
+			local v_u_120 = Instance.new("UIScale")
+			v_u_120.Parent = v_u_112
+			v_u_112.Parent = v_u_109
+			v_u_91 = v_u_91 + 1
+			v_u_93 = {
+				["text"] = v_u_112,
+				["total"] = p104,
+				["born"] = v107,
+				["counter"] = p105
+			}
+			local function v_u_121() -- name: done
+				-- upvalues: (ref) v_u_91, (copy) v_u_112
+				v_u_91 = v_u_91 - 1
+				v_u_112:Destroy()
+			end
+			local v122 = TweenInfo.new(v_u_106.riseSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+			local v123 = v_u_3
+			local v124 = {}
+			local v125 = UDim2.fromScale
+			local v126 = v119 - v_u_106.rise
+			v124.Position = v125(v117, (math.max(0.02, v126)))
+			v123:Create(v_u_112, v122, v124):Play()
+			task.delay(v_u_106.riseSeconds, function()
+				-- upvalues: (copy) v_u_111, (copy) v_u_112, (ref) v_u_98, (copy) v_u_121, (copy) v_u_109, (copy) v_u_106, (ref) v_u_3, (copy) v_u_120, (ref) v_u_91, (ref) v_u_103
+				if v_u_111 == nil or not (v_u_112.Parent and (v_u_111.Parent and v_u_111.Visible)) then
+					v_u_98(v_u_112, TweenInfo.new(0.25))
+					task.delay(0.3, v_u_121)
+				else
+					local v_u_127 = v_u_111
+					local v128 = v_u_127.AbsolutePosition + v_u_127.AbsoluteSize / 2 - v_u_109.AbsolutePosition
+					local v129 = TweenInfo.new(v_u_106.flySeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+					v_u_3:Create(v_u_112, v129, {
+						["Position"] = UDim2.fromOffset(v128.X, v128.Y)
+					}):Play()
+					v_u_3:Create(v_u_120, v129, {
+						["Scale"] = v_u_106.flyEndScale
+					}):Play()
+					task.delay(v_u_106.flySeconds - v_u_106.flyFade, function()
+						-- upvalues: (ref) v_u_98, (ref) v_u_112, (ref) v_u_106
+						v_u_98(v_u_112, TweenInfo.new(v_u_106.flyFade, Enum.EasingStyle.Linear))
+					end)
+					task.delay(v_u_106.flySeconds, function()
+						-- upvalues: (ref) v_u_91, (ref) v_u_112, (ref) v_u_103, (copy) v_u_127
+						v_u_91 = v_u_91 - 1
+						v_u_112:Destroy()
+						v_u_103(v_u_127)
+					end)
+				end
+			end)
+		end
+	end
+end
+local v_u_131 = (-1 / 0)
+local v_u_132 = 0
+local v_u_133 = 0
+local v_u_134 = (-1 / 0)
+local function v_u_143(p135) -- name: saleChime
+	-- upvalues: (copy) v_u_11, (ref) v_u_134, (ref) v_u_133, (copy) v_u_20, (copy) v_u_19, (copy) v_u_77
+	local v_u_136 = v_u_11.saleChime
+	local v137 = os.clock()
+	if v137 - v_u_134 > v_u_136.resetAfter then
+		v_u_133 = 0
+	end
+	v_u_134 = v137
+	local v138 = v_u_136.maxTicks
+	local v_u_139 = math.clamp(p135, 1, v138)
+	local v_u_140 = v_u_20 or v_u_19
+	task.spawn(function()
+		-- upvalues: (copy) v_u_139, (ref) v_u_77, (copy) v_u_140, (copy) v_u_136, (ref) v_u_133
+		for _ = 1, v_u_139 do
+			v_u_77(v_u_140, v_u_136.volume, 2 ^ (v_u_133 / 12))
+			local v141 = v_u_133 + 1
+			local v142 = v_u_136.semitoneCap
+			v_u_133 = math.min(v141, v142)
+			task.wait(v_u_136.perItemGap)
+		end
+	end)
+end
+local function v149(p144) -- name: onCharacter
+	-- upvalues: (ref) v_u_132, (copy) v_u_130, (copy) v_u_89, (ref) v_u_131
+	v_u_132 = 0
+	if p144:WaitForChild("HumanoidRootPart", 10) ~= nil then
+		p144.ChildAdded:Connect(function(p_u_145)
+			-- upvalues: (ref) v_u_132, (ref) v_u_130, (ref) v_u_89
+			if p_u_145.Name == "DropFolder" and p_u_145:IsA("Folder") then
+				task.defer(function()
+					-- upvalues: (copy) p_u_145, (ref) v_u_132, (ref) v_u_130, (ref) v_u_89
+					local v146 = 0
+					for _, v147 in ipairs(p_u_145:GetChildren()) do
+						if not (v147:IsA("IntValue") or v147:IsA("NumberValue")) then
+							continue
+						end
+						v146 = v146 + v147.Value
+					end
+					if v146 > 0 then
+						v_u_132 = v_u_132 + #p_u_145:GetChildren()
+						v_u_130(v146, nil)
+						v_u_89()
+					end
+				end)
+			end
+		end)
+		p144.ChildRemoved:Connect(function(p148)
+			-- upvalues: (ref) v_u_131
+			if p148.Name == "DropFolder" then
+				v_u_131 = os.clock()
+			end
+		end)
+	end
+end
+if v_u_8.Character then
+	task.spawn(v149, v_u_8.Character)
+end
+v_u_8.CharacterAdded:Connect(v149)
+task.spawn(function()
+	-- upvalues: (copy) v_u_8, (ref) v_u_131, (copy) v_u_11, (copy) v_u_38, (copy) v_u_24, (copy) v_u_143, (ref) v_u_132
+	local v_u_150 = v_u_8:WaitForChild("DataBase"):WaitForChild("Money")
+	local v_u_151 = v_u_150.Value
+	v_u_150.Changed:Connect(function()
+		-- upvalues: (copy) v_u_150, (ref) v_u_151, (ref) v_u_131, (ref) v_u_11, (ref) v_u_8, (ref) v_u_38, (ref) v_u_24, (ref) v_u_143, (ref) v_u_132
+		local v152 = v_u_150.Value - v_u_151
+		v_u_151 = v_u_150.Value
+		if v152 > 0 and os.clock() - v_u_131 <= v_u_11.saleWindow then
+			local v153 = v_u_8.Character
+			if v153 then
+				v153 = v153:FindFirstChild("HumanoidRootPart")
+			end
+			if v153 then
+				v_u_38(v153.Position, v_u_24, v_u_11.burst.sale)
+				v_u_143(v_u_132)
+				v_u_132 = 0
+			end
+		end
+	end)
+end)
+local v_u_154 = require(v2:WaitForChild("Fx"):WaitForChild("Vfx"))
+v_u_154.init(v2:WaitForChild("PobedaVfx"))
+local v_u_155 = {}
+local v_u_156 = {}
+local function v_u_174() -- name: pairCandy
+	-- upvalues: (copy) v_u_156, (copy) v_u_155, (copy) v_u_8, (copy) v_u_154, (copy) v_u_130
+	local v157 = os.clock()
+	while v_u_156[1] and v157 - v_u_156[1].t > 0.6 do
+		table.remove(v_u_156, 1)
+	end
+	while v_u_155[1] and v157 - v_u_155[1].t > 0.6 do
+		table.remove(v_u_155, 1)
+	end
+	local v158 = v_u_8.Character
+	if v158 then
+		v158 = v158:FindFirstChild("HumanoidRootPart")
+	end
+	if v158 == nil then
+		return
+	end
+	while true do
+		if not v_u_156[1] then
+			return
+		end
+		local v159 = 14
+		local v160 = nil
+		for v161, v162 in ipairs(v_u_155) do
+			local v163 = (v162.pos - v158.Position).Magnitude
+			if v163 > v159 then
+				continue
+			end
+			v160 = v161
+			v159 = v163
+		end
+		if v160 == nil then
+			return
+		end
+		local v164 = table.remove(v_u_155, v160)
+		local v165 = table.remove(v_u_156, 1)
+		local v166 = v164.pos
+		v_u_154.play("CandyPickup", v166)
+		local v167 = v165.amount
+		for _ = 2, math.min(v167, 4) do
+			local v168 = 14
+			local v169 = nil
+			for v170, v171 in ipairs(v_u_155) do
+				local v172 = (v171.pos - v158.Position).Magnitude
+				if v172 > v168 then
+					continue
+				end
+				v169 = v170
+				v168 = v172
+			end
+			if v169 == nil then
+				break
+			end
+			local v173 = table.remove(v_u_155, v169).pos
+			v_u_154.play("CandyPickup", v173)
+		end
+		v_u_130(v165.amount, "Bears")
+	end
+end
+game:GetService("CollectionService"):GetInstanceRemovedSignal("CoinPickup"):Connect(function(p175)
+	-- upvalues: (copy) v_u_155, (copy) v_u_174
+	if p175:IsA("BasePart") then
+		local v176 = v_u_155
+		local v177 = {
+			["pos"] = p175.Position,
+			["t"] = os.clock()
+		}
+		table.insert(v176, v177)
+		v_u_174()
+	end
+end)
+local v178 = v_u_8:FindFirstChild("Mishka")
+if v178 and v178:IsA("IntValue") then
+	local v_u_179 = v178.Value
+	local function v184(p180) -- name: onValue
+		-- upvalues: (ref) v_u_179, (copy) v_u_156, (copy) v_u_174
+		local v181 = p180 - v_u_179
+		v_u_179 = p180
+		if v181 > 0 then
+			local v182 = v_u_156
+			local v183 = {
+				["amount"] = v181,
+				["t"] = os.clock()
+			}
+			table.insert(v182, v183)
+			v_u_174()
+		end
+	end
+	v178.Changed:Connect(v184)
+end
+v_u_8.ChildAdded:Connect(function(p185)
+	-- upvalues: (copy) v_u_156, (copy) v_u_174
+	if p185.Name == "Mishka" then
+		if not p185:IsA("IntValue") then
+			return
+		end
+		local v_u_186 = 0
+		local function v191(p187) -- name: onValue
+			-- upvalues: (ref) v_u_186, (ref) v_u_156, (ref) v_u_174
+			local v188 = p187 - v_u_186
+			v_u_186 = p187
+			if v188 > 0 then
+				local v189 = v_u_156
+				local v190 = {
+					["amount"] = v188,
+					["t"] = os.clock()
+				}
+				table.insert(v189, v190)
+				v_u_174()
+			end
+		end
+		p185.Changed:Connect(v191)
+		local v192 = p185.Value
+		local v193 = v192 - v_u_186
+		v_u_186 = v192
+		if v193 > 0 then
+			local v194 = v_u_156
+			local v195 = {
+				["amount"] = v193,
+				["t"] = os.clock()
+			}
+			table.insert(v194, v195)
+			v_u_174()
+		end
+	end
+end)
+local v_u_196 = {}
+local function v_u_204(p197) -- name: shakeBillboard
+	-- upvalues: (copy) v_u_196, (copy) v_u_11
+	if not v_u_196[p197] then
+		v_u_196[p197] = true
+		local v198 = p197.StudsOffset
+		local v199 = p197:FindFirstChild("Price")
+		local v200
+		if v199 and v199:IsA("TextLabel") then
+			v200 = v199.TextColor3
+		else
+			v200 = nil
+		end
+		if v199 and v199:IsA("TextLabel") then
+			v199.TextColor3 = v_u_11.fail.color
+		end
+		local v201 = v_u_11.fail.cycles * 2
+		for v202 = 1, v201 do
+			local v203 = (v202 % 2 == 1 and 1 or -1) * v_u_11.fail.studs
+			p197.StudsOffset = v198 + Vector3.new(v203, 0, 0)
+			task.wait(v_u_11.fail.time / v201)
+		end
+		p197.StudsOffset = v198
+		task.wait(0.15)
+		if v199 and (v199:IsA("TextLabel") and v200) then
+			v199.TextColor3 = v200
+		end
+		v_u_196[p197] = nil
+	end
+end
+local function v_u_216() -- name: nearestButtonBillboard
+	-- upvalues: (copy) v_u_51, (copy) v_u_8, (copy) v_u_11
+	for v207, v206 in pairs(v_u_51) do
+		if not (v206.mine and v207.Parent) then
+			continue
+		end
+	end
+	local v207 = nil
+	local v208 = v_u_8.Character
+	if v208 then
+		v208 = v208:FindFirstChild("HumanoidRootPart")
+	end
+	if v207 == nil or v208 == nil then
+		return nil
+	end
+	local v209 = v_u_11.fail.radius
+	local v210 = nil
+	for _, v211 in ipairs(v207:GetChildren()) do
+		if not v211:IsA("Folder") then
+			continue
+		end
+		for _, v212 in ipairs(v211:GetChildren()) do
+			if not (v212:IsA("Model") and v212:FindFirstChild("Cash")) then
+				continue
+			end
+			local v213 = v212:FindFirstChildWhichIsA("BasePart")
+			local v214
+			if v213 then
+				v214 = v213:FindFirstChild("BillboardGui")
+			else
+				v214 = v213
+			end
+			if not (v213 and (v214 and v214:IsA("BillboardGui"))) then
+				continue
+			end
+			local v215 = (v213.Position - v208.Position).Magnitude
+			if v215 >= v209 then
+				continue
+			end
+			v210 = v214
+			v209 = v215
+		end
+	end
+	return v210
+end
+task.spawn(function()
+	-- upvalues: (copy) v_u_18, (copy) v_u_8, (copy) v_u_216, (copy) v_u_204
+	if v_u_18 ~= nil then
+		v_u_8:WaitForChild("SoundFolder").ChildAdded:Connect(function(p217)
+			-- upvalues: (ref) v_u_18, (ref) v_u_216, (ref) v_u_204
+			local v218 = p217.Name == v_u_18.Name and v_u_216()
+			if v218 then
+				task.spawn(v_u_204, v218)
+			end
+		end)
+	end
+end)
